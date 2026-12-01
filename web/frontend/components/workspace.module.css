@@ -18,7 +18,7 @@
 .heading p {
   max-width: 70ch;
   margin-top: 10px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 .workbench,
 .contribution {
@@ -41,38 +41,13 @@
   min-width: 0;
   padding: 24px;
 }
-/* Dual-ground proofreading desk: ivory drafting paper on the left, lacquer inspector on the right */
+/* Unified Linear obsidian workbench: input surface-1 on the left, inspector surface-raised on the right */
 .source {
-  background: var(--paper);
-  color: var(--paper-ink);
+  background: var(--surface);
+  color: var(--foreground);
   border-inline-end: 1px solid var(--border);
 }
-.source :global(.text-link) {
-  color: var(--paper-accent);
-}
-.source :global(.text-link:hover) {
-  color: var(--paper-ink);
-}
-.source :global(.field) {
-  background: var(--paper-subtle);
-  border-color: var(--paper-control-border);
-  color: var(--paper-ink);
-  caret-color: var(--danger-paper);
-}
-.source :global(.field)::placeholder {
-  color: var(--paper-muted);
-}
-.source :global(.field:focus-visible),
-.source :global(button:focus-visible),
-.source :global(summary:focus-visible),
-.source :global(input:focus-visible) {
-  outline-color: var(--paper-ink);
-}
-.source :global(.button-primary) {
-  background: var(--background);
-  color: var(--accent);
-}
-.source :global(.button-primary:hover:not(:disabled)) {
+.review {
   background: var(--surface-raised);
 }
 .toolbar {
@@ -116,19 +91,12 @@
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
-.source .meta {
-  color: var(--paper-muted);
-}
 .warning {
   color: var(--warning);
   overflow-wrap: anywhere;
 }
-.source .warning,
-.source .limit {
-  color: var(--danger-paper);
-}
 .danger {
-  color: var(--danger);
+  color: var(--danger-text);
   overflow-wrap: anywhere;
 }
 .limit {
@@ -139,9 +107,6 @@
   margin-top: 20px;
   border-top: 1px solid var(--border);
 }
-.source .options {
-  border-top-color: var(--paper-border);
-}
 .options summary {
   min-height: 48px;
   padding-block: 12px;
@@ -149,10 +114,7 @@
   font-weight: 600;
 }
 .options summary::marker {
-  color: var(--accent);
-}
-.source .options summary::marker {
-  color: var(--paper-accent);
+  color: var(--accent-text);
 }
 .optionCount {
   float: right;
@@ -162,9 +124,6 @@
   font-size: 0.8125rem;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-}
-.source .optionCount {
-  color: var(--paper-muted);
 }
 .options fieldset,
 .contributionFields {
@@ -188,13 +147,17 @@
 }
 .checkOption {
   padding: 12px;
-  border: 1px solid var(--paper-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-field);
-  background: var(--paper);
+  background: var(--surface-inset);
+}
+.checkOption:hover {
+  border-color: var(--control-border);
+  background: var(--surface-raised);
 }
 .checkOption:has(:checked) {
-  border-color: var(--paper-accent);
-  background: var(--paper-subtle);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .consent {
   padding-block: 12px;
@@ -206,9 +169,6 @@
   flex-shrink: 0;
   margin-top: 2px;
 }
-.source .checkOption input {
-  accent-color: var(--paper-accent);
-}
 .checkOption span,
 .consent span {
   min-width: 0;
@@ -217,6 +177,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
+  color: var(--foreground);
 }
 .checkOption small {
   display: block;
@@ -224,9 +185,6 @@
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.55;
-}
-.source .checkOption small {
-  color: var(--paper-muted);
 }
 .submitRow {
   display: flex;
@@ -285,7 +243,7 @@
 .skeletonLine {
   height: 16px;
   border-radius: var(--radius-field);
-  background: var(--surface-raised);
+  background: var(--surface-3);
 }
 .skeletonLine:first-child {
   width: 45%;
@@ -301,19 +259,19 @@
 }
 .filter {
   min-height: 44px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-field);
-  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
   color: var(--muted);
-  background: var(--background);
+  background: var(--surface-inset);
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .filter:hover:not(:disabled) {
-  border-color: var(--control-border);
+  border-color: var(--border-hover);
   color: var(--foreground);
-  background: var(--surface-raised);
+  background: var(--surface-3);
 }
 .filter[aria-pressed="true"] {
   border-color: var(--accent);
@@ -344,6 +302,7 @@
 }
 .findingType span:first-child {
   font-weight: 600;
+  color: var(--ink-muted);
 }
 .findingTitle {
   margin-top: 10px;
@@ -361,11 +320,11 @@
   min-height: 44px;
 }
 .identifier {
-  padding: 2px 6px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-field);
-  background: var(--background);
-  color: var(--accent);
+  padding: 2px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
@@ -374,19 +333,20 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-field);
   padding: 14px 16px;
-  background: var(--background);
+  background: var(--surface-inset);
+  color: var(--ink-muted);
   font-size: 1rem;
   line-height: 1.75;
 }
 .excerpt mark,
 .occurrences mark {
-  border-radius: 2px;
-  padding-inline: 2px;
+  border-radius: 3px;
+  padding-inline: 3px;
   color: var(--accent-ink);
   background: var(--accent);
 }
 .suggestion {
-  color: var(--muted);
+  color: var(--ink-muted);
   line-height: 1.75;
 }
 .suggestion strong {
@@ -411,7 +371,7 @@
 .explanation summary {
   min-height: 44px;
   padding-block: 10px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.875rem;
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -420,7 +380,7 @@
   display: grid;
   gap: 16px;
   padding-block: 12px 4px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 .explanationBody h4 {
   margin-bottom: 4px;
@@ -452,7 +412,7 @@
   font-weight: 600;
 }
 .noFindings p {
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 .notice {
   margin-top: 20px;
@@ -503,7 +463,7 @@
 }
 .rewriteOptions .consent {
   padding: 0;
-  color: var(--muted);
+  color: var(--ink-muted);
   font-size: 0.875rem;
 }
 .presetRow {
@@ -518,17 +478,17 @@
   gap: 10px;
 }
 .diffRemoved {
-  border-radius: 2px;
-  padding-inline: 2px;
-  color: var(--danger-paper);
-  background: var(--paper-subtle);
+  border-radius: 3px;
+  padding-inline: 3px;
+  color: var(--danger-text);
+  background: var(--danger-soft);
   text-decoration: line-through;
 }
 .diffAdded {
-  border-radius: 2px;
-  padding-inline: 2px;
-  color: var(--accent-ink);
-  background: var(--accent);
+  border-radius: 3px;
+  padding-inline: 3px;
+  color: var(--success-text);
+  background: var(--success-soft);
   text-decoration: none;
 }
 .rewriteOutput {
@@ -559,12 +519,13 @@
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-field);
-  background: var(--background);
+  background: var(--surface-inset);
+  color: var(--ink-muted);
 }
 .rewriteOutput .outputText:last-child {
-  border-color: var(--paper-border);
-  background: var(--paper);
-  color: var(--paper-ink);
+  border-color: var(--control-border);
+  background: var(--surface-raised);
+  color: var(--foreground);
 }
 .outputText h3 {
   margin-bottom: 12px;
@@ -574,8 +535,8 @@
   font-weight: 600;
 }
 .rewriteOutput .outputText:last-child h3 {
-  border-bottom-color: var(--paper-border);
-  color: var(--paper-accent);
+  border-bottom-color: var(--control-border);
+  color: var(--accent-text);
 }
 .outputText p {
   overflow-wrap: anywhere;
@@ -601,7 +562,7 @@
   font-weight: 600;
 }
 .feedbackSuccess {
-  color: var(--accent);
+  color: var(--success-text);
 }
 .rewrite > .feedback {
   margin-top: 24px;
@@ -625,12 +586,12 @@
 .contributionText {
   min-height: 20rem;
   resize: vertical;
-  background: var(--paper);
-  border-color: var(--paper-control-border);
-  color: var(--paper-ink);
+  background: var(--surface-inset);
+  border-color: var(--control-border);
+  color: var(--foreground);
 }
 .contributionText::placeholder {
-  color: var(--paper-muted);
+  color: var(--muted);
 }
 .supplementalGrid {
   gap: 24px;

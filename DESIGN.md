@@ -1,47 +1,49 @@
 ---
 name: Vietnamese Writing Skills
-description: Dual-ground archival editorial cabinet for reviewing and editing Vietnamese with context.
+description: Linear-inspired dark software-craft interface for reviewing and editing Vietnamese with context.
 colors:
-  background: "#0b1614"
-  surface: "#11211e"
-  surface-raised: "#182e2a"
-  border: "#25403b"
-  control-border: "#486b64"
-  foreground: "#f2efe6"
-  muted: "#a3b8b1"
-  paper: "#f3efe4"
-  paper-subtle: "#e7e1d1"
-  paper-border: "#c9bfaa"
-  paper-control-border: "#7d7563"
-  paper-ink: "#141c1a"
-  paper-muted: "#44544f"
-  paper-accent: "#184d3b"
-  accent: "#e8c55a"
-  accent-hover: "#f2d57c"
-  accent-ink: "#141a10"
-  vermilion: "#f06b54"
-  danger: "#ffb4b8"
-  danger-paper: "#a82419"
+  background: "#010102"
+  surface: "#0f1011"
+  surface-raised: "#141516"
+  surface-3: "#18191a"
+  surface-4: "#191a1b"
+  surface-inset: "#090a0c"
+  border: "#23252a"
+  control-border: "#34343a"
+  border-hover: "#3e3e44"
+  foreground: "#f7f8f8"
+  ink-muted: "#d0d6e0"
+  muted: "#8a8f98"
+  accent: "#5e6ad2"
+  accent-hover: "#515dc4"
+  accent-ink: "#ffffff"
+  accent-text: "#828fff"
+  accent-text-hover: "#a5afff"
+  inverse-surface: "#f7f8f8"
+  inverse-ink: "#010102"
+  success: "#27a644"
+  success-text: "#4ade80"
+  danger: "#f87171"
+  danger-text: "#fca5a5"
   warning: "#f0c265"
-  guided-surface: "#f3efe4"
 typography:
   display:
     fontFamily: "Be Vietnam Pro, Segoe UI, sans-serif"
-    fontSize: "clamp(42px, 5vw, 72px)"
-    fontWeight: 700
+    fontSize: "clamp(42px, 5.2vw, 68px)"
+    fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Be Vietnam Pro, Segoe UI, sans-serif"
-    fontSize: "38px"
+    fontSize: "40px"
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: 1.18
     letterSpacing: "-0.03em"
   workspace-heading:
     fontFamily: "Be Vietnam Pro, Segoe UI, sans-serif"
     fontSize: "2rem"
     fontWeight: 600
-    lineHeight: 1.25
+    lineHeight: 1.2
     letterSpacing: "-0.03em"
   body:
     fontFamily: "Be Vietnam Pro, Segoe UI, sans-serif"
@@ -57,20 +59,22 @@ typography:
     fontFamily: "Be Vietnam Pro, Segoe UI, sans-serif"
     fontSize: "14px"
     fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: 1.3
   command:
     fontFamily: "JetBrains Mono, monospace"
     fontSize: "13px"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.5
 rounded:
-  field: "4px"
-  button: "4px"
-  panel: "6px"
+  field: "8px"
+  button: "8px"
+  panel: "12px"
+  showcase: "16px"
+  pill: "9999px"
 spacing:
   inline-gap: "12px"
-  field-block: "11px"
-  control-inline: "20px"
+  field-block: "10px"
+  control-inline: "18px"
   panel-padding: "24px"
   desktop-gutter: "32px"
   mobile-gutter: "18px"
@@ -81,82 +85,74 @@ components:
     textColor: "{colors.accent-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.button}"
-    padding: "11px 20px"
+    padding: "10px 18px"
   button-primary-hover:
     backgroundColor: "{colors.accent-hover}"
   button-secondary:
+    backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.foreground}"
     typography: "{typography.label}"
     rounded: "{rounded.button}"
-    padding: "11px 20px"
+    padding: "10px 18px"
   field:
-    backgroundColor: "{colors.background}"
+    backgroundColor: "{colors.surface-inset}"
     textColor: "{colors.foreground}"
     rounded: "{rounded.field}"
-    padding: "11px 13px"
+    padding: "10px 13px"
   surface-panel:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.panel}"
 ---
 
-# Design System: Vietnamese Writing Skills (v2 — Archival Specimen Cabinet)
+# Design System: Vietnamese Writing Skills (v3 — Linear Obsidian Craft)
 
 ## Overview
 
-**Creative North Star: "Tủ Phiếu Biên Tập & Sơn Mài Kỹ Thuật"**
+On 02 December 2026 the website was refactored around the dark software-craft design system documented in [Linear's `DESIGN.md`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/linear.app/DESIGN.md) and adapted for full Vietnamese diacritic legibility.
 
-On 24 November 2026 the user selected a dual-ground archival editorial direction to give the product a distinct personality beyond standard SaaS dark-mode templates. Structural navigation, rule drawers, and inspector columns sit on **deep archival lacquer forest** (`background` / `surface`), while the Vietnamese writing sheets, skill-guided specimens, and blind A/B comparison plates sit on **warm archival calico paper** (`paper`) with crisp carbon ink (`paper-ink`). Chrome brass (`accent`) anchors primary actions and structural index lines; vermilion (`vermilion` / `danger-paper`) marks active editorial proof points and deletions.
+The interface uses a deep near-black canvas (`#010102`) layered through a four-step dark surface ladder (`#0f1011` → `#141516` → `#18191a` → `#191a1b`) with crisp `1px` tonal hairlines (`#23252a` / `#34343a` / `#3e3e44`), zero decorative drop shadows, and a single chromatic accent in Linear Lavender-Blue (`#5e6ad2` for primary controls and focus rings; `#828fff` for accessible dark-ground text links and technical tokens).
 
 **Key Characteristics:**
 
-- **Dual-ground contrast:** dark archival forest framing vs. high-legibility ivory paper specimen sheets.
-- **Sharp editorial joinery:** 4px/6px crisp architectural corners, 1px hairline rules, flat elevation (no shadows).
-- **Asymmetric first viewport on landing:** editorial headline + actions alongside the interactive comparison specimen inside the opening desktop viewport.
-- **Native ergonomics & progressive enhancement:** `@view-transition` cross-document fades, CSS `:has()` state styling, container-query comparison reflow, 44px interaction targets, and reduced-motion safeguards.
+- **Four-step dark luminance ladder:** elevation is communicated through surface brightness and `1px` hairline rules instead of drop shadows or light/dark card collisions.
+- **Sticky translucent header & wide hero showcase:** blurred obsidian header (`backdrop-filter: blur(16px)`), authoritative hero paired with a direct copy-ready `npx skills` CLI bar, and a full-width framed `ComparisonExplorer` window (`16px` radius).
+- **2×2 connected hairline capabilities grid:** seamless `1px`-gapped skill matrix lifting from `#0f1011` to `#141516` on hover.
+- **Accessible dark-mode contrast:** body ink `#f7f8f8` / `#d0d6e0`, metadata `#8a8f98` (>= 5:1 on surfaces), `#ffffff` on `#5e6ad2` buttons (5.22:1), `#828fff` text links (> 6.5:1), semantic green (`#27a644` / `#4ade80`) and soft red (`#f87171` / `#fca5a5`) reserved strictly for copy confirmation, inline diff changes, and error states.
+- **Respectful motion:** opt-in `@view-transition { navigation: auto; }` inside `@media (prefers-reduced-motion: no-preference)`, keeping essential non-motion color/border feedback intact for reduced-motion users.
 
 ## Colors
 
-Canonical tokens live in `web/frontend/app/globals.css`. Contrast stays >= 4.5:1 across both dark cabinet planes and light paper sheets:
+Canonical tokens live in `web/frontend/app/globals.css`.
 
-### Cabinet Planes (Dark Archival Lacquer Forest)
+### Canvas & Surface Ladder
 
-- **Deep lacquer canvas** (`background`): `#0b1614` page frame and sunken input beds inside dark drawers.
-- **Cabinet surface** (`surface`) and **raised drawer** (`surface-raised`): `#11211e` and `#182e2a` for inspection columns, navigation states, and unguided baseline specimens.
-- **Cabinet borders** (`border`, `control-border`): `#25403b` and `#486b64` hairline rules.
-- **Ivory reading white** (`foreground`) and **sage slate** (`muted`): `#f2efe6` and `#a3b8b1`.
+- **Canvas (`--background`):** `#010102` page frame, top bar backdrop, and footer.
+- **Surface 1 (`--surface`):** `#0f1011` comparison baseline, capability cells, workbench drafting bed, selection rail, and guide note panels.
+- **Surface 2 (`--surface-raised`):** `#141516` skill-guided output pane, inspector column, blind A/B Output A & B sheets, and secondary buttons.
+- **Surface 3 & 4 (`--surface-3`, `--surface-4`):** `#18191a` toolbars, skeleton lines, and `#191a1b` hover states.
+- **Inset Bed (`--surface-inset`):** `#090a0c` textarea beds, CLI command bar, code excerpts, and provenance bars.
+- **Hairlines (`--border`, `--control-border`, `--border-hover`):** `#23252a`, `#34343a`, and `#3e3e44`.
 
-### Specimen Planes (Archival Calico Paper)
+### Ink & Semantic Accents
 
-- **Specimen paper** (`paper`) and **paper tray** (`paper-subtle`): `#f3efe4` and `#e7e1d1` for `/check` drafting sheet, `/start` copyable prompt card, guided output comparison specimen, and neutral `/review` Output A & B sheets.
-- **Carbon ink** (`paper-ink`), **charcoal sage** (`paper-muted`), **forest link ink** (`paper-accent`), **paper rules** (`paper-border`, `paper-control-border`): `#141c1a`, `#44544f`, `#184d3b`, `#c9bfaa`, and `#7d7563`.
+- **Primary & Reading Ink (`--foreground`, `--ink-muted`, `--muted`):** `#f7f8f8`, `#d0d6e0`, and `#8a8f98`.
+- **Linear Lavender-Blue (`--accent`, `--accent-hover`, `--accent-text`):** `#5e6ad2`, `#515dc4`, and `#828fff` (`#a5afff` hover).
+- **Semantic Status:** `#27a644` / `#4ade80` for copy success and diff additions; `#f87171` / `#fca5a5` for errors and diff deletions; `#f0c265` for character/limit warnings.
 
-### Editorial Accents & Status
-
-- **Chrome brass** (`accent`, `accent-hover`, `accent-ink`): `#e8c55a`, `#f2d57c`, `#141a10`.
-- **Proofreader vermilion & semantic alerts**: `#f06b54` / `#ffb4b8` on dark; `#a82419` (`danger-paper`) on ivory paper; `#f0c265` (`warning`).
-
-**The Evidence Rule.** On `/examples` and `/`, dual-ground contrast distinguishes the baseline run from the skill-loaded run without claiming a quality score. On `/review`, both blind outputs (`a` and `b`) share the exact same archival ivory paper treatment so visual weight remains strictly unbiased.
+**The Evidence Rule.** On `/examples` and `/`, surface step (`#0f1011` vs `#141516`) plus heading accent separates the baseline run from the skill-loaded run without inventing quality scores. On `/review`, both blind outputs (`a` and `b`) share the exact same `#141516` panel treatment so visual weight remains strictly unbiased.
 
 ## Typography
 
-- **Display and Body Font:** self-hosted Be Vietnam Pro (400, 600, 700) with full Vietnamese diacritic legibility.
-- **Technical Identifiers & Commands:** self-hosted JetBrains Mono (`13px`) restricted strictly to skill IDs, CLI install commands, pattern codes, line/column locations, and numeric counts.
-- **Measures & Hierarchy:** display headline scales `clamp(42px, 5vw, 72px)` (`fontWeight: 700`, `-0.035em`); route headings use `38px`; workspace headings use `2rem`; reading copy stays within `73ch` at `1.85` line height; textarea editing uses `1.75` line height.
+- **Display and Body Font:** self-hosted Be Vietnam Pro (400, 600, 700) preserving Vietnamese tone marks cleanly across sizes.
+- **Monospace Font:** self-hosted JetBrains Mono (`13px`) restricted strictly to CLI commands, skill IDs, pattern codes, span locations, and numeric counts.
+- **Scale & Measure:** hero display `clamp(42px, 5.2vw, 68px)` (`fontWeight: 600`, `-0.035em`); route headings `40px`; workspace headings `2rem`; reading prose `16px` within `73ch` at `1.85` line height.
 
 ## Layout & Breakpoints
 
-- Shared container max-width: `1320px` with `32px` desktop gutters (`18px` at and below `600px`).
-- **Home Opening Stage (`.home-stage`):** 12-column asymmetric split (`minmax(0, 5fr)` editorial column + `minmax(0, 7fr)` live `ComparisonExplorer` specimen) above `1100px`, stacking cleanly into single column below `1100px`. `.comparison-explorer` uses `container-type: inline-size` so its internal 2-column outputs stack automatically whenever container width drops below `640px`.
-- **Capabilities & Use Ledger:** `.home-capabilities` uses ruled rows; `.use-section` places the highlighted ivory web-workspace sheet (`7fr`) beside stacked dark cabinet drawers (`5fr`) for chatbot packs and CLI agent installation.
-- **Workspace (`/check` & `/contribute`):** dual-ground workbench putting the ivory drafting `Editor` (`#f3efe4`) directly alongside the dark lacquer findings column (`#11211e`), with optional capability-gated `RewritePanel` below comparing original draft (dark surface) with proposed rewrite (ivory paper + inline `<del>`/`<ins>` diff).
-- **Onboarding (`/start`):** sticky dark cabinet rail beside setup instructions and ivory tear-off prompt sheet.
-- **Reading (`/examples`, `/guide`, `/about`):** dual-column editorial index + `73ch` prose layout.
-- **Blind Review (`/review`):** archival cabinet frame with balanced dual ivory specimen sheets for Output A and Output B.
+- Shared container width: `1200px` with `32px` desktop gutters (`18px` at and below `600px`).
+- **Home (`/`):** hero title + actions alongside the copyable `npx skills` CLI install card (`7fr / 5fr`), followed by the full-width `16px`-radius `ComparisonExplorer` window, the 2×2 connected hairline `.capability-list`, asymmetric 6/6 launch paths, and crisp hairline FAQ.
+- **Workbench (`/check` & `/contribute`):** `#0f1011` left drafting column paired with `#141516` inspector findings column and inline diff `RewritePanel` below.
+- **Onboarding (`/start`):** sticky `#0f1011` selection rail beside setup instructions, `#090a0c` copyable prompt bed, and bottom CLI install band.
+- **Blind Review (`/review`) & Reading (`/examples`, `/guide`, `/about`):** dark obsidian framing with `73ch` measure and identical `#141516` A/B specimen panes.
 
-## Elevation, Motion & Controls
-
-- Strictly flat architecture: zero box-shadows, 1px hairline borders only, crisp `4px`/`6px` corners.
-- Progressive cross-document `@view-transition { navigation: auto; }` gated inside `@media (prefers-reduced-motion: no-preference)`.
-- Controls keep >= 44px touch height, native `<details>`/`<select>`/`<input>` semantics, CSS `:has(:checked)` selection states, and visible `2px` focus outlines (`4px` offset).
-
-Design references: [GoogleChrome/modern-web-guidance](https://github.com/googlechrome/modern-web-guidance), [Impeccable 4.8.0](https://github.com/pbakaus/impeccable/tree/c8891a9ae865d6ee311836ae5199bfce0fe115b1), [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/dd9a1b4cf9f67ca2e326f646d93e101b2778db30). See [PRODUCT.md](PRODUCT.md) and [.impeccable/surfaces/](.impeccable/surfaces/).
+Design references: [VoltAgent/awesome-design-md — Linear](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/linear.app/DESIGN.md), [GoogleChrome/modern-web-guidance](https://github.com/googlechrome/modern-web-guidance), [Impeccable 4.8.0](https://github.com/pbakaus/impeccable/tree/c8891a9ae865d6ee311836ae5199bfce0fe115b1). See [PRODUCT.md](PRODUCT.md) and [.impeccable/surfaces/](.impeccable/surfaces/).

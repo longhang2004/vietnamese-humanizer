@@ -17,7 +17,7 @@
 .privacy {
   max-width: 73ch;
   margin-top: 12px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .study {
@@ -60,7 +60,7 @@
 }
 
 .disclosure summary::marker {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .disclosure p {
@@ -97,7 +97,7 @@
 }
 
 .source h2 {
-  scroll-margin-top: 104px;
+  scroll-margin-top: 88px;
 }
 
 .source h3 {
@@ -114,7 +114,7 @@
   line-height: 1.85;
 }
 
-/* Strictly identical archival ivory specimen plates for unbiased blind comparison */
+/* Strictly identical Linear surface-raised specimen plates for unbiased blind comparison */
 .outputs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -128,19 +128,19 @@
 }
 
 .output {
-  background: var(--paper);
-  color: var(--paper-ink);
+  background: var(--surface-raised);
+  color: var(--foreground);
 }
 
 .output + .output {
-  border-inline-start: 1px solid var(--paper-border);
+  border-inline-start: 1px solid var(--border);
 }
 
 .output h3 {
   margin-bottom: 18px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--paper-border);
-  color: var(--paper-accent);
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -174,17 +174,18 @@
   padding: 10px 14px;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-field);
-  background: var(--background);
+  background: var(--surface-inset);
   cursor: pointer;
 }
 
 .choice:hover {
+  border-color: var(--border-hover);
   background: var(--surface-raised);
 }
 
 .choice:has(:checked) {
   border-color: var(--accent);
-  background: var(--surface-raised);
+  background: var(--accent-soft);
 }
 
 .choice:has(:focus-visible),
@@ -262,12 +263,12 @@
 
 .receipt {
   margin-bottom: 20px;
-  color: var(--accent);
+  color: var(--success-text);
 }
 
 .error {
   margin-top: 16px;
-  color: var(--danger);
+  color: var(--danger-text);
   overflow-wrap: anywhere;
 }
 
@@ -306,7 +307,7 @@
 .skeleton div {
   height: 20px;
   border-radius: var(--radius-field);
-  background: var(--surface-raised);
+  background: var(--surface-3);
 }
 
 .skeleton div:last-child {
@@ -339,7 +340,7 @@
   }
 
   .output + .output {
-    border-top: 1px solid var(--paper-border);
+    border-top: 1px solid var(--border);
     border-inline-start: 0;
   }
 

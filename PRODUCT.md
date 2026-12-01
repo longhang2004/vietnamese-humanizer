@@ -20,11 +20,11 @@ The website offers a rule-based checker and downloads/prompts for chatbots. AI r
 
 ## Capabilities and Constraints
 
-Four skills, 49 rule patterns, six specialized writing profiles plus preservation, 103 corpus examples and 161 benchmark cases on the current main development line (tagged release v0.8.0). There is no independently human-reviewed quality baseline. The ChatGPT plugin is packaged but has no public listing. GitHub is the canonical repository; the site is deployed on Vercel.
+Four skills, 49 rule patterns, six specialized writing profiles plus preservation, 103 corpus examples and 161 benchmark cases on the current main development line (tagged release v0.8.1). There is no independently human-reviewed quality baseline. The ChatGPT plugin is packaged but has no public listing. GitHub is the canonical repository; the site is deployed on Vercel.
 
 ## Brand Commitments
 
-Vietnamese Writing Skills. Direct, natural Vietnamese UI copy. On 24-11-2026 the user selected the dual-ground archival editorial direction ("Tủ Phiếu Biên Tập & Sơn Mài Kỹ Thuật"): deep archival forest lacquer structural surfaces paired with warm calico ivory specimen sheets for Vietnamese reading and editing, chrome-brass primary actions and proofreader vermilion marks. Preserve a usable path for nontechnical readers.
+Vietnamese Writing Skills. Direct, natural Vietnamese UI copy. On 02-12-2026 the website adopted a Linear-inspired dark software-craft system (`#010102` near-black canvas, four-step dark surface ladder `#0f1011` → `#191a1b`, `1px` tonal hairlines `#23252a`, and Linear lavender-blue `#5e6ad2` / `#828fff` functional accent) paired with self-hosted Be Vietnam Pro and JetBrains Mono. Preserve a usable path for nontechnical readers alongside immediate CLI agent installation.
 
 ## Evidence on Hand
 
