@@ -6,6 +6,17 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-01
+
+### Added
+
+- Direct copy-ready `npx skills` CLI install command surfaced on the `/` landing hero, agent drawer, and `/start` CLI band with per-skill `--skill <id>` selection (`InstallCommand.tsx`, `InstallCommand.test.tsx`).
+- Deeper Vietnamese naturalness and anti-formulaic editing guidance across `humanizer-vi` (`0.6.0`) and `translationese-cleaner-vi` (`0.3.0`): copula avoidance, trailing participial calques, false ranges, synonym cycling, boldface inline-header repetition, stacked hedges and vague attributions, natural Vietnamese clause connectors, `một + abstract noun`, `được / bị` polarity, nested `của` chains, sterile-voice anti-goal, and a second-pass self-audit step, with source attribution notes in `docs/sources.md`.
+
+### Changed
+
+- Migrated JavaScript frontend package management, `scripts/dev.py`, Web CI workflows, contract tests, and documentation from `npm` (`package-lock.json`) to `pnpm` (`pnpm@10.13.1`, `pnpm-lock.yaml`).
+
 ## [0.8.0] - 2026-11-27
 
 ### Added
