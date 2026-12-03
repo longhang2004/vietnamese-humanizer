@@ -15,7 +15,7 @@ THESIS: Make one considered reading and one unbiased database-persisted vote the
 
 OWN-WORLD: Linear obsidian container (`#010102` / `#0f1011`) enclosing strictly identical `#141516` Output A and Output B panels separated by `1px solid #23252a` hairlines, lavender-blue submit CTA (`#5e6ad2`), `:has(:checked)` radio/checkbox states and 44px targets. Output A and Output B keep strictly identical visual weight.
 
-STORY: Read source draft and request, compare blind specimen panes A and B neutrally, mark optional reasons, submit vote safely with retry support, and load next case.
+STORY: Read source draft and request, compare blind specimen panes A and B neutrally (with a narrow-viewport toggle between Cả hai, Bản A, and Bản B that preserves DOM order and visual parity), pick A/B/Hòa/Bỏ qua, review optional relative-advantage reason hints (shown only when choosing A or B), submit safely with retry support, and load next case.
 
 FIRST VIEWPORT: Route heading and honest progress disclosure sit cleanly above source header and equal A/B specimen panes. Mobile keeps DOM order (source, A, B, ballot).
 
