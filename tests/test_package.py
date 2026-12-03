@@ -135,7 +135,7 @@ def test_release_workflow_is_tag_gated_and_uses_trusted_publishing() -> None:
     assert "GITHUB_REF_NAME" in tag_check["run"]
     assert "f'v{version}'" in tag_check["run"]
     upload = next(
-        step for step in build["steps"] if step.get("uses") == "actions/upload-artifact@v6"
+        step for step in build["steps"] if step.get("uses") == "actions/upload-artifact@v7"
     )
     assert upload["with"] == {
         "name": "python-distributions",
@@ -148,7 +148,7 @@ def test_release_workflow_is_tag_gated_and_uses_trusted_publishing() -> None:
     assert publish["environment"] == "pypi"
     assert publish["permissions"] == {"id-token": "write"}
     assert publish["steps"][0] == {
-        "uses": "actions/download-artifact@v7",
+        "uses": "actions/download-artifact@v8",
         "with": {"name": "python-distributions", "path": "dist/"},
     }
     assert publish["steps"][1]["uses"] == "pypa/gh-action-pypi-publish@release/v1"
@@ -164,7 +164,7 @@ def test_release_workflow_is_tag_gated_and_uses_trusted_publishing() -> None:
     assert '--repo "$GITHUB_REPOSITORY"' in create_release["run"]
     assert "user-downloads/vietnamese-writing-skills-user-packs.zip" in create_release["run"]
     downloads = [step["with"]["name"] for step in release["steps"]
-                 if step.get("uses") == "actions/download-artifact@v7"]
+                 if step.get("uses") == "actions/download-artifact@v8"]
     assert downloads == ["python-distributions", "user-downloads"]
 
 

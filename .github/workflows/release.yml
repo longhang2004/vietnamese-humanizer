@@ -13,8 +13,8 @@ jobs:
     name: Build distributions
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
           cache: pip
@@ -38,12 +38,12 @@ jobs:
           from vietnamese_writing_skills.cli.export_user_packs import build_packs, zip_bytes;
           Path('build').mkdir(exist_ok=True);
           Path('build/vietnamese-writing-skills-user-packs.zip').write_bytes(zip_bytes(build_packs(Path.cwd())))"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: python-distributions
           path: dist/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: user-downloads
           path: build/vietnamese-writing-skills-user-packs.zip
@@ -57,7 +57,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: python-distributions
           path: dist/
@@ -72,11 +72,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: python-distributions
           path: dist/
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: user-downloads
           path: user-downloads/
