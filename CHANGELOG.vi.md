@@ -15,6 +15,17 @@ Tuân theo cấu trúc Keep a Changelog. Chưa cam kết Semantic Versioning tr�
 - Cải thiện độ sẵn sàng pilot chấm mù A/B (`LON-123`): thêm thanh chuyển xem `Cả hai / Bản A / Bản B` trên màn hình hẹp và mô tả 4 tiêu chí điểm hơn qua `aria-describedby` ở `ABReview.tsx`/`ABReview.module.css`, thống nhất `Hòa` (`tie`) không gửi kèm lý do ở cả UI lẫn `ABVoteRequest`, bật `pool_pre_ping`/`pool_recycle` cho Postgres, seed sẵn study khi khởi động `lifespan()`, và phân bổ cold-start ưu tiên case ít lượt gán nhất trong `ab_reviews.py`.
 - Siết regex `VI-TRA-S06` bằng `(?<!\blà )` để cụm danh ngữ như `"là một cách nhanh chóng để..."` không bị báo nhầm.
 
+## [0.8.1] - 2026-12-01
+
+### Added
+
+- Đưa trực tiếp dòng lệnh cài `npx skills` kèm nút sao chép lên vùng mở đầu trang chủ (`/`), ngăn **Trong AI agent** và mục cài CLI trên `/start`, hỗ trợ chọn cài cả 4 skill hoặc từng skill `--skill <id>` (`InstallCommand.tsx`, `InstallCommand.test.tsx`).
+- Bổ sung hướng dẫn viết tiếng Việt tự nhiên và chống văn khuôn mẫu trong `humanizer-vi` (`0.6.0`) và `translationese-cleaner-vi` (`0.3.0`): né động từ đơn giản bằng cụm màu mè (*copula avoidance*), đuôi bình giải phân từ `, qua đó góp phần…`, khoảng liệt kê giả `"từ X đến Y"`, xoay vòng từ đồng nghĩa cưỡng ép, lặp chữ ở tiêu đề in đậm, rào đón xếp lớp và dẫn nguồn mơ hồ, nối câu thuần Việt thay chuỗi liên từ sách giáo khoa, cụm `một + danh từ trừu tượng`, lệch sắc thái `được / bị`, chuỗi sở hữu `của … của …`, quy tắc tránh gọt phẳng thành giọng vô trùng, cùng lượt tự rà chống văn mẫu ở Pha 2 và đối chiếu nguồn trong `docs/sources.md`.
+
+### Changed
+
+- Chuyển quản lý gói frontend, `scripts/dev.py`, Web CI, kiểm thử hợp đồng và tài liệu dự án từ `npm` (`package-lock.json`) sang `pnpm` (`pnpm@10.13.1`, `pnpm-lock.yaml`).
+
 ## [0.8.0] - 2026-11-27
 
 ### Added

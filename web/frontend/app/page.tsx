@@ -11,24 +11,35 @@ export default function HomePage() {
     <>
       <section className="home-stage" aria-labelledby="home-title">
         <div className="home-stage-lead">
-          <h1 id="home-title">
-            Sửa câu chữ.
-            <br />
-            <span>Giữ giọng riêng.</span>
-          </h1>
-          <div className="home-summary">
-            <p>
-              Soát lỗi tiếng Việt, tìm chỗ câu còn gượng và giữ cách viết nhất
-              quán. Kiểm tra bản thảo trên web hoặc biên tập trong chatbot bạn
-              quen dùng.
-            </p>
-            <div className="home-actions">
-              <Link href="/check" className="button-primary">
-                Soát văn bản <Icon name="arrow" width="18" height="18" />
-              </Link>
-              <Link href="/start" className="button-secondary">
-                Dùng trong chatbot
-              </Link>
+          <div className="home-stage-title">
+            <h1 id="home-title">
+              Sửa câu chữ.
+              <br />
+              <span>Giữ giọng riêng.</span>
+            </h1>
+            <div className="home-summary">
+              <p>
+                Soát lỗi tiếng Việt, tìm chỗ câu còn gượng và giữ cách viết nhất
+                quán. Kiểm tra bản thảo trên web hoặc biên tập trong chatbot bạn
+                quen dùng.
+              </p>
+              <div className="home-actions">
+                <Link href="/check" className="button-primary">
+                  Soát văn bản <Icon name="arrow" width="18" height="18" />
+                </Link>
+                <Link href="/start" className="button-secondary">
+                  Dùng trong chatbot
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="home-stage-side">
+            <div className="home-install">
+              <InstallCommand
+                variant="hero"
+                label="Cài trực tiếp vào AI agent"
+              />
             </div>
             <p className="home-facts">
               4 skill chuyên biệt · 49 quy tắc soát · 103 ví dụ có rà bảo toàn
@@ -62,11 +73,13 @@ export default function HomePage() {
         className="home-capabilities"
         aria-labelledby="capabilities-title"
       >
-        <div>
-          <h2 id="capabilities-title">Bạn muốn sửa chỗ nào?</h2>
-          <p className="section-description">
-            Bạn có thể dùng riêng từng bộ hướng dẫn theo việc cần làm.
-          </p>
+        <div className="capabilities-head">
+          <div>
+            <h2 id="capabilities-title">Bạn muốn sửa chỗ nào?</h2>
+            <p className="section-description">
+              Bạn có thể dùng riêng từng bộ hướng dẫn theo việc cần làm.
+            </p>
+          </div>
         </div>
         <dl className="capability-list">
           {starterSkills.map((skill) => (
@@ -91,13 +104,15 @@ export default function HomePage() {
         </div>
         <div className="use-layout">
           <article className="use-plate-primary">
-            <h3>Trên web</h3>
-            <p>
-              Dán một đoạn văn trên tờ phiếu soạn thảo, chọn nhóm cần kiểm tra
-              và xem từng vị trí được đánh dấu cùng gợi ý viết lại theo ngữ
-              cảnh.
-            </p>
-            <Link href="/check" className="use-plate-action">
+            <div>
+              <h3>Trên web</h3>
+              <p>
+                Dán một đoạn văn trên tờ phiếu soạn thảo, chọn nhóm cần kiểm tra
+                và xem từng vị trí được đánh dấu cùng gợi ý viết lại theo ngữ
+                cảnh.
+              </p>
+            </div>
+            <Link href="/check" className="button-primary use-plate-action">
               Soát văn bản <Icon name="arrow" width="16" height="16" />
             </Link>
           </article>
@@ -126,7 +141,7 @@ export default function HomePage() {
                   <Icon name="external" width="15" height="15" />
                 </a>
               </div>
-              <InstallCommand />
+              <InstallCommand allowSkillSelect />
             </article>
           </div>
         </div>

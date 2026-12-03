@@ -19,7 +19,7 @@
 
 .header p {
   margin-top: 16px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .header > a {
@@ -37,7 +37,7 @@
 
 .choices {
   position: sticky;
-  top: 104px;
+  top: 88px;
   display: grid;
   gap: 28px;
   padding: 24px;
@@ -57,6 +57,7 @@
   margin-bottom: 14px;
   font-size: 14px;
   font-weight: 600;
+  color: var(--foreground);
 }
 
 .platforms {
@@ -70,14 +71,14 @@
   padding: 10px 8px;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-field);
-  background: var(--background);
+  background: var(--surface-inset);
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
 }
 
 .platform:hover:not(:disabled) {
-  border-color: var(--foreground);
+  border-color: var(--border-hover);
   color: var(--foreground);
   background: var(--surface-raised);
 }
@@ -119,7 +120,7 @@
 .prompt h2 {
   font-size: 24px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .nativeSetup,
@@ -131,7 +132,7 @@
 .setup li,
 .promptHeading p {
   max-width: 73ch;
-  color: var(--muted);
+  color: var(--ink-muted);
   line-height: 1.8;
 }
 
@@ -190,13 +191,13 @@
   font-weight: 600;
 }
 
-/* Archival calico ivory tear-off prompt sheet */
+/* Linear dark recessed prompt bed matching code/document editors */
 .promptField {
   min-height: 304px;
   resize: vertical;
-  background: var(--paper);
-  border-color: var(--paper-control-border);
-  color: var(--paper-ink);
+  background: var(--surface-inset);
+  border-color: var(--control-border);
+  color: var(--foreground);
   font-size: 15px;
   line-height: 1.8;
 }
@@ -212,7 +213,7 @@
 .copyStatus {
   min-height: 24px;
   max-width: 60ch;
-  color: var(--accent);
+  color: var(--success-text);
   font-size: 14px;
 }
 
@@ -234,7 +235,7 @@
 .fullGuide p,
 .references p,
 .references li {
-  color: var(--muted);
+  color: var(--ink-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -258,7 +259,7 @@
 }
 
 .references summary::marker {
-  color: var(--vermilion);
+  color: var(--accent-text);
 }
 
 .references ul {
