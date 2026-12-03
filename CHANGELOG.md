@@ -6,6 +6,7 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ### Added
 
+- Five deterministic naturalness and translationese linter rules (`VI-TRA-S09` for `một sự + abstract noun`, `VI-TRA-S10` for nested `của ... của ...` chains, `VI-HUM-L04` for ornate copula avoidance, `VI-HUM-S05` for trailing participial calques, and `VI-HUM-D06` for stacked hedges) paired with 10 contextual benchmark cases in `benchmarks/cases/v08-naturalness-patterns.jsonl` (5 `clean_rewrite`, 5 `no_change`, bringing totals to 54 patterns and 179 benchmark cases).
 - Benchmark restraint and calque suite `benchmarks/cases/new-pattern-restraint.jsonl` (8 cases: 3 true-positive `clean_rewrite` and 5 `no_change` exception controls covering `VI-TRA-S06..S08` and `VI-HUM-D04..D05`, bringing the total to 169 cases) plus expanded negative/false-positive linter unit coverage in `tests/test_lint_vietnamese.py`.
 
 ### Changed

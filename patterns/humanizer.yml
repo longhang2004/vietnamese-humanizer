@@ -446,3 +446,111 @@ patterns:
   - trao-phung
   - giai-thich-thua
   min_occurrences: 1
+- id: VI-HUM-L04
+  name: ne-dong-tu-la-hoa-my
+  skill: humanizer-vi
+  category: lexical
+  finding_type: heuristic
+  scope: phrase
+  aggregation: single
+  severity: low
+  confidence: high
+  summary: Né chữ "là" đơn giản bằng cụm hoa mỹ kiểu "tự hào sở hữu", "đóng vai trò như một" hoặc "đứng như một biểu tượng của".
+  signals:
+    regex:
+    - '\b(?:đóng vai trò như một|tự hào sở hữu|mang trong mình sứ mệnh|được xem như một minh chứng(?: sống động)? cho|đứng như một biểu tượng của)\b'
+  why_it_matters: Những cụm né "là" tạo giọng quảng bá kịch tính và không cung cấp thêm thông tin kiểm chứng được.
+  rewrite_strategy:
+  - Đổi về "là" hoặc động từ mô tả trực tiếp chức năng, giữ nguyên số liệu và sự kiện gốc.
+  bad_examples:
+  - text: Quán cà phê nhỏ này tự hào sở hữu thực đơn gồm 12 món rang xay tại chỗ.
+    reason: Dùng "tự hào sở hữu" thay cho "có" hoặc "phục vụ" làm giọng câu khoa trương.
+  - text: Cổng thông tin mới đóng vai trò như một cầu nối trực tiếp giữa phòng hỗ trợ và người dùng.
+    reason: Cụm "đóng vai trò như một" dài và gượng hơn cách nói trực tiếp "giúp kết nối" hoặc "là kênh kết nối".
+  good_examples:
+  - mode: clean_rewrite
+    text: Quán cà phê nhỏ này có thực đơn gồm 12 món rang xay tại chỗ.
+    reason: Nói thẳng sự kiện có sẵn mà không tô vẽ cảm xúc.
+  - mode: no_change
+    text: Thiết kế này được xem như phương án dự phòng khi mất kết nối mạng.
+    reason: Cụm trung tính gọi đúng chức năng kỹ thuật, không mắc lối hoa mỹ.
+  exceptions:
+  - Trích dẫn phát ngôn thương hiệu, diễn văn kỷ niệm hoặc bài PR có ý định biểu cảm đã duyệt.
+  false_positive_risk: low
+  tags:
+  - hoa-my
+  - dong-tu-yeu
+  - giong-quang-cao
+  min_occurrences: 1
+- id: VI-HUM-S05
+  name: duoi-phan-tu-gop-phan
+  skill: humanizer-vi
+  category: structural
+  finding_type: heuristic
+  scope: paragraph
+  aggregation: density
+  severity: low
+  confidence: medium
+  summary: Lặp mệnh đề đuôi sau dấu phẩy (", góp phần...", ", phản ánh...", ", khẳng định...") để bình luận thêm ở cuối câu.
+  signals:
+    regex:
+    - ',\s+(?:qua đó\s+)?(?:góp phần|nhấn mạnh|phản ánh|khẳng định|thể hiện rõ|tạo tiền đề cho|mở ra cơ hội)\b'
+  why_it_matters: Nhiều câu liên tiếp gắn thêm đuôi phân từ bình luận dễ bịa quan hệ nhân quả rộng hơn dữ kiện thật và tạo nhịp viết rập khuôn.
+  rewrite_strategy:
+  - Cắt phần bình luận mở rộng thiếu căn cứ, hoặc tách thành một câu riêng nếu vế sau mang dữ kiện thật.
+  bad_examples:
+  - text: Nhóm rút gọn quy trình duyệt đơn từ năm xuống hai bước, góp phần nâng cao năng lực cạnh tranh toàn diện của công ty.
+    reason: Gắn đuôi ", góp phần..." mở rộng kết luận chưa có số liệu trong đầu vào.
+  - text: Ứng dụng hỗ trợ phím tắt cho bảng kê, phản ánh bước chuyển mình mạnh mẽ trong trải nghiệm người dùng.
+    reason: Đuôi ", phản ánh..." lặp nhịp nâng tầm tầm quan trọng không cần thiết.
+  good_examples:
+  - mode: clean_rewrite
+    text: Nhóm rút gọn quy trình duyệt đơn từ năm xuống hai bước.
+    reason: Dừng đúng ở dữ kiện thực tế đã xác nhận.
+  - mode: no_change
+    text: Nhóm hoàn thiện bộ lọc tìm kiếm trong quý 2, qua đó rút ngắn thời gian tra cứu hồ sơ từ 4 phút xuống 30 giây.
+    reason: Dùng một lần duy nhất trong đoạn và theo sau là dữ kiện thời gian đo được cụ thể.
+  exceptions:
+  - Khi vế sau dấu phẩy nêu tác động có căn cứ trực tiếp trong ngữ cảnh và không lặp lại trong cùng đoạn.
+  false_positive_risk: medium
+  tags:
+  - menh-de-duoi
+  - dich-sat
+  - mat-do
+  min_occurrences: 2
+- id: VI-HUM-D06
+  name: rao-truoc-chong-cheo
+  skill: humanizer-vi
+  category: discourse
+  finding_type: preference
+  scope: sentence
+  aggregation: single
+  severity: low
+  confidence: high
+  summary: Chồng nhiều lớp rào trước kiểu "không thể phủ nhận thực tế rằng" hoặc "về cơ bản mà nói thì" trước khi vào ý chính.
+  signals:
+    regex:
+    - '\b(?:không thể phủ nhận(?: một)? thực tế rằng|rõ ràng là không thể phủ nhận|về cơ bản mà nói thì|có thể nói một cách khách quan rằng|cần phải thừa nhận một điều rằng|nhìn chung thì có thể thấy rằng)\b'
+  why_it_matters: Các cụm rào trước dài dòng làm chậm lập luận chính và mang giọng thuyết giảng rập khuôn.
+  rewrite_strategy:
+  - Bỏ cụm mở rào trước để đi thẳng vào mệnh đề chính, chỉ giữ độ dè dặt khi chứng cứ thực sự có giới hạn.
+  bad_examples:
+  - text: Không thể phủ nhận một thực tế rằng chi phí máy chủ tăng 15% trong quý vừa qua.
+    reason: Rào trước dài dòng cho một số liệu vốn đã rõ ràng.
+  - text: Về cơ bản mà nói thì giao diện mới giúp người kiểm thử tìm lỗi nhanh hơn.
+    reason: Chêm cụm rào trước thừa làm câu dài và giảm tính dứt khoát.
+  good_examples:
+  - mode: clean_rewrite
+    text: Chi phí máy chủ tăng 15% trong quý vừa qua.
+    reason: Giữ nguyên mức tăng 15% và loại bỏ cụm rào trước thừa.
+  - mode: no_change
+    text: Số liệu tháng 11 mới phản ánh nhóm thử nghiệm nội bộ, chưa đại diện cho toàn bộ khách hàng.
+    reason: Giới hạn phạm vi dựa trên căn cứ thật, không dùng sáo ngữ rào trước.
+  exceptions:
+  - Lời thoại nhân vật cố ý diễn đạt ngập ngừng hoặc văn phong khẩu ngữ mô phỏng lời nói.
+  false_positive_risk: low
+  tags:
+  - rao-truoc
+  - loi-dan
+  - chung-chung
+  min_occurrences: 1

@@ -500,3 +500,76 @@ patterns:
   - chu-ngu-vo-tri
   - dong-tu
   min_occurrences: 2
+- id: VI-TRA-S09
+  name: mot-su-danh-tu-truu-tuong
+  skill: translationese-cleaner-vi
+  category: structural
+  finding_type: preference
+  scope: phrase
+  aggregation: single
+  severity: low
+  confidence: medium
+  summary: Dịch mạo từ "a/an + abstract noun" thành "một sự + danh từ trừu tượng" thay vì dùng động từ hoặc tính từ trực tiếp.
+  signals:
+    regex:
+    - '\b(?:mang lại|tạo ra|tạo nên|đem lại) một sự (?:cải thiện|thay đổi|gia tăng|sụt giảm|khác biệt|đột phá|chuyển đổi|tăng trưởng|nâng cấp)\b'
+    - '\blà một sự (?:cải thiện|gia tăng|sụt giảm|nâng cấp|chuyển đổi|đột phá) (?:đáng kể|lớn|rõ rệt|vượt bậc)\b'
+  why_it_matters: Giữ nguyên chữ "một sự" theo mạo từ tiếng Anh làm câu rườm rà và mang văn phong dịch khi tiếng Việt diễn đạt gọn bằng động từ hoặc tính từ.
+  rewrite_strategy:
+  - Đổi thành động từ hoặc tính từ chính như "cải thiện rõ", "tăng", "giảm", giữ nguyên mức định lượng đã có.
+  bad_examples:
+  - text: Bản vá lần này mang lại một sự cải thiện đáng kể về thời gian khởi động ứng dụng.
+    reason: Cụm "mang lại một sự cải thiện" dịch từ "brings a significant improvement" dài hơn động từ trực tiếp.
+  - text: Cập nhật bộ nhớ đệm là một sự nâng cấp rõ rệt cho máy chủ.
+    reason: Dùng danh hóa kèm mạo từ "một sự" thay vì nói thẳng mức nâng cấp.
+  good_examples:
+  - mode: clean_rewrite
+    text: Bản vá lần này cải thiện đáng kể thời gian khởi động ứng dụng.
+    reason: Dùng động từ trực tiếp và giữ nguyên đánh giá "đáng kể" có sẵn.
+  - mode: no_change
+    text: Một sự cố mất điện lúc 14:00 khiến hai máy chủ khởi động lại.
+    reason: '"Một sự cố" đếm đúng một biến cố đơn lẻ, không phải danh hóa trừu tượng.'
+  exceptions:
+  - Khi cần đếm hoặc tách rạch ròi một sự kiện, sự cố hay thay đổi đơn lẻ so với các biến cố khác.
+  false_positive_risk: low
+  tags:
+  - dich-sat
+  - danh-hoa
+  - mao-tu
+  min_occurrences: 1
+- id: VI-TRA-S10
+  name: chuoi-so-huu-cua-long-nhau
+  skill: translationese-cleaner-vi
+  category: structural
+  finding_type: heuristic
+  scope: sentence
+  aggregation: single
+  severity: low
+  confidence: medium
+  summary: Lồng hai lớp quan hệ sở hữu "của ... của ..." quá sát nhau theo trật tự genitive tiếng Anh.
+  signals:
+    regex:
+    - '\bcủa\s+(?:(?!\b(?:và|hoặc|hay|nhưng|còn|chứ|từ|đến|trong|trên|với|theo|cho)\b)[^\s,.!?;:\n]+)(?:\s+(?:(?!\b(?:và|hoặc|hay|nhưng|còn|chứ|từ|đến|trong|trên|với|theo|cho)\b)[^\s,.!?;:\n]+)){0,3}\s+của\b'
+  why_it_matters: Nhiều cụm "của" nối tiếp theo chuỗi "X of Y of Z" làm người đọc phải lùi lại giải mã quan hệ bao chứa.
+  rewrite_strategy:
+  - Đảo thành khung Đề–Thuyết ("Ở ...", "Trên ...") hoặc ghép cụm định danh ngắn tự nhiên mà không tự thêm chủ thể.
+  bad_examples:
+  - text: Việc tối ưu truy vấn của mô-đun của hệ thống kế toán giúp giảm tải máy chủ.
+    reason: Hai lớp "của" nối liền sát nhau theo trật tự dịch từ "the module of the accounting system".
+  - text: Nhóm đọc lại nhật ký của phiên bản của dịch vụ thanh toán.
+    reason: Chuỗi sở hữu lồng hai tầng khiến câu nặng và có thể gộp gọn ngữ cảnh.
+  good_examples:
+  - mode: clean_rewrite
+    text: Trong hệ thống kế toán, việc tối ưu truy vấn ở mô-đun báo cáo giúp giảm tải máy chủ.
+    reason: Tách phạm vi sang đầu câu theo cấu trúc Đề–Thuyết tự nhiên.
+  - mode: no_change
+    text: Kết quả của tháng 3 tốt hơn dự kiến của năm ngoái.
+    reason: Hai cụm "của" nằm ở hai vế so sánh độc lập chứ không lồng nhau.
+  exceptions:
+  - Tên cơ quan, học hàm, chức danh hoặc trích dẫn điều khoản pháp lý bắt buộc giữ nguyên tầng cấp chính thức.
+  false_positive_risk: medium
+  tags:
+  - dich-sat
+  - so-huu
+  - chuoi-danh-tu
+  min_occurrences: 1

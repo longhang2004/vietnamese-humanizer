@@ -671,3 +671,66 @@ def test_hidden_translationese_and_spoken_satire_patterns() -> None:
     assert "VI-HUM-D05" in ids(satire_contrast_cliche, "humanizer-vi")
     assert "VI-HUM-D05" not in ids("Họp 3 tiếng để đổi cỡ chữ từ 14 lên 16.", "humanizer-vi")
     assert "VI-HUM-D05" not in ids(literary_criticism, "humanizer-vi")
+
+
+def test_v08_naturalness_patterns_and_boundary_controls() -> None:
+    abstract_noun = (
+        "Bản vá lần này mang lại một sự cải thiện đáng kể về thời gian khởi động."
+    )
+    literal_incident = (
+        "Lúc 14:00 thứ Ba, một sự cố mất điện khiến hai máy chủ khởi động lại."
+    )
+    assert "VI-TRA-S09" in ids(abstract_noun, "translationese-cleaner-vi")
+    assert "VI-TRA-S09" not in ids(literal_incident, "translationese-cleaner-vi")
+
+    nested_cua = (
+        "Việc tối ưu truy vấn của mô-đun của hệ thống kế toán giúp giảm tải máy chủ."
+    )
+    independent_cua = (
+        "Kết quả doanh thu của tháng 3 cao hơn 12% so với dự kiến của năm ngoái."
+    )
+    assert "VI-TRA-S10" in ids(nested_cua, "translationese-cleaner-vi")
+    assert "VI-TRA-S10" not in ids(independent_cua, "translationese-cleaner-vi")
+
+    fancy_copula = (
+        "Quán cà phê nhỏ này tự hào sở hữu thực đơn gồm 12 món rang xay tại chỗ."
+    )
+    neutral_role = (
+        "Thiết kế này được xem như phương án dự phòng khi mất kết nối mạng."
+    )
+    assert "VI-HUM-L04" in ids(fancy_copula, "humanizer-vi")
+    assert "VI-HUM-L04" not in ids(neutral_role, "humanizer-vi")
+
+    dense_participle = (
+        "Nhóm rút gọn quy trình duyệt đơn từ năm xuống hai bước, góp phần nâng cao "
+        "năng lực cạnh tranh. Bản cập nhật thêm phím tắt, phản ánh bước chuyển mình."
+    )
+    single_measured = (
+        "Nhóm hoàn thiện bộ lọc tìm kiếm trong quý 2, qua đó rút ngắn thời gian tra cứu."
+    )
+    split_participle = (
+        "Nhóm rút gọn quy trình duyệt đơn, góp phần giảm thời gian chờ.\n\n"
+        "Bản cập nhật thêm phím tắt, phản ánh phản hồi của đội hỗ trợ."
+    )
+    assert "VI-HUM-S05" in ids(dense_participle, "humanizer-vi")
+    assert "VI-HUM-S05" not in ids(single_measured, "humanizer-vi")
+    assert "VI-HUM-S05" not in ids(split_participle, "humanizer-vi")
+
+    stacked_hedge = (
+        "Không thể phủ nhận một thực tế rằng chi phí máy chủ tăng 15% trong quý qua."
+    )
+    grounded_scope = (
+        "Số liệu tháng 11 mới phản ánh nhóm thử nghiệm nội bộ gồm 18 người."
+    )
+    assert "VI-HUM-D06" in ids(stacked_hedge, "humanizer-vi")
+    assert "VI-HUM-D06" not in ids(grounded_scope, "humanizer-vi")
+
+    protected = """```text
+Bản vá mang lại một sự cải thiện đáng kể của mô-đun của hệ thống.
+Quán tự hào sở hữu thực đơn mới, góp phần tăng doanh thu, phản ánh xu hướng.
+Không thể phủ nhận một thực tế rằng chi phí tăng.
+```
+Xem `tự hào sở hữu` tại https://example.com/nha_cua_toi.
+"""
+    new_ids = {"VI-TRA-S09", "VI-TRA-S10", "VI-HUM-L04", "VI-HUM-S05", "VI-HUM-D06"}
+    assert new_ids.isdisjoint(ids(protected))

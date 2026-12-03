@@ -347,6 +347,24 @@
 - Exceptions:
   - Bài phân tích phê bình văn học cần gọi tên thủ pháp nghịch lý hoặc mỉa mai một cách tường minh.
 
+## VI-HUM-D06: `rao-truoc-chong-cheo`
+
+- Skill: `humanizer-vi`
+- Finding type: `preference`
+- Scope / aggregation: `sentence` / `single`
+- Severity / confidence: `low` / `high`
+- False-positive risk: `low`
+- Tóm tắt: Chồng nhiều lớp rào trước kiểu "không thể phủ nhận thực tế rằng" hoặc "về cơ bản mà nói thì" trước khi vào ý chính.
+- Rewrite strategy:
+  - Bỏ cụm mở rào trước để đi thẳng vào mệnh đề chính, chỉ giữ độ dè dặt khi chứng cứ thực sự có giới hạn.
+- Good examples:
+  - `clean_rewrite`: Chi phí máy chủ tăng 15% trong quý vừa qua.
+    - Reason: Giữ nguyên mức tăng 15% và loại bỏ cụm rào trước thừa.
+  - `no_change`: Số liệu tháng 11 mới phản ánh nhóm thử nghiệm nội bộ, chưa đại diện cho toàn bộ khách hàng.
+    - Reason: Giới hạn phạm vi dựa trên căn cứ thật, không dùng sáo ngữ rào trước.
+- Exceptions:
+  - Lời thoại nhân vật cố ý diễn đạt ngập ngừng hoặc văn phong khẩu ngữ mô phỏng lời nói.
+
 ## VI-HUM-L01: `dong-vai-tro-trong-viec`
 
 - Skill: `humanizer-vi`
@@ -402,6 +420,24 @@
     - Reason: Không tự quyết định bỏ lập trường đánh giá khi chưa có bằng chứng.
 - Exceptions:
   - Khi đây là trích dẫn, slogan đã duyệt hoặc lời đánh giá có nguồn và tiêu chí rõ.
+
+## VI-HUM-L04: `ne-dong-tu-la-hoa-my`
+
+- Skill: `humanizer-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `phrase` / `single`
+- Severity / confidence: `low` / `high`
+- False-positive risk: `low`
+- Tóm tắt: Né chữ "là" đơn giản bằng cụm hoa mỹ kiểu "tự hào sở hữu", "đóng vai trò như một" hoặc "đứng như một biểu tượng của".
+- Rewrite strategy:
+  - Đổi về "là" hoặc động từ mô tả trực tiếp chức năng, giữ nguyên số liệu và sự kiện gốc.
+- Good examples:
+  - `clean_rewrite`: Quán cà phê nhỏ này có thực đơn gồm 12 món rang xay tại chỗ.
+    - Reason: Nói thẳng sự kiện có sẵn mà không tô vẽ cảm xúc.
+  - `no_change`: Thiết kế này được xem như phương án dự phòng khi mất kết nối mạng.
+    - Reason: Cụm trung tính gọi đúng chức năng kỹ thuật, không mắc lối hoa mỹ.
+- Exceptions:
+  - Trích dẫn phát ngôn thương hiệu, diễn văn kỷ niệm hoặc bài PR có ý định biểu cảm đã duyệt.
 
 ## VI-HUM-S01: `lap-cau-mo-dau-bang-viec`
 
@@ -480,6 +516,24 @@
   - `clean_rewrite`: Máy chủ ghi log mỗi phút và hệ thống gửi báo cáo mỗi giờ. Nhân viên xem dashboard hằng ngày; bộ phận sao lưu dữ liệu mỗi tuần, còn quản lý rà báo cáo mỗi tháng.
 - Exceptions:
   - Checklist, thông số kỹ thuật, văn bản cho người mới đọc hoặc nhịp lặp có chủ đích.
+
+## VI-HUM-S05: `duoi-phan-tu-gop-phan`
+
+- Skill: `humanizer-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `paragraph` / `density`
+- Severity / confidence: `low` / `medium`
+- False-positive risk: `medium`
+- Tóm tắt: Lặp mệnh đề đuôi sau dấu phẩy (", góp phần...", ", phản ánh...", ", khẳng định...") để bình luận thêm ở cuối câu.
+- Rewrite strategy:
+  - Cắt phần bình luận mở rộng thiếu căn cứ, hoặc tách thành một câu riêng nếu vế sau mang dữ kiện thật.
+- Good examples:
+  - `clean_rewrite`: Nhóm rút gọn quy trình duyệt đơn từ năm xuống hai bước.
+    - Reason: Dừng đúng ở dữ kiện thực tế đã xác nhận.
+  - `no_change`: Nhóm hoàn thiện bộ lọc tìm kiếm trong quý 2, qua đó rút ngắn thời gian tra cứu hồ sơ từ 4 phút xuống 30 giây.
+    - Reason: Dùng một lần duy nhất trong đoạn và theo sau là dữ kiện thời gian đo được cụ thể.
+- Exceptions:
+  - Khi vế sau dấu phẩy nêu tác động có căn cứ trực tiếp trong ngữ cảnh và không lặp lại trong cùng đoạn.
 
 ## VI-STY-C01: `viet-hoa-danh-tu-chung`
 
@@ -899,4 +953,40 @@
 - Exceptions:
   - Khi chủ thể thật sự nắm quyền cấp phép kỹ thuật (phân quyền, giới hạn truy cập, quy định bảo mật).
 
-Tổng cộng: **49 pattern**.
+## VI-TRA-S09: `mot-su-danh-tu-truu-tuong`
+
+- Skill: `translationese-cleaner-vi`
+- Finding type: `preference`
+- Scope / aggregation: `phrase` / `single`
+- Severity / confidence: `low` / `medium`
+- False-positive risk: `low`
+- Tóm tắt: Dịch mạo từ "a/an + abstract noun" thành "một sự + danh từ trừu tượng" thay vì dùng động từ hoặc tính từ trực tiếp.
+- Rewrite strategy:
+  - Đổi thành động từ hoặc tính từ chính như "cải thiện rõ", "tăng", "giảm", giữ nguyên mức định lượng đã có.
+- Good examples:
+  - `clean_rewrite`: Bản vá lần này cải thiện đáng kể thời gian khởi động ứng dụng.
+    - Reason: Dùng động từ trực tiếp và giữ nguyên đánh giá "đáng kể" có sẵn.
+  - `no_change`: Một sự cố mất điện lúc 14:00 khiến hai máy chủ khởi động lại.
+    - Reason: "Một sự cố" đếm đúng một biến cố đơn lẻ, không phải danh hóa trừu tượng.
+- Exceptions:
+  - Khi cần đếm hoặc tách rạch ròi một sự kiện, sự cố hay thay đổi đơn lẻ so với các biến cố khác.
+
+## VI-TRA-S10: `chuoi-so-huu-cua-long-nhau`
+
+- Skill: `translationese-cleaner-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `sentence` / `single`
+- Severity / confidence: `low` / `medium`
+- False-positive risk: `medium`
+- Tóm tắt: Lồng hai lớp quan hệ sở hữu "của ... của ..." quá sát nhau theo trật tự genitive tiếng Anh.
+- Rewrite strategy:
+  - Đảo thành khung Đề–Thuyết ("Ở ...", "Trên ...") hoặc ghép cụm định danh ngắn tự nhiên mà không tự thêm chủ thể.
+- Good examples:
+  - `clean_rewrite`: Trong hệ thống kế toán, việc tối ưu truy vấn ở mô-đun báo cáo giúp giảm tải máy chủ.
+    - Reason: Tách phạm vi sang đầu câu theo cấu trúc Đề–Thuyết tự nhiên.
+  - `no_change`: Kết quả của tháng 3 tốt hơn dự kiến của năm ngoái.
+    - Reason: Hai cụm "của" nằm ở hai vế so sánh độc lập chứ không lồng nhau.
+- Exceptions:
+  - Tên cơ quan, học hàm, chức danh hoặc trích dẫn điều khoản pháp lý bắt buộc giữ nguyên tầng cấp chính thức.
+
+Tổng cộng: **54 pattern**.
