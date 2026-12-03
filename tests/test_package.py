@@ -169,7 +169,7 @@ def test_release_workflow_is_tag_gated_and_uses_trusted_publishing() -> None:
 
 
 def test_release_hardening_files_and_status_are_present() -> None:
-    security_path = ROOT / "SECURITY.md"
+    security_path = ROOT / ".github" / "SECURITY.md"
     dependabot_path = ROOT / ".github" / "dependabot.yml"
     assert security_path.is_file()
     assert dependabot_path.is_file()

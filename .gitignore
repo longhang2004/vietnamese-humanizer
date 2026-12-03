@@ -16,15 +16,18 @@ benchmarks/results/*
 .codegraph/
 .codex/
 .cursor/
-.agents/*
-!.agents/skills/
-.agents/skills/*
-!.agents/skills/impeccable/
-.agents/skills/impeccable/scripts/bin/
+.agents/
 .claude/
 agent/
 skills-lock.json
 .superpowers/
+.impeccable/
+
+# Local AI agent docs and historical session plans
+PRODUCT.md
+DESIGN.md
+docs/plans/
+docs/audits/
 
 
 # Node / frontend
@@ -39,22 +42,3 @@ web/backend/.env
 web/backend/.venv/
 dev.db
 *.db
-
-# Impeccable: shared design artifacts are tracked; local runtime state is not.
-**/.impeccable/config.local.json
-**/.impeccable/hook.cache.json
-**/.impeccable/hook.pending.json
-**/.impeccable/*.png
-**/.impeccable/review/
-**/.impeccable/questions/
-**/.impeccable/live/server.json
-**/.impeccable/live/sessions/
-**/.impeccable/live/previews/
-**/.impeccable/live/annotations/
-**/.impeccable/live/cache/
-**/.impeccable/live/manual-edit-apply-transaction.json
-**/.impeccable/live/manual-edit-events.jsonl
-**/.impeccable/live/manual-edit-evidence/
-**/.impeccable/live/pending-manual-edits.json
-**/.impeccable/live/deferred-svelte-component-accepts.json
-**/.impeccable/live/*.png

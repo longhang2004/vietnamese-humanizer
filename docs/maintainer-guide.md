@@ -75,4 +75,4 @@ After editing skills, references, distribution metadata, or the project version,
 
 ## Security and community reports
 
-Follow `SECURITY.md` for vulnerability reports and `CODE_OF_CONDUCT.md` for conduct reports. The project does not currently publish a dedicated private conduct inbox. For abuse on GitHub, use GitHub's official Report Abuse form; to request project follow-up, ask `@longhang2004` for a private way to continue using a minimal public issue without sensitive details.
+Follow `.github/SECURITY.md` for vulnerability reports and `.github/CODE_OF_CONDUCT.md` for conduct reports. The project does not currently publish a dedicated private conduct inbox. For abuse on GitHub, use GitHub's official Report Abuse form; to request project follow-up, ask `@longhang2004` for a private way to continue using a minimal public issue without sensitive details.

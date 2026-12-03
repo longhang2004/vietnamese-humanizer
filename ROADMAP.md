@@ -1,5 +1,3 @@
-[Tiếng Việt](ROADMAP.vi.md) | **English**
-
 # Roadmap
 
 Updated: 2026-11-27. The latest tagged product release is **0.8.0**. Further work on `main` is listed under `[Unreleased]` in the [changelog](CHANGELOG.md); a web deployment does not create a new release.

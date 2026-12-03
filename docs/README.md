@@ -35,12 +35,4 @@ The public project overview and contribution guide are available in English and 
 - [Report and research notes](research/2026-11-22-report-and-research.md): reporting periods, interview quotes, and scope of conclusions.
 - [Spoken dialogue, humor and satire notes](research/2026-11-23-spoken-humor-satire.md): film dialogue, vlog, explainer scripts, social self-deprecation, and *Số đỏ*-inspired satirical techniques.
 
-## Historical plans and UI audits
-
-- [Initial web app plan](plans/2026-07-21-web-app-initial-plan.md) & [Gemini prompt](plans/2026-07-21-web-app-gemini-prompt.md): original `v0.2.0` monorepo web specification (historical).
-- [Feature-gap roadmap](plans/2026-07-22-feature-gap-roadmap.md) & [Wave 1 plan](plans/2026-07-22-wave1-implementation.md): repository hardening and capability isolation.
-- [Release 0.6.0 plan](plans/2026-11-04-release-0.6.0.md), [web landing refresh](plans/2026-11-04-web-landing-refresh.md), & [Impeccable UI audit](audits/2026-11-04-impeccable-ui.md).
-- [Impeccable UI refactor plan](plans/2026-11-05-project-impeccable-ui.md).
-- [Web A/B review design](plans/2026-11-06-web-ab-review-design.md) & [implementation plan](plans/2026-11-06-web-ab-review-plan.md).
-
 If an English summary differs from a Vietnamese specialist document, follow the Vietnamese specialist document and the validated schemas for linguistic behavior.

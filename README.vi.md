@@ -7,7 +7,7 @@
 [![Python 3.11–3.14](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[Ứng dụng Web](https://vietnamese-humanizer-g1o9.vercel.app/) · [Bắt đầu nhanh (Không cần code)](https://vietnamese-humanizer-g1o9.vercel.app/start) · [Tài liệu](docs/README.md) · [Danh mục Pattern](docs/generated-patterns.md) · [Benchmark](benchmarks/README.md) · [Lộ trình](ROADMAP.vi.md)
+[Ứng dụng Web](https://vietnamese-humanizer-g1o9.vercel.app/) · [Bắt đầu nhanh (Không cần code)](https://vietnamese-humanizer-g1o9.vercel.app/start) · [Tài liệu](docs/README.md) · [Danh mục Pattern](docs/generated-patterns.md) · [Benchmark](benchmarks/README.md) · [Lộ trình](ROADMAP.md)
 
 Bộ công cụ này biên tập tiếng Việt mà không làm thay đổi dữ kiện. Mục tiêu là giúp văn bản đầu vào rõ hơn, tự nhiên hơn và hợp với ngữ cảnh.
 
@@ -196,7 +196,7 @@ python scripts/generate_pattern_docs.py
 
 ## Đóng góp
 
-Đọc [CONTRIBUTING.vi.md](CONTRIBUTING.vi.md), [Bộ quy tắc ứng xử](CODE_OF_CONDUCT.vi.md), [mục lục tài liệu](docs/README.md) và [hướng dẫn viết pattern](docs/pattern-authoring-guide.md). Example mới phải có đủ input và context để kiểm chứng, nêu phần phải giữ cùng phần cấm thêm, chọn output mode và ghi đúng nguồn gốc đánh giá. Pattern mới cần taxonomy, phạm vi, cách aggregation, ngoại lệ, test và ví dụ không tự thêm dữ kiện.
+Đọc [CONTRIBUTING.vi.md](CONTRIBUTING.vi.md), [Bộ quy tắc ứng xử](.github/CODE_OF_CONDUCT.md), [mục lục tài liệu](docs/README.md) và [hướng dẫn viết pattern](docs/pattern-authoring-guide.md). Example mới phải có đủ input và context để kiểm chứng, nêu phần phải giữ cùng phần cấm thêm, chọn output mode và ghi đúng nguồn gốc đánh giá. Pattern mới cần taxonomy, phạm vi, cách aggregation, ngoại lệ, test và ví dụ không tự thêm dữ kiện.
 
 ## Giới hạn
 

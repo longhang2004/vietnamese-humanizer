@@ -1,5 +1,3 @@
-[Tiếng Việt](CHANGELOG.vi.md) | **English**
-
 # Changelog
 
 Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed before v1.0.

@@ -224,9 +224,32 @@ def test_example_count_and_domain_distribution() -> None:
 
 def test_internal_markdown_links_resolve() -> None:
     broken: list[str] = []
+    ignored_dirs = {
+        ".git",
+        ".venv",
+        ".tmp-wheel-venv",
+        "node_modules",
+        "dist",
+        "build",
+        ".agents",
+        ".impeccable",
+        ".superpowers",
+        ".cursor",
+        ".codex",
+        ".claude",
+    }
+    local_only_files = {
+        "DESIGN.md",
+        "PRODUCT.md",
+        "VIETNAMESE_WRITING_SKILLS_TECHNICAL_INTERVIEW_GUIDE.md",
+    }
     for document in ROOT.rglob("*.md"):
-        ignored_dirs = {".git", ".venv", "node_modules", "dist", "build"}
-        if any(part in ignored_dirs for part in document.parts):
+        rel = document.relative_to(ROOT)
+        if any(part in ignored_dirs for part in rel.parts):
+            continue
+        if rel.parts[:2] in {("docs", "plans"), ("docs", "audits")}:
+            continue
+        if rel.as_posix() in local_only_files:
             continue
         for target in LINK_RE.findall(document.read_text(encoding="utf-8")):
             clean = target.split("#", 1)[0].strip().strip("<>")
