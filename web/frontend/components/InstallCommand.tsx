@@ -26,6 +26,7 @@ export interface InstallCommandProps {
   variant?: "default" | "hero";
   label?: string;
   allowSkillSelect?: boolean;
+  skillId?: string;
 }
 
 type CopyStatus = "idle" | "copied" | "failed";
@@ -34,6 +35,7 @@ export function InstallCommand({
   variant = "default",
   label,
   allowSkillSelect = false,
+  skillId,
 }: InstallCommandProps) {
   const codeId = useId();
   const selectId = useId();
@@ -45,7 +47,8 @@ export function InstallCommand({
   const [status, setStatus] = useState<CopyStatus>("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const command = buildInstallCommand(selectedSkill);
+  const activeSkill = skillId ?? selectedSkill;
+  const command = buildInstallCommand(activeSkill);
 
   const clearFeedback = useCallback(() => {
     if (timerRef.current !== null) {
@@ -134,9 +137,9 @@ export function InstallCommand({
   }
 
   const accessibleTarget =
-    selectedSkill === "all"
+    !activeSkill || activeSkill === "all"
       ? "lệnh cài tất cả 4 skill"
-      : `lệnh cài skill ${selectedSkill}`;
+      : `lệnh cài skill ${activeSkill}`;
 
   const invokerProps = {
     command: "--copy",

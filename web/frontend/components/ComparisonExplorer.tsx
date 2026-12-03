@@ -32,25 +32,32 @@ export function ComparisonExplorer({
   const index = cases.indexOf(selected);
   return (
     <div className="comparison-explorer">
-      <div className="comparison-toolbar">
-        <div className="comparison-select">
-          <label htmlFor={topicId} className="field-label">
-            Chọn chủ đề
-          </label>
-          <select
-            className="field"
-            id={topicId}
-            value={selected.id}
-            onChange={(event) => setSelectedId(event.target.value)}
-          >
-            {cases.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.topic}
-              </option>
-            ))}
-          </select>
+      <div className="comparison-chrome">
+        <div className="comparison-chrome-left">
+          <span className="window-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <div className="comparison-select">
+            <label htmlFor={topicId} className="sr-only">
+              Chọn chủ đề
+            </label>
+            <select
+              className="field"
+              id={topicId}
+              value={selected.id}
+              onChange={(event) => setSelectedId(event.target.value)}
+            >
+              {cases.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.topic}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="comparison-tone">{selected.tone}</p>
         </div>
-        <p className="comparison-tone">{selected.tone}</p>
         <div className="comparison-stepper">
           <span>
             {index + 1} / {cases.length}
@@ -95,7 +102,7 @@ export function ComparisonExplorer({
       <p role="status" className="sr-only">
         {selected.topic}. Chủ đề {index + 1} trong {cases.length}.
       </p>
-      <div className="comparison-columns">
+      <div key={selected.id} className="comparison-columns panel-swap">
         <section
           className="comparison-output"
           aria-label="Kết quả AI không dùng skill"
@@ -116,7 +123,7 @@ export function ComparisonExplorer({
           <p>{selected.with}</p>
         </section>
       </div>
-      <details className="comparison-source" key={selected.id}>
+      <details className="comparison-source" key={`source-${selected.id}`}>
         <summary>Xem đề bài và đoạn gốc</summary>
         <div className="source-content">
           <SourceHeading className="source-heading">

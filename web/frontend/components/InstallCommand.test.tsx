@@ -151,6 +151,22 @@ test("allowSkillSelect updates command to --skill <id> and clears active status"
   );
 });
 
+test("supports controlled skillId prop for scoped single-skill install commands", () => {
+  render(
+    <InstallCommand skillId="grammar-checker-vi" label="Cài riêng skill này" />,
+  );
+
+  expect(
+    screen.getByText(`${BASE_COMMAND} --skill grammar-checker-vi`),
+  ).toBeInTheDocument();
+  expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("button", {
+      name: /Sao chép lệnh cài skill grammar-checker-vi/,
+    }),
+  ).toBeInTheDocument();
+});
+
 test("uses Invoker command event once without double-copying on click when CommandEvent exists", async () => {
   (window as { CommandEvent?: unknown }).CommandEvent =
     function CommandEvent() {};

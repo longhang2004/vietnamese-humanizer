@@ -157,6 +157,19 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-block: 1px solid var(--border);
 }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pane-fade {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .outputs {
+    animation: pane-fade 220ms ease-out;
+  }
+}
 
 .pairNote {
   margin-top: 16px;
