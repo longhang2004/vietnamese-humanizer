@@ -14,7 +14,7 @@ Next.js (App Router + TypeScript + Tailwind CSS) website and Vietnamese writing 
 | `/about` | Project scope, research and contribution links |
 | `/contribute` | Capability-gated form and GitHub fallback |
 
-Visual conventions and skill references are in [DESIGN.md](../../DESIGN.md). Font licenses live in `public/fonts/`.
+Visual conventions and skill references are documented in local-only (gitignored) `DESIGN.md` when present. Font licenses live in `public/fonts/`.
 
 Comparison inputs and raw outputs live in [the research record](../../docs/research/2026-11-04-web-comparisons/README.md). From the repository root, run `python scripts/export_web_comparisons.py` after changing those records, or add `--check` to verify the published JSON. Keep AI outputs verbatim.
 
@@ -56,6 +56,4 @@ pnpm exec tsc --noEmit
 
 ## Project-local design skills
 
-The complete Impeccable 4.8.0 skill and command references are installed in [`.agents/skills/impeccable`](../../.agents/skills/impeccable/UPSTREAM.md), pinned to upstream commit `c8891a9ae865d6ee311836ae5199bfce0fe115b1`. Its Apache-2.0 license and NOTICE are included. Codex discovers the local skill on the next turn; contributors should read [AGENTS.md](../../AGENTS.md) before UI work.
-
-Route strategy is stored in `.impeccable/surfaces/`. The shared visual system remains in `DESIGN.md`. Impeccable and Prettier are development tools pinned in `pnpm-lock.yaml`.
+When installed locally, Impeccable 4.8.0 skill and command references live under `.agents/skills/impeccable` (gitignored, pinned to upstream commit `c8891a9ae865d6ee311836ae5199bfce0fe115b1`), alongside local-only `.impeccable/surfaces/` briefs and `DESIGN.md`. Read [AGENTS.md](../../AGENTS.md) before UI work. Impeccable and Prettier are development tools pinned in `pnpm-lock.yaml`.
