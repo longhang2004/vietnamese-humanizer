@@ -1,12 +1,12 @@
 # Roadmap
 
-Updated: 2026-12-03. The latest tagged product release is **0.8.1**. Further work on `main` is listed under `[Unreleased]` in the [changelog](CHANGELOG.md); a web deployment does not create a new release.
+Updated: 2026-12-04. The latest tagged product release is **0.9.0**. Further work on `main` is listed under `[Unreleased]` in the [changelog](CHANGELOG.md); a web deployment does not create a new release.
 
 ## Available today
 
-- Release 0.8.1 plus active development includes four Vietnamese writing skills, 54 linter patterns, 103 corpus examples, and **179 benchmark cases** (adding 10 true-positive/restraint `no_change` cases for `VI-TRA-S09..S10` and `VI-HUM-L04/S05/D06`, alongside the 8 v0.8.0 restraint cases, 10 spoken/banter/satire cases, and 12 voice-sample/linguistic cases). The six writing profiles are clear prose, work communication, technical documentation, administrative writing, social posts, and marketing, alongside the default preservation mode. Channel, register, pronouns, editing depth, and optional `voice_sample` remain independent choices.
-- The rule-based checker, two-phase optional AI rewrite with multi-skill selection (`humanizer-vi`, `translationese-cleaner-vi`, `grammar-checker-vi`, `style-guide-vi`), selective context loading, token-preservation audit, `voice_sample` anchoring, inline word-level diff, and apply-to-editor loop on `/check`, plus `/start` onboarding with scenario presets and compact downloadable Claude/Gemini packs, are implemented. The benchmark CLI also supports exporting stripped blind evaluation packets (`--prepare-packet`).
-- The web application uses the dual-ground archival editorial specimen cabinet UI (`/` asymmetric 12-column opening stage, `/check` workspace, examples, guide/about pages, capability-aware contributions, six genuine paired AI demonstrations, and the capability-gated `/review` blind A/B review pilot with `AB_REVIEW_ENABLED=false` by default in source; enabled explicitly in deployed environments). Votes remain anonymous web feedback with session keys, not verified reviewer identities.
+- Release 0.9.0 includes four Vietnamese writing skills, 54 linter patterns, 103 corpus examples, and **179 benchmark cases** (adding 10 true-positive/restraint `no_change` cases for `VI-TRA-S09..S10` and `VI-HUM-L04/S05/D06`, alongside the 8 v0.8.0 restraint cases, 10 spoken/banter/satire cases, and 12 voice-sample/linguistic cases). The six writing profiles are clear prose, work communication, technical documentation, administrative writing, social posts, and marketing, alongside the default preservation mode. Channel, register, pronouns, editing depth, and optional `voice_sample` remain independent choices.
+- The rule-based checker and CLI (`viet-writing-lint`) support `.viet-writing.yml` project style guide and glossary configuration (with `--config` / `--no-config`), alongside two-phase optional AI rewrite with multi-skill selection (`humanizer-vi`, `translationese-cleaner-vi`, `grammar-checker-vi`, `style-guide-vi`), selective context loading, token-preservation audit, `voice_sample` anchoring, inline word-level diff, and apply-to-editor loop on `/check`, plus `/start` onboarding with scenario presets and compact downloadable Claude/Gemini packs. The benchmark CLI also supports exporting stripped blind evaluation packets (`--prepare-packet`).
+- The web application uses a dark technical UI (`/` centered hero, interactive `SkillShowcase`, `/check` workspace, examples, guide/about pages, capability-aware contributions, six genuine paired AI demonstrations, and the capability-gated `/review` blind A/B review pilot with `AB_REVIEW_ENABLED=false` by default in source; enabled explicitly in deployed environments). Votes remain anonymous web feedback with session keys, not verified reviewer identities.
 - Corpus review is agent-based. There is no independently human-reviewed quality baseline. The six published AI pairs illustrate behavior; they are not a quality score.
 
 ## Next
@@ -19,7 +19,6 @@ Updated: 2026-12-03. The latest tagged product release is **0.8.1**. Further wor
 
 ## Later
 
-- Support custom project style guide configuration via the CLI.
 - Add domain glossaries and independently reviewed multi-paragraph fixtures.
 - Add multi-model and human-annotator baseline benchmarks.
 - Report precision by pattern, domain and register once reviewed data supports those estimates.

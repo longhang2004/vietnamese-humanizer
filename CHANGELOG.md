@@ -4,14 +4,19 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-04
+
 ### Added
 
+- Custom project style guide and glossary configuration for `viet-writing-lint` (`.viet-writing.yml` / `.viet-writing.yaml` auto-discovery up to the repository root, `--config`, and `--no-config`), adding `src/vietnamese_writing_skills/core/config.py`, glossary preference checks (`VI-CFG-G01`), project pronoun policy checks (`VI-CFG-P01`), `allowed_acronyms`, `protected_terms`, `disabled_patterns`, `skills` defaults, unit/CLI coverage in `tests/test_lint_config.py`, and `docs/cli-config.md`.
 - Five deterministic naturalness and translationese linter rules (`VI-TRA-S09` for `một sự + abstract noun`, `VI-TRA-S10` for nested `của ... của ...` chains, `VI-HUM-L04` for ornate copula avoidance, `VI-HUM-S05` for trailing participial calques, and `VI-HUM-D06` for stacked hedges) paired with 10 contextual benchmark cases in `benchmarks/cases/v08-naturalness-patterns.jsonl` (5 `clean_rewrite`, 5 `no_change`, bringing totals to 54 patterns and 179 benchmark cases).
-- Benchmark restraint and calque suite `benchmarks/cases/new-pattern-restraint.jsonl` (8 cases: 3 true-positive `clean_rewrite` and 5 `no_change` exception controls covering `VI-TRA-S06..S08` and `VI-HUM-D04..D05`, bringing the total to 169 cases) plus expanded negative/false-positive linter unit coverage in `tests/test_lint_vietnamese.py`.
+- Benchmark restraint and calque suite `benchmarks/cases/new-pattern-restraint.jsonl` (8 cases: 3 true-positive `clean_rewrite` and 5 `no_change` exception controls covering `VI-TRA-S06..S08` and `VI-HUM-D04..D05`) plus expanded negative/false-positive linter unit coverage in `tests/test_lint_vietnamese.py`.
 
 ### Changed
 
 - Improved blind A/B pilot readiness (`LON-123`): added a narrow-container `Cả hai / Bản A / Bản B` specimen switcher and `aria-describedby` hints for the four relative-advantage reasons in `ABReview.tsx`/`ABReview.module.css`, unified `tie` semantics so `ABVoteRequest` accepts reasons only for `a`/`b`, added managed-Postgres `pool_pre_ping`/`pool_recycle`, startup pilot pre-seeding in `lifespan()`, and balanced least-assigned cold-start allocation in `ab_reviews.py`.
+- Redesigned the `/` landing page into a spacious centered layout with interactive `SkillShowcase` specimen tabs, pointer-reactive `SpotlightCard` frames, animated FAQ disclosures, and reduced-motion-safe reveal motion.
+- Decluttered the public repository tree by moving `CODE_OF_CONDUCT.md` and `SECURITY.md` into `.github/`, removing redundant root `.vi.md` mirrors, untracking/ignoring local-only agent design tooling (`.agents/`, `.impeccable/`, `DESIGN.md`, `PRODUCT.md`, `docs/plans/`, `docs/audits/`), and resolving frontend audit advisories via `pnpm.overrides` alongside updated GitHub Actions workflows.
 - Tightened `VI-TRA-S06` with `(?<!\blà )` so natural noun phrases such as `"là một cách nhanh chóng để..."` do not false-trigger.
 
 ## [0.8.1] - 2026-12-01
