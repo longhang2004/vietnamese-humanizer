@@ -13,6 +13,17 @@ export interface ComparisonCase {
   input: string;
   without: string;
   with: string;
+  batchId?: string;
+  recordedOn?: string;
+  sourceDirectory?: string;
+}
+
+function formatRecordedDate(isoDate?: string): string {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+    return "04/11/2026";
+  }
+  const [year, month, day] = isoDate.split("-");
+  return `${day}/${month}/${year}`;
 }
 
 export function ComparisonExplorer({
@@ -135,9 +146,12 @@ export function ComparisonExplorer({
         </div>
       </details>
       <div className="comparison-provenance">
-        <p>Kết quả nguyên văn từ các lượt chạy AI ngày 04/11/2026.</p>
+        <p>
+          Kết quả nguyên văn từ các lượt chạy AI ngày{" "}
+          {formatRecordedDate(selected.recordedOn)}.
+        </p>
         <a
-          href={`${REPOSITORY_URL}/tree/main/docs/research/2026-11-04-web-comparisons`}
+          href={`${REPOSITORY_URL}/tree/main/${selected.sourceDirectory ?? "docs/research/2026-11-04-web-comparisons"}`}
           target="_blank"
           rel="noopener noreferrer"
         >

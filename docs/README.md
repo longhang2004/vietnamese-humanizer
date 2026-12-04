@@ -37,5 +37,7 @@ The public project overview and contribution guide are available in English and 
 - [Spoken dialogue, humor and satire notes](research/2026-11-23-spoken-humor-satire.md): film dialogue, vlog, explainer scripts, social self-deprecation, and *Số đỏ*-inspired satirical techniques.
 - [Commentary, personal essay and review notes](research/2026-12-04-commentary-essay-review.md): opinion journalism (*Góc nhìn*, *Tia Sáng*), personal essays/blogs, and candid product/book/film reviews.
 - [Everyday social, support dialogue and regional dialect notes](research/2026-12-04-social-support-regional.md): short social posts, direct customer-support turns, and North–Central–South modal particle preservation.
+- [Wave A/B paired comparisons](research/2026-12-04-wave-ab-comparisons/README.md): four recorded paired subagent runs for review, commentary, CSKH chat turns, and regional social tone preservation.
+- [Wave A/B blind human review packets](research/2026-12-04-human-review-packets/README.md): stripped 20-case packets (`BENCH-HUM-133..152`) ready for native-speaker evaluation.
 
 If an English summary differs from a Vietnamese specialist document, follow the Vietnamese specialist document and the validated schemas for linguistic behavior.

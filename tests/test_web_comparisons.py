@@ -15,10 +15,14 @@ def test_web_showcase_matches_every_recorded_generation() -> None:
     )
     assert result.returncode == 0, result.stdout + result.stderr
     public = json.loads((ROOT / "web/frontend/content/comparisons.json").read_text())
+    expected_batches = (
+        "docs/research/2026-11-04-web-comparisons",
+        "docs/research/2026-12-04-wave-ab-comparisons",
+    )
     for condition, field in (("baseline", "without"), ("with-skills", "with")):
-        recorded = json.loads(
-            (ROOT / f"docs/research/2026-11-04-web-comparisons/{condition}.json").read_text()
-        )
-        assert [(case["id"], case[field]) for case in public["cases"]] == [
-            (case["id"], case["output"]) for case in recorded["cases"]
-        ]
+        expected_pairs: list[tuple[str, str]] = []
+        for batch_dir in expected_batches:
+            recorded = json.loads((ROOT / batch_dir / f"{condition}.json").read_text())
+            expected_pairs.extend((case["id"], case["output"]) for case in recorded["cases"])
+        assert [(case["id"], case[field]) for case in public["cases"]] == expected_pairs
+    assert len(public["cases"]) == 10

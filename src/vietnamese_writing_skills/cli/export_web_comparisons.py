@@ -1,4 +1,4 @@
-"""Publish recorded AI outputs verbatim; never generate or edit the examples."""
+"""Publish recorded AI outputs verbatim across comparison batches."""
 
 import argparse
 import hashlib
@@ -7,14 +7,38 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-RUNS = ROOT / "docs/research/2026-11-04-web-comparisons"
 OUTPUT = ROOT / "web/frontend/content/comparisons.json"
+BATCH_SPECS = (
+    {
+        "id": "2026-11-04-web-comparisons",
+        "directory": "docs/research/2026-11-04-web-comparisons",
+        "generator": "Codex subagents",
+        "modelVersion": "Exact provider version is not exposed by the subagent tool",
+        "method": (
+            "Two separate agent contexts, identical requests and drafts; "
+            "all six pairs published verbatim. Shared host instructions apply to both "
+            "conditions. No fixed sampling seed or independent human evaluation."
+        ),
+    },
+    {
+        "id": "2026-12-04-wave-ab-comparisons",
+        "directory": "docs/research/2026-12-04-wave-ab-comparisons",
+        "generator": "Antigravity research subagents",
+        "modelVersion": "Exact provider version is not exposed by the subagent tool",
+        "method": (
+            "Two separate research subagent contexts, identical requests and drafts; "
+            "all four Wave A/B pairs published verbatim. Shared host instructions apply to both "
+            "conditions. No fixed sampling seed or independent human evaluation."
+        ),
+    },
+)
 
 
-def render() -> str:
-    briefs = json.loads((RUNS / "briefs.json").read_text(encoding="utf-8"))
-    baseline = json.loads((RUNS / "baseline.json").read_text(encoding="utf-8"))
-    guided = json.loads((RUNS / "with-skills.json").read_text(encoding="utf-8"))
+def _load_batch(spec: dict[str, str]) -> tuple[dict, list[dict], dict[str, str]]:
+    runs = ROOT / spec["directory"]
+    briefs = json.loads((runs / "briefs.json").read_text(encoding="utf-8"))
+    baseline = json.loads((runs / "baseline.json").read_text(encoding="utf-8"))
+    guided = json.loads((runs / "with-skills.json").read_text(encoding="utf-8"))
     ids = [case["id"] for case in briefs["cases"]]
     outputs = []
     for run in (baseline, guided):
@@ -29,7 +53,7 @@ def render() -> str:
         path = (ROOT / name).resolve()
         if not path.is_relative_to(ROOT / "skills/humanizer-vi"):
             raise ValueError("Only humanizer references belong in source metadata")
-    archive = json.loads((RUNS / "reference-hashes.json").read_text(encoding="utf-8"))
+    archive = json.loads((runs / "reference-hashes.json").read_text(encoding="utf-8"))
     reference_hashes = archive["sha256"]
     if (
         archive["skill_commit"] != guided["skill_commit"]
@@ -38,29 +62,69 @@ def render() -> str:
         raise ValueError("Archived hashes must cover the references from the recorded skill commit")
     if any(not re.fullmatch(r"[0-9a-f]{64}", digest) for digest in reference_hashes.values()):
         raise ValueError("Archived reference hashes must be SHA-256 digests")
-    sources = [RUNS / name for name in ("briefs.json", "baseline.json", "with-skills.json")]
-    data = {
-        "generatedOn": briefs["created_on"],
-        "generator": "Codex subagents",
-        "modelVersion": "Exact provider version is not exposed by the subagent tool",
-        "skillCommit": guided["skill_commit"],
-        "method": (
-            "Two separate agent contexts, identical requests and drafts; "
-            "all six pairs published verbatim. Shared host instructions apply to both "
-            "conditions. No fixed sampling seed or independent human evaluation."
-        ),
-        "sourceDirectory": "docs/research/2026-11-04-web-comparisons",
-        "sourceHashes": {
-            **{
-                path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in sources
-            },
-            **{name: reference_hashes[name] for name in references},
+    sources = [runs / name for name in ("briefs.json", "baseline.json", "with-skills.json")]
+    source_hashes = {
+        **{
+            path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sources
         },
-        "cases": [
-            {**case, "without": outputs[0][case["id"]], "with": outputs[1][case["id"]]}
-            for case in briefs["cases"]
-        ],
+        **{name: reference_hashes[name] for name in references},
+    }
+    batch_meta = {
+        "id": spec["id"],
+        "recordedOn": briefs["created_on"],
+        "generator": spec["generator"],
+        "modelVersion": spec["modelVersion"],
+        "skillCommit": guided["skill_commit"],
+        "method": spec["method"],
+        "sourceDirectory": spec["directory"],
+        "caseCount": len(ids),
+        "sourceHashes": source_hashes,
+    }
+    cases = [
+        {
+            **case,
+            "without": outputs[0][case["id"]],
+            "with": outputs[1][case["id"]],
+            "batchId": spec["id"],
+            "recordedOn": briefs["created_on"],
+            "sourceDirectory": spec["directory"],
+        }
+        for case in briefs["cases"]
+    ]
+    return batch_meta, cases, source_hashes
+
+
+def render() -> str:
+    batches: list[dict] = []
+    all_cases: list[dict] = []
+    merged_hashes: dict[str, str] = {}
+    seen_case_ids: set[str] = set()
+    for spec in BATCH_SPECS:
+        batch_meta, cases, source_hashes = _load_batch(spec)
+        for case in cases:
+            if case["id"] in seen_case_ids:
+                raise ValueError(f"Duplicate comparison case ID across batches: {case['id']}")
+            seen_case_ids.add(case["id"])
+        batches.append(batch_meta)
+        all_cases.extend(cases)
+        merged_hashes.update(source_hashes)
+    latest = batches[-1]
+    data = {
+        "generatedOn": latest["recordedOn"],
+        "generator": " + ".join(batch["generator"] for batch in batches),
+        "modelVersion": latest["modelVersion"],
+        "skillCommit": latest["skillCommit"],
+        "method": (
+            "Recorded across two separate isolated agent-subagent batches "
+            "(2026-11-04 Codex baseline/skill runs and 2026-12-04 Antigravity Wave A/B runs); "
+            "all pairs published verbatim without fixed sampling seeds or "
+            "independent human scoring."
+        ),
+        "sourceDirectory": latest["sourceDirectory"],
+        "batches": batches,
+        "sourceHashes": merged_hashes,
+        "cases": all_cases,
     }
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
@@ -77,7 +141,11 @@ def main() -> int:
     else:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_text(expected, encoding="utf-8")
-    print("Web examples: all six recorded pairs are unchanged")
+    parsed = json.loads(expected)
+    print(
+        f"Web examples: all {len(parsed['cases'])} recorded pairs "
+        f"across {len(parsed['batches'])} batches are unchanged"
+    )
     return 0
 
 

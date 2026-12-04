@@ -1,0 +1,22 @@
+{
+  "condition": "baseline-without-vietnamese-skills",
+  "generator": "Antigravity research subagent; inherited session model; exact provider version not exposed",
+  "cases": [
+    {
+      "id": "commentary-review",
+      "output": "Mình mua chiếc bàn phím cơ K75 này giá 1.350.000đ và đã gõ hằng ngày được 3 tháng. Pin dùng thực tế khoảng 3 tuần mới phải sạc lại, cảm giác gõ đầm tay. Điểm trừ là bộ keycap hơi bóng sau 2 tháng dùng liên tục, còn trọng lượng khoảng 980g khá nặng nếu mang đi làm hằng ngày."
+    },
+    {
+      "id": "essay-opinion",
+      "output": "Ở khu thư viện phường nơi mình sống, buổi tối thứ Tư và thứ Sáu thường khá đông sinh viên đến tự học, nhưng khu vực ghế đọc gần cửa sổ lại thiếu ổ cắm điện. Dù vậy, điều này chưa đủ để kết luận giới trẻ ngại đọc sách giấy, vì thực tế nhiều bạn vẫn mượn truyện về nhà vào cuối tuần."
+    },
+    {
+      "id": "support-turn",
+      "output": "Xin lỗi quý khách vì đơn hàng #DH-4821 bị thiếu dây sạc đi kèm. Bộ phận kho đã kiểm tra và sẽ gửi bù dây sạc mới miễn phí trong vòng 24 giờ tới. Quý khách xác nhận giúp chúng tôi số điện thoại nhận hàng để shipper liên hệ giao lại nhé?"
+    },
+    {
+      "id": "regional-social",
+      "output": "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm cà phê hẻm bên này bữa nay vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận. Hồi chiều mình tính ghé mua ly bạc xỉu mang về thôi, vậy mà cuối cùng ngồi nán lại tới tận tối mịt nha."
+    }
+  ]
+}

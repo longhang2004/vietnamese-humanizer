@@ -62,7 +62,10 @@ export default function HomePage() {
             />
           </SpotlightCard>
           <div className="proof-end">
-            <p>6 chủ đề đối chiếu từ email công việc đến bài kể đời thường.</p>
+            <p>
+              10 chủ đề đối chiếu từ email công việc, review, CSKH đến bài đời
+              thường giữ giọng vùng miền.
+            </p>
             <Link href="/examples" className="text-link action-link">
               Xem đầy đủ ví dụ và bản ghi{" "}
               <Icon name="arrow" width="16" height="16" />
@@ -174,9 +177,11 @@ export default function HomePage() {
           <details>
             <summary>Hai bản ví dụ được tạo ra sao?</summary>
             <p>
-              Hai agent Codex chạy riêng trên cùng sáu đề bài. Một agent đọc
-              thêm bộ hướng dẫn tiếng Việt. Bạn có thể đọc nguyên văn cả hai kết
-              quả cùng đề bài và bản ghi của từng lượt.
+              Dự án ghi nhận hai đợt chạy subagent độc lập trên cùng đề bài (6
+              đề bài ngày 04/11/2026 và 4 đề bài bổ sung ngày 04/12/2026). Một
+              lượt chỉ đọc đề bài; lượt kia đọc thêm bộ hướng dẫn tiếng Việt.
+              Bạn có thể đọc nguyên văn cả hai kết quả cùng đề bài và bản ghi
+              trên GitHub.
             </p>
           </details>
           <details>

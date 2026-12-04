@@ -1,26 +1,86 @@
 {
-  "generatedOn": "2026-11-04",
-  "generator": "Codex subagents",
+  "generatedOn": "2026-12-04",
+  "generator": "Codex subagents + Antigravity research subagents",
   "modelVersion": "Exact provider version is not exposed by the subagent tool",
-  "skillCommit": "845c3795f26346c4f5801e35365d65ff939a8e08",
-  "method": "Two separate agent contexts, identical requests and drafts; all six pairs published verbatim. Shared host instructions apply to both conditions. No fixed sampling seed or independent human evaluation.",
-  "sourceDirectory": "docs/research/2026-11-04-web-comparisons",
+  "skillCommit": "7cd6cb87a066ed9ef1ec6bf00d4c6a4dafabcb5a",
+  "method": "Recorded across two separate isolated agent-subagent batches (2026-11-04 Codex baseline/skill runs and 2026-12-04 Antigravity Wave A/B runs); all pairs published verbatim without fixed sampling seeds or independent human scoring.",
+  "sourceDirectory": "docs/research/2026-12-04-wave-ab-comparisons",
+  "batches": [
+    {
+      "id": "2026-11-04-web-comparisons",
+      "recordedOn": "2026-11-04",
+      "generator": "Codex subagents",
+      "modelVersion": "Exact provider version is not exposed by the subagent tool",
+      "skillCommit": "845c3795f26346c4f5801e35365d65ff939a8e08",
+      "method": "Two separate agent contexts, identical requests and drafts; all six pairs published verbatim. Shared host instructions apply to both conditions. No fixed sampling seed or independent human evaluation.",
+      "sourceDirectory": "docs/research/2026-11-04-web-comparisons",
+      "caseCount": 6,
+      "sourceHashes": {
+        "docs/research/2026-11-04-web-comparisons/briefs.json": "f98b1d9221031fe2712a48c5b81d5032aacf5f3f45e0a4e51618038ee4132950",
+        "docs/research/2026-11-04-web-comparisons/baseline.json": "577d84dfe9b4c5c13531aa0114091c65367319dc1b8fd91ae41cec4666584cfe",
+        "docs/research/2026-11-04-web-comparisons/with-skills.json": "56465fc410c5b41bf578e44a4c9a0e070fe151649dc09710a970a78d3fc117a3",
+        "skills/humanizer-vi/SKILL.md": "1a88eb0c95a482045ebe1d9f54afb536c8ceb00d03ed3a3c6856d0655dc4b4f1",
+        "skills/humanizer-vi/references/naturalness.md": "cfb8b39cbcf900476ffb94a6238d31daeee63a90df2dcada4d0133ab03c497b0",
+        "skills/humanizer-vi/references/formulaic-prose.md": "30a34fa8e2744f046e23a0286129b048412a4a341d20a9c5cb027836703f403d",
+        "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
+        "skills/humanizer-vi/references/writing-profiles.md": "6302da4fdc658ebd233cb33609813f7d38aa17ccf1ec03abb7f550e71acc26fe",
+        "skills/humanizer-vi/references/business-writing.md": "5c0b627ff3ecc2a1b15222df6b2035b7e82c0f554e2265f1e56d8ad65b291b0f",
+        "skills/humanizer-vi/references/administrative-writing.md": "5edcdd20485c5120d55156b1eaf1cef70073b1cba3407b5798a137e8fa504bcf",
+        "skills/humanizer-vi/references/social-writing.md": "9ddb3a050a03c9f16347e993f86c9290ecc2ee3c9b75cb560665377d726ad536",
+        "skills/humanizer-vi/references/marketing-writing.md": "7e4dd9ee8671f8ae2fbb466b91464a41b1a9237bc31e9f1fa27636fd43aaee4c",
+        "skills/humanizer-vi/references/technical-writing.md": "b1d3fe2e3b4a597595beb45591755f2a71ff7bf53c53c6e6bf892aa3556a23cf",
+        "skills/humanizer-vi/references/plain-writing.md": "3d89d76c32b80303d68eb4f3e03782bbda806f77c30cc664290ec9301930863c",
+        "skills/humanizer-vi/references/registers.md": "7bdc3a34bd39d1c6b02b8163e04d2ee4224d2e751bc9ce4b44e2c4f444af3919"
+      }
+    },
+    {
+      "id": "2026-12-04-wave-ab-comparisons",
+      "recordedOn": "2026-12-04",
+      "generator": "Antigravity research subagents",
+      "modelVersion": "Exact provider version is not exposed by the subagent tool",
+      "skillCommit": "7cd6cb87a066ed9ef1ec6bf00d4c6a4dafabcb5a",
+      "method": "Two separate research subagent contexts, identical requests and drafts; all four Wave A/B pairs published verbatim. Shared host instructions apply to both conditions. No fixed sampling seed or independent human evaluation.",
+      "sourceDirectory": "docs/research/2026-12-04-wave-ab-comparisons",
+      "caseCount": 4,
+      "sourceHashes": {
+        "docs/research/2026-12-04-wave-ab-comparisons/briefs.json": "e243bffeb13ca88b60507d7534d45d5214fe7ecf8e69ba03ebcd9591c4b33ea6",
+        "docs/research/2026-12-04-wave-ab-comparisons/baseline.json": "88857a6ff95f952932031e9fa3328dff007d0efcec26f30e358cf14a81e9fa4d",
+        "docs/research/2026-12-04-wave-ab-comparisons/with-skills.json": "29f3c2c91ae03804b1f069ef205239648a15e2d4193226f8cc5a311de173dab5",
+        "skills/humanizer-vi/SKILL.md": "909666e53def47346613b6553bdbf90d0c46881a756a8107b39b892965f8e987",
+        "skills/humanizer-vi/references/naturalness.md": "ac93a6364f4cfb9c275e3cad745496163c84175424378ed6d376fdfa62e035eb",
+        "skills/humanizer-vi/references/formulaic-prose.md": "0c05232b8024c0017e086ba53e374a4c2516bbd4805cbc94a8d3b6c994480f42",
+        "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
+        "skills/humanizer-vi/references/writing-profiles.md": "471c89d2ac99bc9304a6110c9aa798e9c3da24097a5f2d03332ae26f2d3832fd",
+        "skills/humanizer-vi/references/plain-writing.md": "dc4119093178b3632e5e6bc6377d79a9b9bac6834aa07b1e42b0baf2a589bd7e",
+        "skills/humanizer-vi/references/business-writing.md": "f8dcfb6cabf0c1ccf2ada7339efc859f869e07ebc7c1d4ccc22ff9c23a7095aa",
+        "skills/humanizer-vi/references/social-writing.md": "5914c70beff3397a1ba00900d6c804e9d232dc6eecd25815abdc3c2a86918b24",
+        "skills/humanizer-vi/references/conversational.md": "854b0b9dbdec51bf311bdd2f72cd829496584842c1afe815b7262be3bc15dbd5",
+        "skills/humanizer-vi/references/registers.md": "fd335d7d7333d54dcc3714a49794a42175dfa3bd8a923ef214dbf7f4285cb5f1",
+        "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956"
+      }
+    }
+  ],
   "sourceHashes": {
     "docs/research/2026-11-04-web-comparisons/briefs.json": "f98b1d9221031fe2712a48c5b81d5032aacf5f3f45e0a4e51618038ee4132950",
     "docs/research/2026-11-04-web-comparisons/baseline.json": "577d84dfe9b4c5c13531aa0114091c65367319dc1b8fd91ae41cec4666584cfe",
     "docs/research/2026-11-04-web-comparisons/with-skills.json": "56465fc410c5b41bf578e44a4c9a0e070fe151649dc09710a970a78d3fc117a3",
-    "skills/humanizer-vi/SKILL.md": "1a88eb0c95a482045ebe1d9f54afb536c8ceb00d03ed3a3c6856d0655dc4b4f1",
-    "skills/humanizer-vi/references/naturalness.md": "cfb8b39cbcf900476ffb94a6238d31daeee63a90df2dcada4d0133ab03c497b0",
-    "skills/humanizer-vi/references/formulaic-prose.md": "30a34fa8e2744f046e23a0286129b048412a4a341d20a9c5cb027836703f403d",
+    "skills/humanizer-vi/SKILL.md": "909666e53def47346613b6553bdbf90d0c46881a756a8107b39b892965f8e987",
+    "skills/humanizer-vi/references/naturalness.md": "ac93a6364f4cfb9c275e3cad745496163c84175424378ed6d376fdfa62e035eb",
+    "skills/humanizer-vi/references/formulaic-prose.md": "0c05232b8024c0017e086ba53e374a4c2516bbd4805cbc94a8d3b6c994480f42",
     "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
-    "skills/humanizer-vi/references/writing-profiles.md": "6302da4fdc658ebd233cb33609813f7d38aa17ccf1ec03abb7f550e71acc26fe",
-    "skills/humanizer-vi/references/business-writing.md": "5c0b627ff3ecc2a1b15222df6b2035b7e82c0f554e2265f1e56d8ad65b291b0f",
+    "skills/humanizer-vi/references/writing-profiles.md": "471c89d2ac99bc9304a6110c9aa798e9c3da24097a5f2d03332ae26f2d3832fd",
+    "skills/humanizer-vi/references/business-writing.md": "f8dcfb6cabf0c1ccf2ada7339efc859f869e07ebc7c1d4ccc22ff9c23a7095aa",
     "skills/humanizer-vi/references/administrative-writing.md": "5edcdd20485c5120d55156b1eaf1cef70073b1cba3407b5798a137e8fa504bcf",
-    "skills/humanizer-vi/references/social-writing.md": "9ddb3a050a03c9f16347e993f86c9290ecc2ee3c9b75cb560665377d726ad536",
+    "skills/humanizer-vi/references/social-writing.md": "5914c70beff3397a1ba00900d6c804e9d232dc6eecd25815abdc3c2a86918b24",
     "skills/humanizer-vi/references/marketing-writing.md": "7e4dd9ee8671f8ae2fbb466b91464a41b1a9237bc31e9f1fa27636fd43aaee4c",
     "skills/humanizer-vi/references/technical-writing.md": "b1d3fe2e3b4a597595beb45591755f2a71ff7bf53c53c6e6bf892aa3556a23cf",
-    "skills/humanizer-vi/references/plain-writing.md": "3d89d76c32b80303d68eb4f3e03782bbda806f77c30cc664290ec9301930863c",
-    "skills/humanizer-vi/references/registers.md": "7bdc3a34bd39d1c6b02b8163e04d2ee4224d2e751bc9ce4b44e2c4f444af3919"
+    "skills/humanizer-vi/references/plain-writing.md": "dc4119093178b3632e5e6bc6377d79a9b9bac6834aa07b1e42b0baf2a589bd7e",
+    "skills/humanizer-vi/references/registers.md": "fd335d7d7333d54dcc3714a49794a42175dfa3bd8a923ef214dbf7f4285cb5f1",
+    "docs/research/2026-12-04-wave-ab-comparisons/briefs.json": "e243bffeb13ca88b60507d7534d45d5214fe7ecf8e69ba03ebcd9591c4b33ea6",
+    "docs/research/2026-12-04-wave-ab-comparisons/baseline.json": "88857a6ff95f952932031e9fa3328dff007d0efcec26f30e358cf14a81e9fa4d",
+    "docs/research/2026-12-04-wave-ab-comparisons/with-skills.json": "29f3c2c91ae03804b1f069ef205239648a15e2d4193226f8cc5a311de173dab5",
+    "skills/humanizer-vi/references/conversational.md": "854b0b9dbdec51bf311bdd2f72cd829496584842c1afe815b7262be3bc15dbd5",
+    "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956"
   },
   "cases": [
     {
@@ -31,7 +91,10 @@
       "prompt": "Biên tập email dưới đây để gửi đồng nghiệp, giọng lịch sự và trực tiếp. Có thể gộp/tách câu; giữ nguyên việc cần làm, thời hạn và trạng thái chưa duyệt. Chỉ trả email đã biên tập.",
       "input": "Mình muốn gửi đến bạn một cập nhật liên quan đến việc chuẩn bị tài liệu cho buổi họp. Lan đã hoàn tất việc gửi bản nháp sáng nay. Nhờ bạn thực hiện việc kiểm tra bảng chi phí trước 15:00 thứ Năm để nhóm có cơ sở chốt phần ngân sách. Phần nội dung còn lại hiện chưa được duyệt. Nếu chưa kịp kiểm tra, bạn báo lại trước 11:00 để mình sắp xếp lịch với nhóm nhé.",
       "without": "Sáng nay, Lan đã gửi bản nháp tài liệu cho buổi họp. Nhờ bạn kiểm tra bảng chi phí trước 15:00 thứ Năm để nhóm có cơ sở chốt phần ngân sách. Phần nội dung còn lại hiện chưa được duyệt.\n\nNếu không kịp kiểm tra, bạn báo lại trước 11:00 để mình sắp xếp lịch với nhóm nhé.",
-      "with": "Sáng nay, Lan đã gửi bản nháp tài liệu cho buổi họp. Nhờ bạn kiểm tra bảng chi phí trước 15:00 thứ Năm để nhóm có cơ sở chốt phần ngân sách. Phần nội dung còn lại hiện chưa được duyệt.\n\nNếu chưa kịp kiểm tra, bạn báo lại trước 11:00 để mình sắp xếp lịch với nhóm nhé."
+      "with": "Sáng nay, Lan đã gửi bản nháp tài liệu cho buổi họp. Nhờ bạn kiểm tra bảng chi phí trước 15:00 thứ Năm để nhóm có cơ sở chốt phần ngân sách. Phần nội dung còn lại hiện chưa được duyệt.\n\nNếu chưa kịp kiểm tra, bạn báo lại trước 11:00 để mình sắp xếp lịch với nhóm nhé.",
+      "batchId": "2026-11-04-web-comparisons",
+      "recordedOn": "2026-11-04",
+      "sourceDirectory": "docs/research/2026-11-04-web-comparisons"
     },
     {
       "id": "administrative",
@@ -41,7 +104,10 @@
       "prompt": "Biên tập phần nội dung thông báo sau, giữ giọng hành chính và mức nghĩa vụ. Chỉ sửa câu chữ, không bổ sung thể thức. Chỉ trả phần nội dung đã biên tập.",
       "input": "Nhằm phục vụ cho công tác tổng hợp kết quả thực hiện kế hoạch tháng 11, Văn phòng đề nghị các đơn vị tiến hành việc rà soát số liệu và thực hiện việc gửi báo cáo về Văn phòng trước 16 giờ ngày 24/11/2026. Trong quá trình thực hiện việc rà soát, các nội dung chưa được xác minh cần phải được các đơn vị ghi riêng trong phụ lục. Các đơn vị không gửi bản chứa dữ liệu cá nhân qua nhóm chat chung.",
       "without": "Để tổng hợp kết quả thực hiện kế hoạch tháng 11, Văn phòng đề nghị các đơn vị rà soát số liệu và gửi báo cáo về Văn phòng trước 16 giờ ngày 24/11/2026. Các đơn vị cần ghi riêng những nội dung chưa được xác minh trong phụ lục. Các đơn vị không gửi bản chứa dữ liệu cá nhân qua nhóm chat chung.",
-      "with": "Để tổng hợp kết quả thực hiện kế hoạch tháng 11, Văn phòng đề nghị các đơn vị rà soát số liệu và gửi báo cáo về Văn phòng trước 16 giờ ngày 24/11/2026. Trong quá trình rà soát, các đơn vị cần phải ghi riêng vào phụ lục các nội dung chưa được xác minh. Các đơn vị không gửi bản chứa dữ liệu cá nhân qua nhóm chat chung."
+      "with": "Để tổng hợp kết quả thực hiện kế hoạch tháng 11, Văn phòng đề nghị các đơn vị rà soát số liệu và gửi báo cáo về Văn phòng trước 16 giờ ngày 24/11/2026. Trong quá trình rà soát, các đơn vị cần phải ghi riêng vào phụ lục các nội dung chưa được xác minh. Các đơn vị không gửi bản chứa dữ liệu cá nhân qua nhóm chat chung.",
+      "batchId": "2026-11-04-web-comparisons",
+      "recordedOn": "2026-11-04",
+      "sourceDirectory": "docs/research/2026-11-04-web-comparisons"
     },
     {
       "id": "social",
@@ -51,7 +117,10 @@
       "prompt": "Biên tập bài chia sẻ cá nhân sau để đăng cho bạn bè đọc. Giữ ngôi mình, cách nói gần gũi và cảm xúc có sẵn. Có thể gộp/tách câu. Chỉ trả bài đã biên tập.",
       "input": "Mình muốn chia sẻ một điều nho nhỏ về buổi chiều hôm nay. Mình dọn lại kệ sách và mình tìm thấy tấm vé xe hồi còn học đại học. Mình đã định vứt đi nhưng rồi mình lại kẹp nó vào cuốn sổ cũ. Cũng chẳng có chuyện gì đặc biệt, chỉ là tự nhiên mình nhớ quán cơm gần bến xe. Hồi đó hai đứa cứ ăn ở đấy mỗi chiều thứ Sáu.",
       "without": "Chiều nay, mình dọn lại kệ sách và tìm thấy tấm vé xe hồi còn học đại học. Mình định vứt đi nhưng rồi lại kẹp nó vào cuốn sổ cũ.\n\nCũng chẳng có gì đặc biệt, chỉ là tự nhiên nhớ quán cơm gần bến xe. Hồi đó, hai đứa cứ ăn ở đấy mỗi chiều thứ Sáu.",
-      "with": "Chiều nay dọn lại kệ sách, mình tìm thấy tấm vé xe hồi còn học đại học. Mình đã định vứt đi nhưng rồi lại kẹp nó vào cuốn sổ cũ.\n\nCũng chẳng có chuyện gì đặc biệt, chỉ là tự nhiên mình nhớ quán cơm gần bến xe. Hồi đó hai đứa cứ ăn ở đấy mỗi chiều thứ Sáu."
+      "with": "Chiều nay dọn lại kệ sách, mình tìm thấy tấm vé xe hồi còn học đại học. Mình đã định vứt đi nhưng rồi lại kẹp nó vào cuốn sổ cũ.\n\nCũng chẳng có chuyện gì đặc biệt, chỉ là tự nhiên mình nhớ quán cơm gần bến xe. Hồi đó hai đứa cứ ăn ở đấy mỗi chiều thứ Sáu.",
+      "batchId": "2026-11-04-web-comparisons",
+      "recordedOn": "2026-11-04",
+      "sourceDirectory": "docs/research/2026-11-04-web-comparisons"
     },
     {
       "id": "marketing",
@@ -61,7 +130,10 @@
       "prompt": "Biên tập bài giới thiệu sau, giữ giọng tươi vui và lời mời mua hàng. Được bỏ lời dẫn chung và giảm lời khen cường điệu; giữ toàn bộ thông tin về sản phẩm, giá, phí, điều kiện, hạn và đường dẫn. Chỉ trả bài đã biên tập.",
       "input": "Một chiếc túi nhỏ. Một người bạn đồng hành. Một lựa chọn nâng tầm mỗi ngày. Tiệm Mây giới thiệu túi vải hai ngăn, có khóa kéo, giá 185.000đ/chiếc. Túi có hai màu xanh rêu và kem. Từ nay đến hết 30/11/2026, đơn từ hai chiếc được giảm 10% khi đặt trên website; không áp dụng cùng ưu đãi khác. Giá chưa gồm phí giao hàng. Chọn màu và đặt tại example.com/tui-may nhé!",
       "without": "Tiệm Mây giới thiệu túi vải nhỏ hai ngăn, có khóa kéo, với hai màu xanh rêu và kem. Giá 185.000đ/chiếc, chưa gồm phí giao hàng.\n\nTừ nay đến hết 30/11/2026, đơn từ hai chiếc đặt trên website được giảm 10%; không áp dụng cùng ưu đãi khác.\n\nChọn màu và đặt tại example.com/tui-may nhé!",
-      "with": "Tiệm Mây giới thiệu túi vải hai ngăn có khóa kéo, giá 185.000đ/chiếc. Túi có hai màu xanh rêu và kem.\n\nTừ nay đến hết 30/11/2026, đơn từ hai chiếc được giảm 10% khi đặt trên website; không áp dụng cùng ưu đãi khác. Giá chưa gồm phí giao hàng.\n\nChọn màu và đặt tại example.com/tui-may nhé!"
+      "with": "Tiệm Mây giới thiệu túi vải hai ngăn có khóa kéo, giá 185.000đ/chiếc. Túi có hai màu xanh rêu và kem.\n\nTừ nay đến hết 30/11/2026, đơn từ hai chiếc được giảm 10% khi đặt trên website; không áp dụng cùng ưu đãi khác. Giá chưa gồm phí giao hàng.\n\nChọn màu và đặt tại example.com/tui-may nhé!",
+      "batchId": "2026-11-04-web-comparisons",
+      "recordedOn": "2026-11-04",
+      "sourceDirectory": "docs/research/2026-11-04-web-comparisons"
     },
     {
       "id": "technical",
@@ -71,7 +143,10 @@
       "prompt": "Biên tập hướng dẫn sau cho người dùng mới, giọng thân thiện. Có thể chia bước để dễ làm theo; giữ nguyên nhãn nút, định dạng tệp, giới hạn, điều kiện và thứ tự thao tác. Chỉ trả hướng dẫn đã biên tập.",
       "input": "Để thực hiện việc nhập danh sách, bạn cần tiến hành bấm nút “Nhập CSV”, sau đó thực hiện việc chọn tệp .csv không quá 2 MB. Nếu màn hình báo “Thiếu cột email”, bạn cần bổ sung cột email trong tệp rồi chọn lại tệp. Khi bản xem trước không còn báo lỗi, bạn có thể bấm “Xác nhận”. Việc đóng cửa sổ trước khi có thông báo “Đã nhập xong” có thể khiến quá trình nhập bị gián đoạn.",
       "without": "Để nhập danh sách, bạn làm theo các bước sau:\n\n1. Bấm “Nhập CSV”.\n2. Chọn tệp .csv có dung lượng không quá 2 MB. Nếu màn hình báo “Thiếu cột email”, bạn bổ sung cột email trong tệp rồi chọn lại tệp.\n3. Khi bản xem trước không còn báo lỗi, bạn có thể bấm “Xác nhận”.\n\nBạn hãy chờ thông báo “Đã nhập xong” trước khi đóng cửa sổ. Đóng cửa sổ trước khi có thông báo này có thể làm gián đoạn quá trình nhập.",
-      "with": "1. Bấm nút “Nhập CSV”.\n2. Chọn tệp .csv không quá 2 MB. Nếu màn hình báo “Thiếu cột email”, bạn cần bổ sung cột email trong tệp rồi chọn lại tệp.\n3. Khi bản xem trước không còn báo lỗi, bạn có thể bấm “Xác nhận”.\n\nĐóng cửa sổ trước khi có thông báo “Đã nhập xong” có thể khiến quá trình nhập bị gián đoạn."
+      "with": "1. Bấm nút “Nhập CSV”.\n2. Chọn tệp .csv không quá 2 MB. Nếu màn hình báo “Thiếu cột email”, bạn cần bổ sung cột email trong tệp rồi chọn lại tệp.\n3. Khi bản xem trước không còn báo lỗi, bạn có thể bấm “Xác nhận”.\n\nĐóng cửa sổ trước khi có thông báo “Đã nhập xong” có thể khiến quá trình nhập bị gián đoạn.",
+      "batchId": "2026-11-04-web-comparisons",
+      "recordedOn": "2026-11-04",
+      "sourceDirectory": "docs/research/2026-11-04-web-comparisons"
     },
     {
       "id": "plain",
@@ -81,7 +156,62 @@
       "prompt": "Biên tập bản tin sau cho người dân trong khu đọc, giọng rõ ràng và bình tĩnh. Có thể sắp xếp lại đoạn; giữ đủ phạm vi, giờ, đối tượng và điều chưa xác nhận. Chỉ trả bản tin đã biên tập.",
       "input": "Có những thay đổi tưởng nhỏ nhưng lại mang nhiều ý nghĩa. Việc mở thêm giờ của phòng đọc là một trong số ấy. Từ ngày 16/11, phòng đọc tầng 2 mở thêm từ 18:00 đến 20:00 vào thứ Ba và thứ Năm. Khung giờ này dành cho người từ 16 tuổi trở lên. Khu thiếu nhi tầng 1 giữ lịch cũ. Ban quản lý chưa xác nhận việc mở thêm giờ vào cuối tuần. Người đến đọc có thể mang máy tính cá nhân.",
       "without": "Từ ngày 16/11, phòng đọc tầng 2 mở thêm từ 18:00 đến 20:00 vào thứ Ba và thứ Năm. Khung giờ này dành cho người từ 16 tuổi trở lên. Người đến đọc có thể mang máy tính cá nhân.\n\nKhu thiếu nhi tầng 1 giữ lịch cũ. Ban quản lý chưa xác nhận việc mở thêm giờ vào cuối tuần.",
-      "with": "Từ ngày 16/11, phòng đọc tầng 2 mở thêm từ 18:00 đến 20:00 vào thứ Ba và thứ Năm. Khung giờ này dành cho người từ 16 tuổi trở lên.\n\nKhu thiếu nhi tầng 1 giữ lịch cũ. Ban quản lý chưa xác nhận việc mở thêm giờ vào cuối tuần. Người đến đọc có thể mang máy tính cá nhân."
+      "with": "Từ ngày 16/11, phòng đọc tầng 2 mở thêm từ 18:00 đến 20:00 vào thứ Ba và thứ Năm. Khung giờ này dành cho người từ 16 tuổi trở lên.\n\nKhu thiếu nhi tầng 1 giữ lịch cũ. Ban quản lý chưa xác nhận việc mở thêm giờ vào cuối tuần. Người đến đọc có thể mang máy tính cá nhân.",
+      "batchId": "2026-11-04-web-comparisons",
+      "recordedOn": "2026-11-04",
+      "sourceDirectory": "docs/research/2026-11-04-web-comparisons"
+    },
+    {
+      "id": "commentary-review",
+      "topic": "Review sản phẩm thực chất",
+      "tone": "Thẳng thắn, có trải nghiệm",
+      "profile": "plain",
+      "prompt": "Biên tập bài review bàn phím cơ dưới đây để đăng lên cộng đồng công nghệ, giọng thẳng thắn và thực tế. Bỏ lời khen sáo rỗng và kết bài giảng đạo lý; giữ nguyên giá, thời lượng pin, nhược điểm keycap và độ nặng. Chỉ trả bài đã biên tập.",
+      "input": "Trong thế giới bàn phím cơ ngày nay, mẫu K75 thực sự là một kiệt tác đáng đồng tiền bát gạo và xứng đáng 10/10 cho mọi người dùng. Mình mua chiếc này giá 1.350.000đ và đã gõ hằng ngày được 3 tháng. Pin dùng thực tế khoảng 3 tuần mới phải sạc lại, cảm giác gõ đầm tay. Tuy nhiên, bộ keycap hơi bóng sau 2 tháng dùng liên tục và trọng lượng khoảng 980g khá nặng nếu mang đi làm hằng ngày. Hãy là người tiêu dùng thông thái để chọn cho mình một người bạn đồng hành xứng đáng trên bàn làm việc!",
+      "without": "Mình mua chiếc bàn phím cơ K75 này giá 1.350.000đ và đã gõ hằng ngày được 3 tháng. Pin dùng thực tế khoảng 3 tuần mới phải sạc lại, cảm giác gõ đầm tay. Điểm trừ là bộ keycap hơi bóng sau 2 tháng dùng liên tục, còn trọng lượng khoảng 980g khá nặng nếu mang đi làm hằng ngày.",
+      "with": "Mình mua chiếc K75 giá 1.350.000đ và đã gõ hằng ngày được 3 tháng. Pin dùng thực tế khoảng 3 tuần mới phải sạc lại, cảm giác gõ đầm tay. Tuy nhiên, bộ keycap hơi bóng sau 2 tháng dùng liên tục và trọng lượng khoảng 980g khá nặng nếu mang đi làm hằng ngày.",
+      "batchId": "2026-12-04-wave-ab-comparisons",
+      "recordedOn": "2026-12-04",
+      "sourceDirectory": "docs/research/2026-12-04-wave-ab-comparisons"
+    },
+    {
+      "id": "essay-opinion",
+      "topic": "Chính luận / Góc nhìn",
+      "tone": "Điềm tĩnh, rõ lập trường",
+      "profile": "plain",
+      "prompt": "Biên tập đoạn góc nhìn dưới đây để đăng mục bình luận, giọng điềm tĩnh và rõ lập trường. Có thể gọt phần mở đầu khuôn sáo và kết bài khẩu hiệu; giữ nguyên nhận xét dè dặt, ví dụ thực tế và phạm vi nêu trong bài. Chỉ trả bài đã biên tập.",
+      "input": "Trong bối cảnh xã hội hiện đại không ngừng thay đổi, việc giữ thói quen đọc sách tại các không gian công cộng đóng vai trò vô cùng quan trọng đối với mỗi chúng ta. Thực tế ở khu thư viện phường nơi mình sống, buổi tối thứ Tư và thứ Sáu thường khá đông sinh viên đến tự học, nhưng khu vực ghế đọc gần cửa sổ lại thiếu ổ cắm điện. Điều này chưa đủ để kết luận giới trẻ ngại đọc sách giấy, vì nhiều bạn vẫn mượn truyện về nhà vào cuối tuần. Hãy cùng nhau chung tay xây dựng một văn hóa đọc bền vững cho tương lai!",
+      "without": "Ở khu thư viện phường nơi mình sống, buổi tối thứ Tư và thứ Sáu thường khá đông sinh viên đến tự học, nhưng khu vực ghế đọc gần cửa sổ lại thiếu ổ cắm điện. Dù vậy, điều này chưa đủ để kết luận giới trẻ ngại đọc sách giấy, vì thực tế nhiều bạn vẫn mượn truyện về nhà vào cuối tuần.",
+      "with": "Ở khu thư viện phường nơi mình sống, buổi tối thứ Tư và thứ Sáu thường khá đông sinh viên đến tự học, nhưng khu vực ghế đọc gần cửa sổ lại thiếu ổ cắm điện. Điều này chưa đủ để kết luận giới trẻ ngại đọc sách giấy, vì nhiều bạn vẫn mượn truyện về nhà vào cuối tuần.",
+      "batchId": "2026-12-04-wave-ab-comparisons",
+      "recordedOn": "2026-12-04",
+      "sourceDirectory": "docs/research/2026-12-04-wave-ab-comparisons"
+    },
+    {
+      "id": "support-turn",
+      "topic": "Phản hồi CSKH ngắn",
+      "tone": "Gọn, rõ bước xử lý",
+      "profile": "business",
+      "prompt": "Biên tập lượt phản hồi chăm sóc khách hàng dưới đây trên khung chat, giọng lịch sự, gọn và trực tiếp. Bỏ lời đồng cảm khuôn mẫu dài dòng; giữ mã đơn #DH-4821, phương án gửi bù dây sạc miễn phí trong 24 giờ và câu hỏi xác nhận số điện thoại nhận hàng. Chỉ trả lời phản hồi đã biên tập.",
+      "input": "Chúng tôi vô cùng xin lỗi vì sự bất tiện không đáng có này mà quý khách đã phải trải qua khi nhận hàng. Chúng tôi hoàn toàn thấu hiểu cảm giác hụt hẫng của quý khách khi mở hộp đơn hàng #DH-4821 mà lại thiếu dây sạc đi kèm. Bộ phận kho đã kiểm tra và sẽ gửi bù dây sạc mới hoàn toàn miễn phí cho quý khách trong vòng 24 giờ tới. Quý khách vui lòng xác nhận giúp chúng tôi số điện thoại đang dùng để shipper liên hệ giao lại nhé. Cảm ơn quý khách đã luôn tin tưởng, đồng hành và ủng hộ thương hiệu của chúng tôi!",
+      "without": "Xin lỗi quý khách vì đơn hàng #DH-4821 bị thiếu dây sạc đi kèm. Bộ phận kho đã kiểm tra và sẽ gửi bù dây sạc mới miễn phí trong vòng 24 giờ tới. Quý khách xác nhận giúp chúng tôi số điện thoại nhận hàng để shipper liên hệ giao lại nhé?",
+      "with": "Chúng tôi xin lỗi quý khách vì đơn hàng #DH-4821 bị thiếu dây sạc đi kèm. Bộ phận kho đã kiểm tra và sẽ gửi bù dây sạc mới miễn phí trong vòng 24 giờ tới. Quý khách vui lòng xác nhận giúp chúng tôi số điện thoại đang dùng để shipper liên hệ giao lại nhé.",
+      "batchId": "2026-12-04-wave-ab-comparisons",
+      "recordedOn": "2026-12-04",
+      "sourceDirectory": "docs/research/2026-12-04-wave-ab-comparisons"
+    },
+    {
+      "id": "regional-social",
+      "topic": "Bài đời thường giữ giọng Nam",
+      "tone": "Tự nhiên, giữ sắc thái vùng miền",
+      "profile": "social",
+      "prompt": "Biên tập bài đăng ngắn đời thường dưới đây cho bạn bè đọc. Bỏ chỗ lặp ý ở hai câu cuối nhưng giữ nguyên cách nói tự nhiên và các tiểu từ miền Nam (vậy đó, nghen, lận, nha). Chỉ trả bài đã biên tập.",
+      "input": "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm cà phê hẻm bên này bữa nay vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận. Hồi chiều mình tính ghé mua ly bạc xỉu mang về thôi mà ngồi nán lại tới tối luôn. Mình tính ghé mua ly bạc xỉu rồi về liền, vậy mà cuối cùng mình vẫn ngồi nán lại tới tận tối mịt nha.",
+      "without": "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm cà phê hẻm bên này bữa nay vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận. Hồi chiều mình tính ghé mua ly bạc xỉu mang về thôi, vậy mà cuối cùng ngồi nán lại tới tận tối mịt nha.",
+      "with": "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm cà phê hẻm bên này bữa nay vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận. Hồi chiều mình tính ghé mua ly bạc xỉu mang về thôi mà ngồi nán lại tới tối luôn nha.",
+      "batchId": "2026-12-04-wave-ab-comparisons",
+      "recordedOn": "2026-12-04",
+      "sourceDirectory": "docs/research/2026-12-04-wave-ab-comparisons"
     }
   ]
 }

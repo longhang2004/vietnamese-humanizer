@@ -1,0 +1,16 @@
+{
+  "skill_commit": "7cd6cb87a066ed9ef1ec6bf00d4c6a4dafabcb5a",
+  "sha256": {
+    "skills/humanizer-vi/SKILL.md": "909666e53def47346613b6553bdbf90d0c46881a756a8107b39b892965f8e987",
+    "skills/humanizer-vi/references/naturalness.md": "ac93a6364f4cfb9c275e3cad745496163c84175424378ed6d376fdfa62e035eb",
+    "skills/humanizer-vi/references/formulaic-prose.md": "0c05232b8024c0017e086ba53e374a4c2516bbd4805cbc94a8d3b6c994480f42",
+    "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
+    "skills/humanizer-vi/references/writing-profiles.md": "471c89d2ac99bc9304a6110c9aa798e9c3da24097a5f2d03332ae26f2d3832fd",
+    "skills/humanizer-vi/references/plain-writing.md": "dc4119093178b3632e5e6bc6377d79a9b9bac6834aa07b1e42b0baf2a589bd7e",
+    "skills/humanizer-vi/references/business-writing.md": "f8dcfb6cabf0c1ccf2ada7339efc859f869e07ebc7c1d4ccc22ff9c23a7095aa",
+    "skills/humanizer-vi/references/social-writing.md": "5914c70beff3397a1ba00900d6c804e9d232dc6eecd25815abdc3c2a86918b24",
+    "skills/humanizer-vi/references/conversational.md": "854b0b9dbdec51bf311bdd2f72cd829496584842c1afe815b7262be3bc15dbd5",
+    "skills/humanizer-vi/references/registers.md": "fd335d7d7333d54dcc3714a49794a42175dfa3bd8a923ef214dbf7f4285cb5f1",
+    "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956"
+  }
+}

@@ -10,7 +10,7 @@ import { REPOSITORY_URL } from "../../lib/repository";
 export const metadata: Metadata = {
   title: "Ví dụ biên tập",
   description:
-    "Đọc sáu cặp bản sửa nguyên văn từ các lượt chạy AI. Mỗi cặp có cùng đoạn gốc, yêu cầu và bản ghi để đối chiếu.",
+    "Đọc 10 cặp bản sửa nguyên văn qua hai đợt chạy AI. Mỗi cặp có cùng đoạn gốc, yêu cầu và bản ghi để đối chiếu.",
   alternates: { canonical: "/examples" },
 };
 
@@ -19,7 +19,7 @@ export default function ExamplesPage() {
     <div className={styles.examples}>
       <ReadingHeader title="Câu chữ thay đổi ra sao?">
         Đọc hai bản sửa từ cùng một bản nháp. Một lượt AI dùng thêm bộ hướng dẫn
-        tiếng Việt. Sáu cặp này minh họa cách sửa ở từng đề bài.
+        tiếng Việt. Mười cặp này minh họa cách sửa qua từng đề bài thực tế.
       </ReadingHeader>
       <ComparisonExplorer
         cases={comparisons.cases}
@@ -27,28 +27,43 @@ export default function ExamplesPage() {
         headingLevel={2}
       />
       <details className={styles.methodology}>
-        <summary>Cách tạo sáu cặp ví dụ</summary>
+        <summary>Cách tạo các cặp ví dụ</summary>
         <p>
-          Ngày 04/11/2026, hai agent Codex nhận cùng sáu đoạn giả định và yêu
-          cầu biên tập. Một agent chỉ đọc đề bài. Agent kia đọc thêm
-          humanizer-vi và tài liệu theo loại bài tại commit <code>845c379</code>
-          . Cả sáu cặp được đăng nguyên văn.
+          Bộ ví dụ gồm hai đợt ghi nhận độc lập: 6 cặp ngày 04/11/2026 (hai
+          agent Codex, agent dùng skill đọc tại commit <code>845c379</code>) và
+          4 cặp mở rộng ngày 04/12/2026 cho review, chính luận, CSKH và giữ sắc
+          thái vùng miền (hai subagent research, agent dùng skill đọc tại commit{" "}
+          <code>7cd6cb8</code>). Tất cả cặp đều được đăng nguyên văn.
         </p>
         <p>
-          Hai agent dùng chung chỉ dẫn của môi trường Codex. Model được kế thừa
-          từ phiên làm việc. Bản ghi thiếu mã phiên bản của nhà cung cấp và
-          seed. Các ví dụ này chưa qua chấm độc lập của người đọc.
+          Các agent trong mỗi đợt nhận cùng đề bài và đoạn gốc. Mã phiên bản chi
+          tiết của nhà cung cấp và seed không được môi trường hiển thị. Các ví
+          dụ này chưa qua chấm độc lập của người đọc bản ngữ.
         </p>
         <p>
-          Bạn có thể xem đầy đủ đề bài, đoạn gốc, kết quả và mã băm của tệp
-          nguồn trong{" "}
+          Bạn có thể đối chiếu toàn bộ đề bài, bản ghi và mã băm nguồn tại{" "}
           <a
             className="text-link"
-            href={REPOSITORY_URL + "/tree/main/" + comparisons.sourceDirectory}
+            href={
+              REPOSITORY_URL +
+              "/tree/main/docs/research/2026-11-04-web-comparisons"
+            }
             target="_blank"
             rel="noopener noreferrer"
           >
-            bản ghi trên GitHub
+            đợt 11/2026
+          </a>{" "}
+          và{" "}
+          <a
+            className="text-link"
+            href={
+              REPOSITORY_URL +
+              "/tree/main/docs/research/2026-12-04-wave-ab-comparisons"
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            đợt 12/2026 trên GitHub
           </a>
           .
         </p>

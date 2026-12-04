@@ -26,7 +26,7 @@ def test_assignment_vote_persists_one_normalized_ballot(client, db_session, monk
     case = next(case for case in seed["cases"] if case["id"] == assignment["case_id"])
     assert {assignment["a"], assignment["b"]} == {case["baseline"], case["with_skills"]}
     assert payload["completed"] == 0
-    assert payload["total"] == 6
+    assert payload["total"] == len(seed["cases"]) == 10
     assert set(assignment) == {
         "id",
         "case_id",
@@ -119,7 +119,8 @@ def test_completion_skip_counts_resume_and_receipts(client, monkeypatch):
     monkeypatch.setitem(settings.__dict__, "AB_REVIEW_ENABLED", True)
     current = client.post("/api/ab-review/assignments", json={}).json()
     first_body = first_receipt = None
-    for index in range(6):
+    total_cases = current["total"]
+    for index in range(total_cases):
         assert current["completed"] == index
         assert current["skipped"] == min(index, 1)
         body = {
@@ -138,7 +139,7 @@ def test_completion_skip_counts_resume_and_receipts(client, monkeypatch):
             "/api/ab-review/assignments", json={"session_id": current["session_id"]}
         ).json()
     assert current["assignment"] is None
-    assert current["completed"] == current["total"] == 6
+    assert current["completed"] == current["total"] == total_cases == 10
     assert current["skipped"] == 1
     assert client.post("/api/ab-review/votes", json=first_body).json() == first_receipt
 
@@ -350,7 +351,7 @@ def test_real_sqlite_persistence_and_concurrent_retries(tmp_path):
         assert all(receipt == receipts[0] for receipt in receipts)
         with sessions() as db:
             assert db.query(ABAssignment).count() == db.query(ABVote).count() == 1
-            assert db.query(ABCase).count() == 6
+            assert db.query(ABCase).count() == 10
         engine.dispose()
         with sessions() as db:
             assert db.query(ABVote).one().id == receipts[0]["id"]
@@ -553,10 +554,10 @@ def test_cold_start_assignment_balances_least_assigned_cases(client, monkeypatch
     third = client.post("/api/ab-review/assignments", json={}).json()
     assert third["assignment"]["case_id"] == expected_order[2]
 
-    # Completing the first session still traverses all 6 unique cases cleanly.
+    # Completing the first session still traverses all 10 unique cases cleanly.
     seen_first = [first["assignment"]["case_id"]]
     current = first
-    for _ in range(5):
+    for _ in range(len(expected_order) - 1):
         receipt = client.post(
             "/api/ab-review/votes",
             json={
@@ -591,10 +592,10 @@ def test_lifespan_preseeds_ab_review_pilot_when_enabled(tmp_path, monkeypatch):
     try:
         with TestClient(app), sessions() as db:
             assert db.query(ABStudy).count() == 1
-            assert db.query(ABCase).count() == 6
+            assert db.query(ABCase).count() == 10
         # Startup pre-seeding remains idempotent across restarts.
         with TestClient(app), sessions() as db:
             assert db.query(ABStudy).count() == 1
-            assert db.query(ABCase).count() == 6
+            assert db.query(ABCase).count() == 10
     finally:
         engine.dispose()

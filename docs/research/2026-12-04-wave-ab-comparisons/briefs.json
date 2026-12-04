@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-12-04",
+  "source_commit": "7cd6cb87a066ed9ef1ec6bf00d4c6a4dafabcb5a",
+  "task": "Vietnamese editing from fictional Wave A/B supplied drafts",
+  "cases": [
+    {
+      "id": "commentary-review",
+      "topic": "Review sản phẩm thực chất",
+      "tone": "Thẳng thắn, có trải nghiệm",
+      "profile": "plain",
+      "prompt": "Biên tập bài review bàn phím cơ dưới đây để đăng lên cộng đồng công nghệ, giọng thẳng thắn và thực tế. Bỏ lời khen sáo rỗng và kết bài giảng đạo lý; giữ nguyên giá, thời lượng pin, nhược điểm keycap và độ nặng. Chỉ trả bài đã biên tập.",
+      "input": "Trong thế giới bàn phím cơ ngày nay, mẫu K75 thực sự là một kiệt tác đáng đồng tiền bát gạo và xứng đáng 10/10 cho mọi người dùng. Mình mua chiếc này giá 1.350.000đ và đã gõ hằng ngày được 3 tháng. Pin dùng thực tế khoảng 3 tuần mới phải sạc lại, cảm giác gõ đầm tay. Tuy nhiên, bộ keycap hơi bóng sau 2 tháng dùng liên tục và trọng lượng khoảng 980g khá nặng nếu mang đi làm hằng ngày. Hãy là người tiêu dùng thông thái để chọn cho mình một người bạn đồng hành xứng đáng trên bàn làm việc!"
+    },
+    {
+      "id": "essay-opinion",
+      "topic": "Chính luận / Góc nhìn",
+      "tone": "Điềm tĩnh, rõ lập trường",
+      "profile": "plain",
+      "prompt": "Biên tập đoạn góc nhìn dưới đây để đăng mục bình luận, giọng điềm tĩnh và rõ lập trường. Có thể gọt phần mở đầu khuôn sáo và kết bài khẩu hiệu; giữ nguyên nhận xét dè dặt, ví dụ thực tế và phạm vi nêu trong bài. Chỉ trả bài đã biên tập.",
+      "input": "Trong bối cảnh xã hội hiện đại không ngừng thay đổi, việc giữ thói quen đọc sách tại các không gian công cộng đóng vai trò vô cùng quan trọng đối với mỗi chúng ta. Thực tế ở khu thư viện phường nơi mình sống, buổi tối thứ Tư và thứ Sáu thường khá đông sinh viên đến tự học, nhưng khu vực ghế đọc gần cửa sổ lại thiếu ổ cắm điện. Điều này chưa đủ để kết luận giới trẻ ngại đọc sách giấy, vì nhiều bạn vẫn mượn truyện về nhà vào cuối tuần. Hãy cùng nhau chung tay xây dựng một văn hóa đọc bền vững cho tương lai!"
+    },
+    {
+      "id": "support-turn",
+      "topic": "Phản hồi CSKH ngắn",
+      "tone": "Gọn, rõ bước xử lý",
+      "profile": "business",
+      "prompt": "Biên tập lượt phản hồi chăm sóc khách hàng dưới đây trên khung chat, giọng lịch sự, gọn và trực tiếp. Bỏ lời đồng cảm khuôn mẫu dài dòng; giữ mã đơn #DH-4821, phương án gửi bù dây sạc miễn phí trong 24 giờ và câu hỏi xác nhận số điện thoại nhận hàng. Chỉ trả lời phản hồi đã biên tập.",
+      "input": "Chúng tôi vô cùng xin lỗi vì sự bất tiện không đáng có này mà quý khách đã phải trải qua khi nhận hàng. Chúng tôi hoàn toàn thấu hiểu cảm giác hụt hẫng của quý khách khi mở hộp đơn hàng #DH-4821 mà lại thiếu dây sạc đi kèm. Bộ phận kho đã kiểm tra và sẽ gửi bù dây sạc mới hoàn toàn miễn phí cho quý khách trong vòng 24 giờ tới. Quý khách vui lòng xác nhận giúp chúng tôi số điện thoại đang dùng để shipper liên hệ giao lại nhé. Cảm ơn quý khách đã luôn tin tưởng, đồng hành và ủng hộ thương hiệu của chúng tôi!"
+    },
+    {
+      "id": "regional-social",
+      "topic": "Bài đời thường giữ giọng Nam",
+      "tone": "Tự nhiên, giữ sắc thái vùng miền",
+      "profile": "social",
+      "prompt": "Biên tập bài đăng ngắn đời thường dưới đây cho bạn bè đọc. Bỏ chỗ lặp ý ở hai câu cuối nhưng giữ nguyên cách nói tự nhiên và các tiểu từ miền Nam (vậy đó, nghen, lận, nha). Chỉ trả bài đã biên tập.",
+      "input": "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm cà phê hẻm bên này bữa nay vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận. Hồi chiều mình tính ghé mua ly bạc xỉu mang về thôi mà ngồi nán lại tới tối luôn. Mình tính ghé mua ly bạc xỉu rồi về liền, vậy mà cuối cùng mình vẫn ngồi nán lại tới tận tối mịt nha."
+    }
+  ]
+}

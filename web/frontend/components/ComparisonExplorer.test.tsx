@@ -72,3 +72,48 @@ test("topic quick-switch buttons update aria-pressed and selected specimen", asy
   expect(secondButton).toHaveAttribute("aria-pressed", "true");
   expect(screen.getByText("Đầu ra D")).toBeInTheDocument();
 });
+
+test("renders per-case recordedOn date and sourceDirectory provenance links", async () => {
+  const user = userEvent.setup();
+  const multiBatchCases = [
+    {
+      ...cases[0],
+      recordedOn: "2026-11-04",
+      sourceDirectory: "docs/research/2026-11-04-web-comparisons",
+    },
+    {
+      ...cases[1],
+      recordedOn: "2026-12-04",
+      sourceDirectory: "docs/research/2026-12-04-wave-ab-comparisons",
+    },
+  ];
+  render(<ComparisonExplorer cases={multiBatchCases} />);
+  expect(
+    screen.getByText(
+      /Kết quả nguyên văn từ các lượt chạy AI ngày 04\/11\/2026\./,
+    ),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /Xem bản ghi trên GitHub/ }),
+  ).toHaveAttribute(
+    "href",
+    expect.stringContaining(
+      "/tree/main/docs/research/2026-11-04-web-comparisons",
+    ),
+  );
+
+  await user.click(screen.getByRole("button", { name: "Cộng đồng" }));
+  expect(
+    screen.getByText(
+      /Kết quả nguyên văn từ các lượt chạy AI ngày 04\/12\/2026\./,
+    ),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /Xem bản ghi trên GitHub/ }),
+  ).toHaveAttribute(
+    "href",
+    expect.stringContaining(
+      "/tree/main/docs/research/2026-12-04-wave-ab-comparisons",
+    ),
+  );
+});

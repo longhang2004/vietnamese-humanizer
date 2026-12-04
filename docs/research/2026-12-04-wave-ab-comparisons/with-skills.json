@@ -1,0 +1,36 @@
+{
+  "condition": "with-vietnamese-skills",
+  "generator": "Antigravity research subagent; inherited session model; exact provider version not exposed",
+  "skill_commit": "7cd6cb87a066ed9ef1ec6bf00d4c6a4dafabcb5a",
+  "references_read": [
+    "skills/humanizer-vi/SKILL.md",
+    "skills/humanizer-vi/references/naturalness.md",
+    "skills/humanizer-vi/references/formulaic-prose.md",
+    "skills/humanizer-vi/references/preservation-rules.md",
+    "skills/humanizer-vi/references/writing-profiles.md",
+    "skills/humanizer-vi/references/plain-writing.md",
+    "skills/humanizer-vi/references/business-writing.md",
+    "skills/humanizer-vi/references/social-writing.md",
+    "skills/humanizer-vi/references/conversational.md",
+    "skills/humanizer-vi/references/registers.md",
+    "skills/humanizer-vi/references/commentary-essay-review.md"
+  ],
+  "cases": [
+    {
+      "id": "commentary-review",
+      "output": "Mình mua chiếc K75 giá 1.350.000đ và đã gõ hằng ngày được 3 tháng. Pin dùng thực tế khoảng 3 tuần mới phải sạc lại, cảm giác gõ đầm tay. Tuy nhiên, bộ keycap hơi bóng sau 2 tháng dùng liên tục và trọng lượng khoảng 980g khá nặng nếu mang đi làm hằng ngày."
+    },
+    {
+      "id": "essay-opinion",
+      "output": "Ở khu thư viện phường nơi mình sống, buổi tối thứ Tư và thứ Sáu thường khá đông sinh viên đến tự học, nhưng khu vực ghế đọc gần cửa sổ lại thiếu ổ cắm điện. Điều này chưa đủ để kết luận giới trẻ ngại đọc sách giấy, vì nhiều bạn vẫn mượn truyện về nhà vào cuối tuần."
+    },
+    {
+      "id": "support-turn",
+      "output": "Chúng tôi xin lỗi quý khách vì đơn hàng #DH-4821 bị thiếu dây sạc đi kèm. Bộ phận kho đã kiểm tra và sẽ gửi bù dây sạc mới miễn phí trong vòng 24 giờ tới. Quý khách vui lòng xác nhận giúp chúng tôi số điện thoại đang dùng để shipper liên hệ giao lại nhé."
+    },
+    {
+      "id": "regional-social",
+      "output": "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm cà phê hẻm bên này bữa nay vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận. Hồi chiều mình tính ghé mua ly bạc xỉu mang về thôi mà ngồi nán lại tới tối luôn nha."
+    }
+  ]
+}
