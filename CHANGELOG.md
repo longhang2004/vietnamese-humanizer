@@ -4,9 +4,17 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-04
+
 ### Added
 
 - Guidance and corpus coverage grounded in Vietnamese commentary, essay, review, everyday social, customer support, and regional writing research (`docs/research/2026-12-04-commentary-essay-review.md`, `docs/research/2026-12-04-social-support-regional.md`, `skills/humanizer-vi/references/commentary-essay-review.md`, and updated `social-writing.md`, `conversational.md`, `registers.md`), plus three deterministic patterns (`VI-HUM-D07`, `VI-HUM-L05`, `VI-HUM-D08`) and 20 paired benchmarks (`BENCH-HUM-133..152`, bringing totals to 57 patterns and 199 benchmark cases).
+- Web `/check`, `/start`, and backend API (`POST /api/lint`, `POST /api/rewrite`) support for optional `protected_terms` (preserving exact terms during linting, rewrite prompts, and post-edit token audits) plus Wave A/B quick scenarios and presets (`commentary_review`, `support_chat`, `regional_social`).
+- Four verbatim paired Wave A/B AI editing runs recorded in `docs/research/2026-12-04-wave-ab-comparisons/`, integrated across `export_web_comparisons.py` (10 published pairs across two batches) and `public-pilot-2026-12-04` (`web/backend/app/data/ab_review_pilot.json`), plus stripped 20-case blind native-speaker review packets in `docs/research/2026-12-04-human-review-packets/`.
+
+### Changed
+
+- Updated `ComparisonExplorer.tsx`, `/`, and `/examples` to show per-case recording dates (`04/11/2026` vs. `04/12/2026`) and link each comparison directly to its recorded batch directory on GitHub.
 
 ## [0.9.0] - 2026-12-04
 
