@@ -36,13 +36,13 @@ Wheel phải chứa resource vì linter và validator cần schema/YAML sau khi 
 
 ## Deterministic validation và linter
 
-Validator kiểm schema, ID trùng, regex, link, review status và generated docs. Linter che fenced code, inline code, URL và một số identifier trước khi phát hiện tín hiệu bề mặt. Output phân biệt error, warning, preference và heuristic; không có AI score.
+Validator kiểm schema, ID trùng, regex, link, review status và generated docs. Linter che fenced code, inline code, URL, một số identifier và `protected_terms` cấu hình trước khi phát hiện tín hiệu bề mặt; CLI cũng hỗ trợ `.viet-writing.yml` (glossary, quy ước xưng hô, viết tắt cho phép và tắt rule theo dự án). Output phân biệt error, warning, preference và heuristic; không có AI score.
 
 Regex không đủ để humanize. Nó không biết metric có tồn tại trong nguồn hay đại từ nào phù hợp quan hệ xã hội. Nó cũng không biết câu bị động có cần trong phương pháp nghiên cứu không. Vì vậy CLI chỉ nêu vị trí và đề xuất review, không tự rewrite.
 
 ## Benchmark
 
-Benchmark tách khỏi unit test (`benchmarks/cases/` gồm 169 case, có `style.voice_sample` tùy chọn). Case lưu input, context, constraints, must-preserve, must-not-add và blocker. Cờ `--prepare-packet` xuất gói đầu vào chấm mù (`text`, `context` đã gộp constraints, `style`) và loại bỏ hoàn toàn nhãn đáp án. Kết quả review thủ công dùng schema riêng. Schema này hỗ trợ nhiều reviewer và báo average, blocker rate, cùng số case chưa review. Khi chưa có thiết kế và dữ liệu phù hợp, runner không tính agreement.
+Benchmark tách khỏi unit test (`benchmarks/cases/` gồm 179 case, có `style.voice_sample` tùy chọn). Case lưu input, context, constraints, must-preserve, must-not-add và blocker. Cờ `--prepare-packet` xuất gói đầu vào chấm mù (`text`, `context` đã gộp constraints, `style`) và loại bỏ hoàn toàn nhãn đáp án. Kết quả review thủ công dùng schema riêng. Schema này hỗ trợ nhiều reviewer và báo average, blocker rate, cùng số case chưa review. Khi chưa có thiết kế và dữ liệu phù hợp, runner không tính agreement.
 
 ## Documentation generation
 

@@ -10,6 +10,13 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from vietnamese_writing_skills.core.config import (
+    GlossaryRule,
+    LintConfig,
+    PronounPolicy,
+    discover_config,
+    load_config,
+)
 from vietnamese_writing_skills.core.paths import data_location, repository_root
 from vietnamese_writing_skills.core.patterns import iter_patterns, pattern_index
 
@@ -167,8 +174,23 @@ def _blank_keep_newlines(line: str) -> str:
     return "".join("\n" if char == "\n" else " " for char in line)
 
 
-def mask_protected(text: str) -> str:
+def _compile_protected_terms(protected_terms: Iterable[str]) -> re.Pattern[str] | None:
+    terms = tuple(
+        sorted(
+            {term.strip() for term in protected_terms if term.strip()},
+            key=len,
+            reverse=True,
+        )
+    )
+    if not terms:
+        return None
+    alternatives = "|".join(re.escape(term) for term in terms)
+    return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)", flags=re.IGNORECASE)
+
+
+def mask_protected(text: str, protected_terms: Iterable[str] = ()) -> str:
     """Che nội dung không nên lint nhưng giữ nguyên newline và vị trí ký tự."""
+    protected_re = _compile_protected_terms(protected_terms)
     output: list[str] = []
     in_fence = False
     fence_char = ""
@@ -206,6 +228,8 @@ def mask_protected(text: str) -> str:
             IDENTIFIER_RE,
         ):
             masked = expression.sub(lambda match: " " * len(match.group(0)), masked)
+        if protected_re is not None:
+            masked = protected_re.sub(lambda match: " " * len(match.group(0)), masked)
         output.append(masked)
     return "".join(output)
 
@@ -668,12 +692,15 @@ def _acronym_issues(
     text: str,
     masked: str,
     patterns: dict[str, dict[str, Any]],
+    allowed_acronyms: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     pattern = patterns["VI-STY-T02"]
     defined = _acronym_definition_offsets(masked)
     issues: list[dict[str, Any]] = []
     for match in _signal_matches(masked, pattern):
         word = match.group(0)
+        if word in allowed_acronyms:
+            continue
         # Từ chứa nguyên âm có dấu tiếng Việt → viết hoa nhấn mạnh, không phải viết tắt
         if _VIETNAMESE_VOWEL_MARKS_RE.search(word):
             continue
@@ -876,31 +903,129 @@ def _administrative_stack_issues(
     return issues
 
 
+def _synthetic_pattern(
+    pattern_id: str,
+    severity: str,
+    summary: str,
+    suggestion: str,
+) -> dict[str, Any]:
+    return {
+        "id": pattern_id,
+        "finding_type": "preference",
+        "severity": severity,
+        "confidence": "high",
+        "scope": "phrase",
+        "summary": summary,
+        "rewrite_strategy": [suggestion],
+    }
+
+
+def _glossary_issues(
+    text: str,
+    masked: str,
+    rules: tuple[GlossaryRule, ...],
+) -> list[dict[str, Any]]:
+    if not rules:
+        return []
+    issues: list[dict[str, Any]] = []
+    for rule in rules:
+        avoid_terms = sorted(rule.avoid, key=len, reverse=True)
+        alternatives = "|".join(re.escape(term) for term in avoid_terms)
+        flags = 0 if rule.case_sensitive else re.IGNORECASE
+        expression = re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)", flags=flags)
+        pattern = _synthetic_pattern(
+            "VI-CFG-G01",
+            "medium",
+            f"Thuật ngữ chưa khớp glossary dự án: ưu tiên “{rule.preferred}”.",
+            f"Thay bằng “{rule.preferred}” theo glossary dự án.",
+        )
+        for match in expression.finditer(masked):
+            matched = text[match.start() : match.end()]
+            note = f" {rule.note}" if rule.note else ""
+            message = (
+                f"Thuật ngữ chưa khớp glossary dự án: "
+                f"dùng “{rule.preferred}” thay cho “{matched}”.{note}"
+            )
+            issues.append(
+                _issue(text, match.start(), match.end(), pattern, message=message)
+            )
+    return issues
+
+
+def _project_pronoun_issues(
+    text: str,
+    masked: str,
+    policy: PronounPolicy,
+) -> list[dict[str, Any]]:
+    if not policy.avoid:
+        return []
+    pattern = _synthetic_pattern(
+        "VI-CFG-P01",
+        "low",
+        "Xưng hô chưa khớp quy ước dự án.",
+        "Đổi sang đại từ theo quy ước dự án.",
+    )
+    lower = masked.casefold()
+    avoid_terms = sorted(
+        {term.casefold() for term in policy.avoid}, key=len, reverse=True
+    )
+    alternatives = "|".join(re.escape(term) for term in avoid_terms)
+    preferred_note = (
+        f"; ưu tiên: {', '.join(policy.preferred)}." if policy.preferred else "."
+    )
+    issues: list[dict[str, Any]] = []
+    for match in re.finditer(rf"(?<!\w)(?:{alternatives})(?!\w)", lower):
+        if match.group(0) == "mình" and _is_reflexive_minh(lower, match.start()):
+            continue
+        matched = text[match.start() : match.end()]
+        message = f"Xưng hô chưa khớp quy ước dự án: tránh “{matched}”{preferred_note}"
+        issues.append(
+            _issue(text, match.start(), match.end(), pattern, message=message)
+        )
+    return issues
+
+
 def lint_text(
     text: str,
     skills: set[str] | None = None,
     pattern_dir: Any | None = None,
+    config: LintConfig | None = None,
 ) -> list[dict[str, Any]]:
     directory = pattern_dir or data_location("patterns")
     patterns = pattern_index(directory)
-    masked = mask_protected(text)
-    issues = _catalog_issues(text, masked, directory, skills)
-    if not skills or "humanizer-vi" in skills:
+    effective_skills = skills or (
+        set(config.skills) if config and config.skills else None
+    )
+    protected_terms = config.protected_terms if config else ()
+    allowed_acronyms = config.allowed_acronyms if config else frozenset()
+    masked = mask_protected(text, protected_terms=protected_terms)
+    issues = _catalog_issues(text, masked, directory, effective_skills)
+    if not effective_skills or "humanizer-vi" in effective_skills:
         issues.extend(_repeated_opening_issues(text, masked, patterns))
         issues.extend(_uniform_length_issue(text, masked, patterns))
-    if not skills or "grammar-checker-vi" in skills:
+    if not effective_skills or "grammar-checker-vi" in effective_skills:
         issues.extend(_redundant_connector_issues(text, masked, patterns))
         issues.extend(_repeated_word_issues(text, masked, patterns))
         issues.extend(_unbalanced_delimiter_issues(text, masked, patterns))
-    if not skills or "style-guide-vi" in skills:
+    if not effective_skills or "style-guide-vi" in effective_skills:
         issues.extend(_pronoun_issues(text, masked, patterns))
         issues.extend(_terminology_consistency_issues(text, masked, patterns))
         issues.extend(_percentage_consistency_issues(text, masked, patterns))
-        issues.extend(_acronym_issues(text, masked, patterns))
-    if not skills or "translationese-cleaner-vi" in skills:
+        issues.extend(
+            _acronym_issues(
+                text, masked, patterns, allowed_acronyms=allowed_acronyms
+            )
+        )
+        if config is not None:
+            issues.extend(_glossary_issues(text, masked, config.glossary))
+            issues.extend(_project_pronoun_issues(text, masked, config.pronouns))
+    if not effective_skills or "translationese-cleaner-vi" in effective_skills:
         issues.extend(_administrative_stack_issues(text, masked, patterns))
+    disabled = config.disabled_patterns if config else frozenset()
     unique: dict[tuple[str, int, int], dict[str, Any]] = {}
     for issue in issues:
+        if issue["pattern_id"] in disabled:
+            continue
         key = (issue["pattern_id"], issue["line"], issue["column"])
         unique[key] = issue
     return sorted(
@@ -913,8 +1038,14 @@ def lint_file(
     path: Path,
     skills: set[str] | None = None,
     pattern_dir: Any | None = None,
+    config: LintConfig | None = None,
 ) -> dict[str, Any]:
-    issues = lint_text(path.read_text(encoding="utf-8"), skills, pattern_dir)
+    issues = lint_text(
+        path.read_text(encoding="utf-8"),
+        skills=skills,
+        pattern_dir=pattern_dir,
+        config=config,
+    )
     counts = Counter(issue["finding_type"] for issue in issues)
     return {
         "file": str(path),
@@ -948,6 +1079,15 @@ def _print_text(result: dict[str, Any]) -> None:
         )
 
 
+def _resolve_config(args: argparse.Namespace) -> LintConfig | None:
+    if args.config is not None:
+        return load_config(args.config)
+    if args.no_config:
+        return None
+    discovered = discover_config(args.path)
+    return load_config(discovered) if discovered is not None else None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Lint heuristic bề mặt cho tiếng Việt; không phải công cụ phát hiện AI"
@@ -961,13 +1101,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument("--recursive", action="store_true")
     parser.add_argument("--skill", action="append", dest="skills")
+    config_group = parser.add_mutually_exclusive_group()
+    config_group.add_argument(
+        "--config",
+        type=Path,
+        help="File cấu hình .viet-writing.yml cho glossary và style guide",
+    )
+    config_group.add_argument(
+        "--no-config",
+        action="store_true",
+        help="Bỏ qua file cấu hình .viet-writing.yml tự động phát hiện",
+    )
     args = parser.parse_args(argv)
     try:
         root = repository_root(args.root)
         pattern_dir = data_location("patterns", root)
+        config = _resolve_config(args)
         selected_skills = set(args.skills) if args.skills else None
         results = [
-            lint_file(path, selected_skills, pattern_dir)
+            lint_file(path, selected_skills, pattern_dir, config=config)
             for path in _paths(args.path, args.recursive)
         ]
     except (OSError, UnicodeError, ValueError) as exc:

@@ -17,6 +17,7 @@ The public project overview and contribution guide are available in English and 
 ## Guides and maintenance
 
 - [Maintainer guide](maintainer-guide.md): local dev commands, capability gates, contribution review, and quality checks.
+- [CLI configuration guide](cli-config.md): `.viet-writing.yml` project style guide, glossary, protected terms, and CLI flags.
 - [User distribution](user-distribution.md): onboarding, platform downloads, generated assets, and release packaging.
 - [Web copy guide](web-copy-guide.md): Vietnamese UI voice, task names, examples, and preservation checks using the repository's own skills.
 - [Pattern authoring guide](pattern-authoring-guide.md): requirements for adding or changing patterns.
