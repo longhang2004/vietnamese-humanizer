@@ -177,3 +177,40 @@ def test_lint_rate_limit_uses_client_before_trusted_proxy_hops(monkeypatch):
     assert statuses.count(200) == 32
     assert statuses.count(429) == 0
     limiter.enabled = False
+
+
+def test_lint_protected_terms_suppresses_matching_phrase_and_validates(client):
+    text_sample = "Trong bối cảnh không ngừng phát triển, doanh nghiệp cần đổi mới."
+    baseline = client.post(
+        "/api/lint",
+        json={"text": text_sample, "skills": ["humanizer-vi"]},
+    )
+    assert baseline.status_code == 200
+    assert any(issue["pattern_id"] == "VI-HUM-L02" for issue in baseline.json()["issues"])
+
+    protected = client.post(
+        "/api/lint",
+        json={
+            "text": text_sample,
+            "skills": ["humanizer-vi"],
+            "protected_terms": [
+                " Trong bối cảnh không ngừng phát triển ",
+                "",
+                "Trong bối cảnh không ngừng phát triển",
+            ],
+        },
+    )
+    assert protected.status_code == 200
+    assert not any(issue["pattern_id"] == "VI-HUM-L02" for issue in protected.json()["issues"])
+
+    too_long = client.post(
+        "/api/lint",
+        json={"text": text_sample, "protected_terms": ["a" * 101]},
+    )
+    assert too_long.status_code == 422
+
+    too_many = client.post(
+        "/api/lint",
+        json={"text": text_sample, "protected_terms": [f"term-{i}" for i in range(51)]},
+    )
+    assert too_many.status_code == 422

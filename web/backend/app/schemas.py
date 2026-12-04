@@ -1,7 +1,7 @@
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 VALID_SKILLS = {
     "humanizer-vi",
@@ -9,11 +9,40 @@ VALID_SKILLS = {
     "grammar-checker-vi",
     "style-guide-vi",
 }
+MAX_PROTECTED_TERMS = 50
+MAX_PROTECTED_TERM_LENGTH = 100
+
+
+def _normalize_protected_terms(values: list[str]) -> list[str]:
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for raw in values:
+        term = raw.strip()
+        if not term:
+            continue
+        if len(term) > MAX_PROTECTED_TERM_LENGTH:
+            raise ValueError(
+                f"Mỗi cụm từ cần giữ tối đa {MAX_PROTECTED_TERM_LENGTH} ký tự."
+            )
+        if term not in seen:
+            seen.add(term)
+            cleaned.append(term)
+    if len(cleaned) > MAX_PROTECTED_TERMS:
+        raise ValueError(f"Tối đa {MAX_PROTECTED_TERMS} cụm từ cần giữ.")
+    return cleaned
 
 
 class LintRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=20000)
     skills: list[str] | None = None
+    protected_terms: list[str] | None = Field(default=None, max_length=MAX_PROTECTED_TERMS)
+
+    @field_validator("protected_terms")
+    @classmethod
+    def validate_protected_terms(cls, value: list[str] | None) -> list[str] | None:
+        if value is None:
+            return None
+        return _normalize_protected_terms(value)
 
 
 class IssueOccurrence(BaseModel):
@@ -97,8 +126,16 @@ class RewriteStyle(BaseModel):
     relationship: str = Field("", max_length=300)
     pronouns: str = Field("", max_length=200)
     voice_sample: str = Field("", max_length=1500)
+    protected_terms: list[str] = Field(default_factory=list, max_length=MAX_PROTECTED_TERMS)
     edit_level: Literal["light", "moderate", "deep"] = "light"
     reduce_hype: bool = False
+
+    @field_validator("protected_terms")
+    @classmethod
+    def validate_protected_terms(cls, value: list[str] | None) -> list[str]:
+        if not value:
+            return []
+        return _normalize_protected_terms(value)
 
 
 class RewriteRequest(BaseModel):

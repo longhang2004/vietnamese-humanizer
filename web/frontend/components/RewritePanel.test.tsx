@@ -317,3 +317,44 @@ test("supports selecting any skill, applying context presets, inline diff and re
     "Nhóm kiểm tra trực tiếp trước 15:00.",
   );
 });
+
+test("supports Wave A/B presets and forwards protectedTerms into style.protected_terms", async () => {
+  const user = userEvent.setup();
+  vi.mocked(rewriteText).mockResolvedValue({
+    rewrite: "Đơn #DH-4821 gửi bù dây sạc trong 24 giờ tới.",
+    output_mode: "clean_rewrite",
+    comments: [],
+    review_status: "unreviewed",
+    disclaimer: "Cần duyệt",
+  });
+
+  render(
+    <RewritePanel
+      originalText="Chúng tôi vô cùng xin lỗi về đơn #DH-4821."
+      protectedTerms={["#DH-4821", "nghen"]}
+    />,
+  );
+  await user.click(screen.getByText("Chọn giọng và ngữ cảnh (tùy chọn)"));
+  expect(screen.getByText("#DH-4821, nghen")).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "CSKH ngắn theo lượt" }));
+  expect(screen.getByLabelText("Loại bài viết")).toHaveValue("business");
+  expect(screen.getByLabelText("Kênh sử dụng")).toHaveValue("chat");
+
+  await user.click(
+    screen.getByRole("button", { name: /Viết lại bằng Gemini/i }),
+  );
+  expect(rewriteText).toHaveBeenCalledWith(
+    "Chúng tôi vô cùng xin lỗi về đơn #DH-4821.",
+    "humanizer-vi",
+    undefined,
+    expect.objectContaining({
+      context: expect.stringContaining("Phản hồi chăm sóc khách hàng"),
+      style: expect.objectContaining({
+        profile: "business",
+        channel: "chat",
+        protected_terms: ["#DH-4821", "nghen"],
+      }),
+    }),
+  );
+});

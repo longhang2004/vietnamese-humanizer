@@ -31,6 +31,21 @@ export const starterScenarios = [
     label: "Văn trào phúng / Châm biếm",
     note: "Ngữ cảnh: Văn trào phúng, châm biếm; giữ nghịch ngữ, khen ngược và phép nhại văn phong, không giảng đạo lý.",
   },
+  {
+    id: "commentary_review",
+    label: "Chính luận / Tản văn / Review thực chất",
+    note: "Ngữ cảnh: Bài chính luận, tản văn hoặc review trải nghiệm thực; cắt kết bài khẩu hiệu đạo lý và lời khen sáo rỗng, giữ dẫn chứng cụ thể, lập trường và nhịp riêng.",
+  },
+  {
+    id: "support_chat",
+    label: "Phản hồi CSKH ngắn theo lượt",
+    note: "Ngữ cảnh: Phản hồi chăm sóc khách hàng ngắn theo lượt; bỏ câu đồng cảm khuôn mẫu dài dòng, vào thẳng xử lý, mốc thời gian và bước tiếp theo.",
+  },
+  {
+    id: "regional_social",
+    label: "Bài đời thường giữ sắc thái Bắc – Trung – Nam",
+    note: "Ngữ cảnh: Bài đăng ngắn đời thường; giữ nguyên tiểu từ tình thái và phương ngữ tự nhiên (nhé, nha, nghen, lận, rứa, mô, chi, đấy, cơ mà, vậy đó), chỉ gọt câu thừa.",
+  },
 ] as const;
 
 export type StarterScenarioId = (typeof starterScenarios)[number]["id"];

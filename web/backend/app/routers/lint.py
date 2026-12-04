@@ -24,4 +24,8 @@ def lint_text_endpoint(request: Request, body: LintRequest):
                 ),
             )
 
-    return run_linter(text=body.text, skills=body.skills)
+    return run_linter(
+        text=body.text,
+        skills=body.skills,
+        protected_terms=body.protected_terms,
+    )

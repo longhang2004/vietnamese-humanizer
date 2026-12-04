@@ -19,6 +19,7 @@ export function Checker() {
     response: LintResponse;
     text: string;
     skills: string[];
+    protectedTerms: string[];
     requestId: number;
   } | null>(null);
   const [loading, setLoading] = useState(false);
@@ -49,15 +50,28 @@ export function Checker() {
     setErrorMsg(null);
     setLoading(false);
   };
-  const handleLint = async (text: string, selectedSkills: string[]) => {
+  const handleLint = async (
+    text: string,
+    selectedSkills: string[],
+    protectedTerms: string[] = [],
+  ) => {
     const requestId = ++requestGeneration.current;
     setLoading(true);
     setErrorMsg(null);
     setResult(null);
     try {
-      const response = await lintText(text, selectedSkills);
+      const response =
+        protectedTerms.length > 0
+          ? await lintText(text, selectedSkills, protectedTerms)
+          : await lintText(text, selectedSkills);
       if (requestId !== requestGeneration.current) return;
-      setResult({ response, text, skills: selectedSkills, requestId });
+      setResult({
+        response,
+        text,
+        skills: selectedSkills,
+        protectedTerms,
+        requestId,
+      });
     } catch (error: unknown) {
       if (requestId !== requestGeneration.current) return;
       setErrorMsg(
@@ -108,6 +122,7 @@ export function Checker() {
               invalidateResult();
             }}
             onSkillsChange={invalidateResult}
+            onProtectedTermsChange={invalidateResult}
           />
           <div className={styles.review}>
             {errorMsg ? (
@@ -181,6 +196,7 @@ export function Checker() {
             originalText={result.text}
             issueIds={result.response.issues.map((issue) => issue.pattern_id)}
             selectedSkills={result.skills}
+            protectedTerms={result.protectedTerms}
             onApplyRewrite={handleApplyRewrite}
           />
         )}

@@ -92,3 +92,31 @@ test("deselecting every skill prevents submission", async () => {
   fireEvent.submit(container.querySelector("form")!);
   expect(onLint).not.toHaveBeenCalled();
 });
+
+test("quick samples and protected terms pass optional protectedTerms array to onLint", async () => {
+  const user = userEvent.setup();
+  const onLint = vi.fn();
+  render(<Editor skills={[]} onLint={onLint} loading={false} />);
+
+  await user.click(screen.getByText("Mẫu thử & từ cần giữ (tùy chọn)"));
+  await user.click(screen.getByRole("button", { name: "Giữ giọng Nam" }));
+  expect(screen.getByLabelText("Văn bản cần soát")).toHaveValue(
+    "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm hẻm bên này vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận.",
+  );
+
+  await user.type(
+    screen.getByLabelText("Từ ngữ cần giữ nguyên"),
+    " nghen, lận, nghen , vậy đó ",
+  );
+  await user.click(screen.getByRole("button", { name: "Soát văn phong" }));
+  expect(onLint).toHaveBeenCalledWith(
+    expect.stringContaining("lắm nghen"),
+    [
+      "humanizer-vi",
+      "translationese-cleaner-vi",
+      "grammar-checker-vi",
+      "style-guide-vi",
+    ],
+    ["nghen", "lận", "vậy đó"],
+  );
+});

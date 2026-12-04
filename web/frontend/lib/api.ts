@@ -54,11 +54,20 @@ export async function fetchHealth(): Promise<HealthResponse> {
 export async function lintText(
   text: string,
   skills?: string[],
+  protectedTerms?: string[],
 ): Promise<LintResponse> {
+  const payload: {
+    text: string;
+    skills?: string[];
+    protected_terms?: string[];
+  } = { text, skills };
+  if (protectedTerms && protectedTerms.length > 0) {
+    payload.protected_terms = protectedTerms;
+  }
   const res = await fetch(`${API_BASE}/api/lint`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, skills }),
+    body: JSON.stringify(payload),
   });
   return handleResponse<LintResponse>(res);
 }

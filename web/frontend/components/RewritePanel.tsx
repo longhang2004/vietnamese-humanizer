@@ -65,6 +65,33 @@ const CONTEXT_PRESETS: {
     context:
       "Văn trào phúng, châm biếm; giữ nghịch ngữ, khen ngược và phép nhại văn phong.",
   },
+  {
+    id: "commentary_review",
+    label: "Chính luận / Review",
+    profile: "plain",
+    channel: "document",
+    register: "preserve",
+    context:
+      "Bài chính luận, tản văn hoặc review thực chất; cắt lời khen sáo rỗng và kết bài khẩu hiệu, giữ dẫn chứng cụ thể.",
+  },
+  {
+    id: "support_chat",
+    label: "CSKH ngắn theo lượt",
+    profile: "business",
+    channel: "chat",
+    register: "friendly",
+    context:
+      "Phản hồi chăm sóc khách hàng ngắn theo lượt; bỏ câu đồng cảm khuôn mẫu, đi thẳng vào bước xử lý và mốc thời gian.",
+  },
+  {
+    id: "regional_social",
+    label: "Đời thường giữ giọng vùng miền",
+    profile: "social",
+    channel: "chat",
+    register: "preserve",
+    context:
+      "Bài đăng ngắn đời thường; giữ nguyên tiểu từ và sắc thái Bắc – Trung – Nam như nhé, nha, nghen, lận, rứa, mô, đấy, vậy đó.",
+  },
 ];
 
 const MODE_LABELS = {
@@ -78,6 +105,7 @@ interface RewritePanelProps {
   originalText: string;
   issueIds?: string[];
   selectedSkills?: string[];
+  protectedTerms?: string[];
   onApplyRewrite?: (nextText: string) => void;
 }
 
@@ -85,6 +113,7 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
   originalText,
   issueIds,
   selectedSkills,
+  protectedTerms,
   onApplyRewrite,
 }) => {
   const defaultSkill =
@@ -108,6 +137,7 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
     issueIds ?? null,
     context,
     style,
+    protectedTerms ?? [],
   ]);
   const visibleResult = resultSource === requestKey ? result : null;
   const visibleError = resultSource === requestKey ? errorMsg : null;
@@ -166,9 +196,13 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
     setResult(null);
     setResultSource(requestKey);
     try {
+      const requestStyle =
+        protectedTerms && protectedTerms.length > 0
+          ? { ...style, protected_terms: protectedTerms }
+          : style;
       const res = await rewriteText(originalText, skill, issueIds, {
         context,
-        style,
+        style: requestStyle,
       });
       if (generation !== requestGeneration.current) return;
       setResult(res);
@@ -397,6 +431,12 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
               className="field"
             />
           </label>
+          {protectedTerms && protectedTerms.length > 0 && (
+            <div className={`${styles.formField} ${styles.fullWidth}`}>
+              <span>Từ ngữ đang giữ nguyên từ bộ lọc</span>
+              <p className={styles.hint}>{protectedTerms.join(", ")}</p>
+            </div>
+          )}
           <label className={`${styles.consent} ${styles.fullWidth}`}>
             <input
               type="checkbox"

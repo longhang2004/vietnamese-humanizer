@@ -1,13 +1,19 @@
 from vietnamese_writing_skills import __version__
 from vietnamese_writing_skills.cli.lint import lint_text
+from vietnamese_writing_skills.core.config import LintConfig
 from vietnamese_writing_skills.core.patterns import pattern_index
 
 from app.schemas import IssueItem, LintResponse, LintSummary, PatternItem
 
 
-def run_linter(text: str, skills: list[str] | None = None) -> LintResponse:
+def run_linter(
+    text: str,
+    skills: list[str] | None = None,
+    protected_terms: list[str] | None = None,
+) -> LintResponse:
     skills_set = set(skills) if skills else None
-    raw_issues = lint_text(text, skills=skills_set)
+    config = LintConfig(protected_terms=tuple(protected_terms)) if protected_terms else None
+    raw_issues = lint_text(text, skills=skills_set, config=config)
 
     issues: list[IssueItem] = []
     finding_counts = {

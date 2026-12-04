@@ -287,3 +287,61 @@ test("applying a rewrite updates the editor draft and clears stale results", asy
   expect(input).toHaveValue("Bản viết lại gọn hơn.");
   expect(screen.queryByText("Cần rút gọn cụm từ")).not.toBeInTheDocument();
 });
+
+test("editing protected terms invalidates stale results and carries terms into lint and rewrite", async () => {
+  const user = userEvent.setup();
+  const { rewriteText } = await import("../lib/api");
+  vi.mocked(fetchHealth).mockResolvedValue({
+    status: "ok",
+    version: "test",
+    capabilities: { rewrite: true, contributions: false },
+  });
+  vi.mocked(lintText).mockResolvedValue(response("Gợi ý cho cụm cần giữ"));
+  vi.mocked(rewriteText).mockResolvedValue({
+    rewrite: "Kết quả đã giữ cụm.",
+    output_mode: "clean_rewrite",
+    comments: [],
+    review_status: "unreviewed",
+    disclaimer: "Cần duyệt",
+  });
+
+  renderChecker();
+  fireEvent.change(screen.getByRole("textbox", { name: "Văn bản cần soát" }), {
+    target: { value: "Đoạn mẫu dùng Nhập CSV." },
+  });
+  await user.click(screen.getByText("Mẫu thử & từ cần giữ (tùy chọn)"));
+  await user.type(
+    screen.getByLabelText("Từ ngữ cần giữ nguyên"),
+    "Nhập CSV, #DH-4821",
+  );
+  await user.click(screen.getByRole("button", { name: "Soát văn phong" }));
+
+  expect(lintText).toHaveBeenLastCalledWith(
+    "Đoạn mẫu dùng Nhập CSV.",
+    [
+      "humanizer-vi",
+      "translationese-cleaner-vi",
+      "grammar-checker-vi",
+      "style-guide-vi",
+    ],
+    ["Nhập CSV", "#DH-4821"],
+  );
+  expect(await screen.findByText("Gợi ý cho cụm cần giữ")).toBeInTheDocument();
+
+  await user.click(
+    await screen.findByRole("button", { name: /Viết lại bằng Gemini/i }),
+  );
+  expect(rewriteText).toHaveBeenLastCalledWith(
+    "Đoạn mẫu dùng Nhập CSV.",
+    "humanizer-vi",
+    ["VI-GRA-L01"],
+    expect.objectContaining({
+      style: expect.objectContaining({
+        protected_terms: ["Nhập CSV", "#DH-4821"],
+      }),
+    }),
+  );
+
+  await user.type(screen.getByLabelText("Từ ngữ cần giữ nguyên"), ", nghen");
+  expect(screen.queryByText("Gợi ý cho cụm cần giữ")).not.toBeInTheDocument();
+});

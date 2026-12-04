@@ -5,11 +5,16 @@ import styles from "./workspace.module.css";
 
 interface EditorProps {
   skills: SkillItem[];
-  onLint: (text: string, selectedSkills: string[]) => void;
+  onLint: (
+    text: string,
+    selectedSkills: string[],
+    protectedTerms?: string[],
+  ) => void;
   loading: boolean;
   value?: string;
   onTextChange?: (text: string) => void;
   onSkillsChange?: () => void;
+  onProtectedTermsChange?: () => void;
 }
 
 const DEFAULT_SKILLS: SkillItem[] = starterSkills.map((skill) => ({
@@ -19,6 +24,41 @@ const DEFAULT_SKILLS: SkillItem[] = starterSkills.map((skill) => ({
   when_not_to_use: "",
 }));
 const SAMPLE_TEXT = `Trong bối cảnh không ngừng phát triển, doanh nghiệp cần đổi mới. Trong bối cảnh không ngừng phát triển, thị trường yêu cầu linh hoạt. Việc thực hiện công tác kiểm tra được tổ chức bởi ban chỉ đạo nhằm nâng cao năng lực cạnh tranh.`;
+const QUICK_SAMPLES: { id: string; label: string; text: string }[] = [
+  {
+    id: "work",
+    label: "Hành chính / công việc",
+    text: SAMPLE_TEXT,
+  },
+  {
+    id: "review",
+    label: "Review sản phẩm",
+    text: `Tai nghe này thực sự là một kiệt tác đáng đồng tiền bát gạo sau hai tháng dùng thử. Pin trụ được gần 28 tiếng mỗi lần sạc, đệm tai êm nhưng hơi bí khi đeo lâu. Tóm lại, trong thế giới âm thanh hiện nay, chúng ta hãy là những người tiêu dùng thông thái.`,
+  },
+  {
+    id: "support",
+    label: "Phản hồi CSKH",
+    text: `Chúng tôi vô cùng xin lỗi vì sự bất tiện không đáng có này mà quý khách đã phải trải qua với đơn hàng #DH-4821. Nhóm kho đang gửi bù dây sạc miễn phí trong 24 giờ tới. Cảm ơn quý khách đã luôn tin tưởng và đồng hành cùng chúng tôi!`,
+  },
+  {
+    id: "regional",
+    label: "Giữ giọng Nam",
+    text: `Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm hẻm bên này vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận.`,
+  },
+];
+
+function parseProtectedTerms(raw: string): string[] {
+  const seen = new Set<string>();
+  const terms: string[] = [];
+  for (const part of raw.split(/[\n,]+/)) {
+    const cleaned = part.trim().slice(0, 100);
+    if (!cleaned || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    terms.push(cleaned);
+    if (terms.length >= 50) break;
+  }
+  return terms;
+}
 
 export const Editor: React.FC<EditorProps> = ({
   skills,
@@ -27,9 +67,12 @@ export const Editor: React.FC<EditorProps> = ({
   value,
   onTextChange,
   onSkillsChange,
+  onProtectedTermsChange,
 }) => {
   const [uncontrolledText, setUncontrolledText] = useState("");
   const text = value !== undefined ? value : uncontrolledText;
+  const [protectedInput, setProtectedInput] = useState("");
+  const [extrasOpen, setExtrasOpen] = useState(false);
   const [selectedSkills, setSelectedSkills] = useState([
     "humanizer-vi",
     "translationese-cleaner-vi",
@@ -39,6 +82,7 @@ export const Editor: React.FC<EditorProps> = ({
   const activeSkills = DEFAULT_SKILLS.map(
     (fallback) => skills.find((skill) => skill.id === fallback.id) ?? fallback,
   );
+  const protectedTerms = parseProtectedTerms(protectedInput);
   const updateText = (nextValue: string) => {
     const nextText = nextValue.slice(0, 20000);
     if (value === undefined) {
@@ -57,7 +101,11 @@ export const Editor: React.FC<EditorProps> = ({
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (loading || !text.trim() || selectedSkills.length === 0) return;
-    onLint(text, selectedSkills);
+    if (protectedTerms.length > 0) {
+      onLint(text, selectedSkills, protectedTerms);
+    } else {
+      onLint(text, selectedSkills);
+    }
   };
 
   return (
@@ -137,6 +185,54 @@ export const Editor: React.FC<EditorProps> = ({
             })}
           </div>
         </fieldset>
+      </details>
+      <details
+        className={styles.options}
+        onToggle={(event) => setExtrasOpen(event.currentTarget.open)}
+      >
+        <summary>
+          <span>Mẫu thử &amp; từ cần giữ (tùy chọn)</span>
+          {protectedTerms.length > 0 && (
+            <span className={styles.optionCount}>
+              {protectedTerms.length} cụm giữ
+            </span>
+          )}
+        </summary>
+        <div className={styles.editorExtras} hidden={!extrasOpen}>
+          <div className={styles.formField}>
+            <span>Thử nhanh tình huống</span>
+            <div className={styles.presetRow}>
+              {QUICK_SAMPLES.map((sample) => (
+                <button
+                  key={sample.id}
+                  type="button"
+                  onClick={() => updateText(sample.text)}
+                  className={styles.filter}
+                >
+                  {sample.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.formField}>
+            <label htmlFor="protected-terms">Từ ngữ cần giữ nguyên</label>
+            <input
+              id="protected-terms"
+              type="text"
+              value={protectedInput}
+              onChange={(event) => {
+                setProtectedInput(event.target.value);
+                onProtectedTermsChange?.();
+              }}
+              aria-describedby="protected-terms-hint"
+              placeholder="Ví dụ: Nhập CSV, #DH-4821, nghen, rứa (cách nhau bằng dấu phẩy)"
+              className="field"
+            />
+            <p id="protected-terms-hint" className={styles.hint}>
+              Các cụm nhập ở đây sẽ được giữ nguyên khi soát và khi viết lại.
+            </p>
+          </div>
+        </div>
       </details>
       <div className={styles.submitRow}>
         {selectedSkills.length === 0 && (

@@ -102,3 +102,24 @@ test("selecting a scenario preset appends context to the starter prompt", async 
     screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
   ).toContain("Văn trào phúng, châm biếm");
 });
+
+test("selecting Wave A/B scenario presets appends commentary, support, or regional notes", async () => {
+  const user = userEvent.setup();
+  render(<GettingStarted />);
+  const select = screen.getByLabelText("Tình huống mẫu (tùy chọn)");
+
+  await user.selectOptions(select, "commentary_review");
+  expect(
+    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+  ).toContain("cắt kết bài khẩu hiệu đạo lý");
+
+  await user.selectOptions(select, "support_chat");
+  expect(
+    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+  ).toContain("đồng cảm khuôn mẫu dài dòng");
+
+  await user.selectOptions(select, "regional_social");
+  expect(
+    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+  ).toContain("tiểu từ tình thái và phương ngữ tự nhiên");
+});

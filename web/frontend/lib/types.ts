@@ -87,6 +87,7 @@ export interface RewriteStyle {
   relationship: string;
   pronouns: string;
   voice_sample?: string;
+  protected_terms?: string[];
   edit_level: "light" | "moderate" | "deep";
   reduce_hype: boolean;
 }

@@ -455,6 +455,11 @@
   gap: 20px 24px;
   padding-block: 12px 20px;
 }
+.editorExtras {
+  display: grid;
+  gap: 18px;
+  padding-block: 8px 18px;
+}
 .formField {
   display: block;
   min-width: 0;

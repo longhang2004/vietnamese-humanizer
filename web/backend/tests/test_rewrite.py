@@ -560,3 +560,57 @@ def test_commentary_essay_review_loads_new_reference_selectively():
     assert "[Reference: formulaic-prose.md]" in cskh_cliche
     assert "[Reference: conversational.md]" in cskh_cliche
     assert "[Reference: registers.md]" in cskh_cliche
+
+
+def test_protected_terms_in_prompt_and_token_audit():
+    import json
+
+    from app.schemas import RewriteStyle
+    from app.services.rewriter import ModelRewrite, build_rewrite_prompt, normalize_result
+
+    without_terms = build_rewrite_prompt(
+        "Mình gửi bạn bản nháp.",
+        "humanizer-vi",
+        None,
+        "",
+        RewriteStyle(),
+    )
+    request_json_without = json.loads(without_terms.split("[Editing Request JSON]\n", 1)[1])
+    assert "protected_terms" not in request_json_without["style"]
+
+    with_terms = build_rewrite_prompt(
+        "Trong bối cảnh không ngừng phát triển, nhóm vẫn giữ nguyên Nhập CSV.",
+        "humanizer-vi",
+        None,
+        "",
+        RewriteStyle(
+            protected_terms=[
+                " Trong bối cảnh không ngừng phát triển ",
+                "Nhập CSV",
+                "Nhập CSV",
+            ]
+        ),
+    )
+    request_json_with = json.loads(with_terms.split("[Editing Request JSON]\n", 1)[1])
+    assert request_json_with["style"]["protected_terms"] == [
+        "Trong bối cảnh không ngừng phát triển",
+        "Nhập CSV",
+    ]
+    assert all(
+        issue["pattern_id"] != "VI-HUM-L02"
+        for issue in request_json_with["detected_issues"]
+    )
+
+    dropped = normalize_result(
+        ModelRewrite(
+            output_mode="clean_rewrite",
+            rewrite="Nhóm giữ nguyên thao tác tải tệp lên.",
+            comments=[],
+        ),
+        "Nhóm vẫn giữ nguyên Nhập CSV trong hướng dẫn.",
+        audit_tokens=True,
+        protected_terms=["Nhập CSV", "Không có trong gốc"],
+    )
+    assert len(dropped.comments) == 1
+    assert "Nhập CSV" in dropped.comments[0]
+    assert "Không có trong gốc" not in dropped.comments[0]

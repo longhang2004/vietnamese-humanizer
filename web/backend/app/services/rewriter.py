@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 from vietnamese_writing_skills.cli.lint import lint_text
+from vietnamese_writing_skills.core.config import LintConfig
 from vietnamese_writing_skills.core.paths import data_location
 from vietnamese_writing_skills.core.patterns import pattern_index
 
@@ -211,7 +212,12 @@ def build_rewrite_prompt(
     context: str,
     style: RewriteStyle,
 ) -> str:
-    issues = lint_text(text, skills={skill})
+    config = (
+        LintConfig(protected_terms=tuple(style.protected_terms))
+        if style.protected_terms
+        else None
+    )
+    issues = lint_text(text, skills={skill}, config=config)
     if issue_ids is not None:
         allowed_ids = set(issue_ids)
         issues = [issue for issue in issues if issue["pattern_id"] in allowed_ids]
@@ -254,6 +260,8 @@ def build_rewrite_prompt(
         style_payload["voice_sample"] = voice_sample
     else:
         style_payload.pop("voice_sample", None)
+    if not style_payload.get("protected_terms"):
+        style_payload.pop("protected_terms", None)
     payload = {
         "style": style_payload,
         "context": context,
@@ -265,10 +273,15 @@ def build_rewrite_prompt(
     )
 
 
-def audit_preserved_tokens(original: str, rewrite: str) -> list[str]:
+def audit_preserved_tokens(
+    original: str,
+    rewrite: str,
+    protected_terms: Iterable[str] = (),
+) -> list[str]:
     missing: list[str] = []
     seen: set[str] = set()
     masked_chars = list(original)
+    original_lower = original.casefold()
     rewrite_lower = rewrite.casefold()
 
     def record(token: str, *, case_insensitive: bool = False) -> None:
@@ -302,6 +315,15 @@ def audit_preserved_tokens(original: str, rewrite: str) -> list[str]:
     for match in NUMERIC_TOKEN_RE.finditer(masked_for_numbers):
         record(match.group(0))
 
+    for raw_term in protected_terms:
+        term = raw_term.strip()
+        if not term:
+            continue
+        if term in original:
+            record(term)
+        elif term.casefold() in original_lower:
+            record(term, case_insensitive=True)
+
     return missing[:8]
 
 
@@ -310,6 +332,7 @@ def normalize_result(
     original: str,
     *,
     audit_tokens: bool = False,
+    protected_terms: Iterable[str] = (),
 ) -> RewriteResponse:
     comments = [comment.strip() for comment in result.comments if comment.strip()]
     rewrite = result.rewrite
@@ -324,7 +347,9 @@ def normalize_result(
     elif rewrite == original:
         return RewriteResponse(rewrite=original, output_mode="no_change", comments=comments)
     elif audit_tokens:
-        missing = audit_preserved_tokens(original, rewrite)
+        missing = audit_preserved_tokens(
+            original, rewrite, protected_terms=protected_terms
+        )
         if missing:
             note = (
                 "Cần kiểm tra lại chi tiết không còn xuất hiện nguyên văn so với bản gốc: "
@@ -363,7 +388,12 @@ def generate_rewrite(
                 ),
             )
             result = ModelRewrite.model_validate_json(response.text or "")
-            return normalize_result(result, text, audit_tokens=audit_tokens)
+            return normalize_result(
+                result,
+                text,
+                audit_tokens=audit_tokens,
+                protected_terms=active_style.protected_terms,
+            )
         except Exception as exc:
             last_error = exc
     raise RuntimeError("Rewrite provider returned no valid result") from last_error
