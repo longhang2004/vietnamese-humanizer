@@ -20,11 +20,11 @@ Cho phép ngôn ngữ thuyết phục nếu có căn cứ. Thay lời khen chung
 
 ## Chăm sóc khách hàng
 
-Thừa nhận vấn đề vừa đủ, rồi nêu trạng thái và bước tiếp theo. Không thêm cảm xúc kịch tính, hứa quá thẩm quyền hoặc đổi "quý khách" sang giọng thân mật.
+Thừa nhận vấn đề vừa đủ, rồi nêu trạng thái và bước tiếp theo gắn với mốc đã có trong đầu vào (`conversational.md`). Gọt lớp đồng cảm công thức lặp dài (`VI-HUM-D08`) nhưng không thêm cảm xúc kịch tính, hứa quá thẩm quyền hoặc tự đổi "quý khách" sang giọng thân mật.
 
 ## Mạng xã hội và blog
 
-Có thể giữ nhịp lệch, khẩu ngữ, câu ngắn và tiếng địa phương nếu đó là giọng thật. Không "chuẩn hóa" thành văn bản doanh nghiệp. Nếu bài có sắc thái cợt nhả, tự trào hoặc châm biếm có chủ đích, giữ nguyên mũi nhọn đối lập và điểm rơi câu đùa theo [văn cợt nhả và trào phúng](humor-and-satire.md).
+Có thể giữ nhịp lệch, khẩu ngữ, câu ngắn và sắc thái phương ngữ Bắc – Trung – Nam (`nhé`, `nha`, `nghen`, `lận`, `rứa`, `đấy`) nếu đó là giọng thật theo [bài đăng mạng xã hội](social-writing.md). Không "chuẩn hóa" thành văn bản doanh nghiệp. Nếu bài có sắc thái cợt nhả, tự trào hoặc châm biếm có chủ đích, giữ nguyên mũi nhọn đối lập và điểm rơi câu đùa theo [văn cợt nhả và trào phúng](humor-and-satire.md).
 
 ## Văn viết gần gũi và hội thoại
 

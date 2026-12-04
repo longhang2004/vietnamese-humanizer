@@ -25,6 +25,7 @@ FORMULAIC_PATTERN_IDS = {
     "VI-HUM-D05",
     "VI-HUM-D06",
     "VI-HUM-D07",
+    "VI-HUM-D08",
     "VI-HUM-S01",
     "VI-HUM-S02",
     "VI-HUM-S03",
@@ -154,6 +155,7 @@ def load_skill_guidelines(
             style.register_name != "preserve"
             or style.profile in {"administrative", "technical", "business"}
             or style.channel in {"email", "chat", "spoken_script"}
+            or "VI-HUM-D08" in detected_set
         ):
             filenames.append("registers.md")
         if (
@@ -170,7 +172,7 @@ def load_skill_guidelines(
         if (
             style.channel in {"chat", "spoken_script"}
             or style.register_name == "conversational"
-            or "VI-HUM-D04" in detected_set
+            or bool({"VI-HUM-D04", "VI-HUM-D08"} & detected_set)
         ):
             filenames.append("conversational.md")
         cue_haystack = "\n".join(

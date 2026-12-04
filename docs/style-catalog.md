@@ -19,9 +19,9 @@ Mô hình nhiều chiều của [NN/g](https://www.nngroup.com/articles/tone-of-
 | Văn viết rõ ràng | Mạch đoạn, chủ thể, chi tiết và nhịp theo ý | Làm mất nét riêng khi rút gọn | Đã có profile; cần review bản ngữ |
 | Công việc | Đề nghị, tiến độ, trách nhiệm và thời hạn | Biến dự kiến thành cam kết | Đã có profile; cần review bản ngữ |
 | Kỹ thuật | Tiền đề, thao tác, tham chiếu, thuật ngữ | Đổi code, bỏ điều kiện hoặc thêm bước | Đã có profile; cần review theo ngành |
-| Giao tiếp, chăm sóc khách hàng | Trả đúng lượt, xác nhận điều đã biết, câu hỏi tiếp theo | Tự nhận lỗi, hứa xử lý hoặc đổi vai xưng hô | Ưu tiên phát triển hướng dẫn hội thoại đã có |
+| Giao tiếp, chăm sóc khách hàng | Trả đúng lượt, xác nhận điều đã biết, câu hỏi tiếp theo | Tự nhận lỗi, hứa xử lý hoặc đổi vai xưng hô | Đã bổ sung hướng dẫn CSKH ngắn trong [hội thoại và kịch bản nói](../skills/humanizer-vi/references/conversational.md) và rule `VI-HUM-D08`; chờ review bản ngữ |
 | Marketing, quảng bá | Lợi ích có căn cứ, thông điệp, lời mời hành động | Bịa công dụng, số liệu, khan hiếm hay lời chứng thực | Đã có profile từ v0.6.0; cần review bản ngữ |
-| Social, caption, lời mời | Mở đầu đúng nhu cầu, thông tin cốt lõi, bước tiếp theo | Giật tít, thêm emoji hoặc ép mọi bài thật ngắn | Đã có profile từ v0.6.0; cần review bản ngữ |
+| Social, caption, lời mời | Mở đầu đúng nhu cầu, thông tin cốt lõi, bước tiếp theo | Giật tít, thêm emoji hoặc ép mọi bài thật ngắn | Đã có profile từ v0.6.0 và hướng dẫn giữ sắc thái vùng miền tại [social-writing.md](../skills/humanizer-vi/references/social-writing.md); cần review bản ngữ |
 | Kịch bản nói, video, podcast | Nhịp nghe, chuyển ý, cách đọc số và tham chiếu hình ảnh | Chép nguyên cấu trúc bài dài hoặc thêm ngập ngừng giả | Đã mở rộng [conversational.md](../skills/humanizer-vi/references/conversational.md) cho thoại phim, vlog và video kiến thức; chờ review bản ngữ |
 | Giải thích, giáo dục | Kiến thức tiền đề, ví dụ, quan hệ khái niệm | Ví dụ sai, giảng giải quá mức hoặc đơn giản hóa sai | Khảo sát cùng tài liệu kỹ thuật |
 | Báo chí, bản tin, thông báo | Thông tin chính, quy nguồn, sự kiện và nhận định | Đưa bình luận thành sự thật hoặc thêm địa điểm | Đã bổ sung hướng dẫn Góc nhìn/chính luận tại [bình luận, tản văn và review](../skills/humanizer-vi/references/commentary-essay-review.md); chờ review bản ngữ |

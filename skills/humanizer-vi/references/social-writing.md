@@ -29,6 +29,26 @@ Giữ giờ, nơi, cách xưng hô và lời mời; phần bị lược đã đ�
 
 **Cần tác giả quyết định:** “Chiều thứ Bảy gặp ở chỗ cũ nhé.” Nếu tác giả muốn chuyển từ nhóm bạn sang lời mời công khai, hỏi địa điểm và giờ; không tự đoán.
 
+## Bài đăng ngắn đời thường
+
+- **Đi thẳng vào chuyện đang kể:** bỏ lời dạo hào hứng kiểu `"Mình vô cùng vui mừng khi chia sẻ..."` khi chỉ đang kể một việc nhỏ trong ngày hoặc đặt câu hỏi cho bạn bè/cộng đồng.
+- **Tôn trọng khoảng dừng và cấu trúc kết mở:** bài ngắn đời thường có thể kết ở đúng một nhận xét tự nhiên; không tự nối thêm câu hỏi tương tác (`"Còn bạn thì sao?"`) hay câu rút bài học đạo lý (`VI-HUM-D07`).
+
+## Bảo toàn sắc thái vùng miền (Bắc – Trung – Nam)
+
+Tiểu từ cuối câu và từ địa phương giúp người đọc nhận ra giọng thật và khoảng cách giao tiếp của người viết. Chỉ sửa nếu bản gốc viết tài liệu hành chính/kỹ thuật trang trọng nhưng lỡ trộn phương ngữ ngoài ý muốn; mặc định ở mạng xã hội và blog cá nhân là **giữ nguyên**:
+
+| Vùng / lớp từ | Dấu hiệu thường gặp | Chức năng sắc thái | Cách xử lý chuẩn |
+| --- | --- | --- | --- |
+| Miền Nam | `nha`, `nghen` / `nhen`, `lận`, `vậy đó`, `hen`, `hổng` | Dặn dò gần gũi (`nghen`), nhấn mức nhiều bất ngờ (`lận`), chốt nhẹ (`vậy đó`) | Giữ nguyên kể cả khi gọt câu khẩu hiệu thừa; không đổi `nghen` → `nhé` |
+| Miền Trung / Bắc Trung Bộ | `rứa`, `mô`, `chi`, `hỉ` | Mộc mạc, xác nhận hoặc hỏi thân tình | Giữ nguyên nhịp câu; không dịch lại sang `"thế"`, `"đâu"`, `"gì"` |
+| Miền Bắc & toàn dân | `nhé`, `đấy`, `nhỉ`, `cơ mà` | Mềm hóa đề nghị (`nhé`), nhấn đối thoại (`đấy`, `cơ mà`) | Giữ đúng vai giao tiếp; không xóa để ép thành câu văn bản hành chính |
+
+Ví dụ giữ sắc thái vùng miền:
+- **Giữ nguyên (Miền Nam):** `"Sáng nay chạy qua tới nơi mới nhớ quên mang thẻ, đợi bảo vệ xác nhận hơn 20 phút lận. Tới sớm chút nghen mọi người, trưa nắng gắt rồi đó."` (`no_change` — giữ `lận`, `nghen` và nhịp nhắc thân quen).
+- **Giữ nguyên (Bắc Trung Bộ):** `"Chiều ni trời chuyển gió sớm, quán đầu ngõ nghỉ bán rồi rứa."` (`no_change`).
+- **Cắt câu sáo nhưng giữ nguyên tiểu từ vùng miền (`clean_rewrite`):** Input `"Chiều thứ Bảy nhóm chạy bộ vẫn tập hợp lúc 5h30 nghen, nhớ mang theo chai nước nhỏ vì nắng tới trưa lận. Cuối cùng thì điều quan trọng nhất vẫn là sống khỏe mỗi ngày."` → Gợi ý: `"Chiều thứ Bảy nhóm chạy bộ vẫn tập hợp lúc 5h30 nghen, nhớ mang theo chai nước nhỏ vì nắng tới trưa lận."`
+
 ## Rà cuối
 
 Đọc lên có còn nhận ra giọng người viết không? Có tự biến chia sẻ thành quảng cáo, kéo tương tác hoặc bịa trải nghiệm không? Với bài đã tự nhiên và đủ thông tin theo mục đích, chọn `no_change`.

@@ -626,3 +626,39 @@ patterns:
   - quang-cao
   - thieu-bang-chung
   min_occurrences: 1
+- id: VI-HUM-D08
+  name: dong-cam-cskh-khuon-mau
+  skill: humanizer-vi
+  category: discourse
+  finding_type: preference
+  scope: paragraph
+  aggregation: single
+  severity: low
+  confidence: high
+  summary: Lặp lời đồng cảm CSKH rập khuôn dài dòng như "vô cùng thấu hiểu sự bất tiện" hay "sự hài lòng của quý khách luôn là ưu tiên hàng đầu".
+  signals:
+    regex:
+    - '\b(?:chúng tôi vô cùng thấu hiểu sự bất tiện|chúng tôi thành thật xin lỗi vì những trải nghiệm chưa trọn vẹn|cảm ơn bạn đã chia sẻ những phản hồi vô cùng quý báu|sự hài lòng của quý khách luôn là ưu tiên hàng đầu của chúng tôi)\b'
+  why_it_matters: Lớp đồng cảm khuôn mẫu kéo dài lượt trả lời chăm sóc khách hàng trước khi vào trạng thái xử lý và tạo giọng tổng đài máy móc.
+  rewrite_strategy:
+  - Giữ lời ghi nhận ngắn đúng mức, đặt trạng thái kiểm tra và bước tiếp theo có thật ngay đầu câu trả lời.
+  bad_examples:
+  - text: Chúng tôi vô cùng thấu hiểu sự bất tiện bạn gặp phải. Bộ phận kỹ thuật đang kiểm tra đơn hàng trong chiều nay.
+    reason: Mở bằng câu đồng cảm tổng đài dài trước thông tin khách cần.
+  - text: Bộ phận hỗ trợ sẽ phản hồi trước 17:00. Sự hài lòng của quý khách luôn là ưu tiên hàng đầu của chúng tôi.
+    reason: Đóng đoạn bằng khẩu hiệu CSKH công thức không thêm hành động nào.
+  good_examples:
+  - mode: clean_rewrite
+    text: Bộ phận kỹ thuật đã mở lại đơn hàng để kiểm tra trong chiều nay. Mong bạn thông cảm vì sự bất tiện này.
+    reason: Đặt thông tin xử lý lên trước và giữ lời ghi nhận vừa đủ.
+  - mode: no_change
+    text: Em đã kiểm tra đơn hàng và bên vận chuyển hẹn giao lại trước 17:00 hôm nay.
+    reason: Trả lời thẳng đúng lượt và nêu rõ mốc thời gian tiếp theo.
+  exceptions:
+  - Thư xin lỗi chính thức cấp doanh nghiệp về sự cố diện rộng cần giữ phần mở đầu theo mẫu truyền thông đã duyệt.
+  false_positive_risk: low
+  tags:
+  - cskh
+  - dong-cam
+  - khuon-mau
+  min_occurrences: 1

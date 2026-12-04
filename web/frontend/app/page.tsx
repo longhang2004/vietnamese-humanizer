@@ -38,7 +38,7 @@ export default function HomePage() {
             <InstallCommand variant="hero" label="Cài nhanh cho AI agent" />
           </div>
           <p className="home-facts hero-stagger" style={stagger(4)}>
-            4 skill chuyên biệt · 54 quy tắc soát · 103 ví dụ có rà bảo toàn
+            4 skill chuyên biệt · 57 quy tắc soát · 103 ví dụ có rà bảo toàn
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export default function HomePage() {
             <div>
               <h3>Trên web</h3>
               <p>
-                Dán văn bản để soát tức thì 54 quy tắc, xem vị trí lỗi và thử
+                Dán văn bản để soát tức thì 57 quy tắc, xem vị trí lỗi và thử
                 viết lại theo ngữ cảnh.
               </p>
             </div>

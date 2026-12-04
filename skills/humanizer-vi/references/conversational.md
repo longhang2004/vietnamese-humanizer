@@ -29,6 +29,15 @@ Nếu có lịch sử hội thoại, phân biệt việc đã trả lời với 
 
 Nếu không có lượt trước, đừng bịa lỗi của khách, cảm xúc của họ hay việc nhân viên đã làm. Không thêm lời xin lỗi nhận trách nhiệm hoặc hứa hoàn tiền khi input chưa có.
 
+### Hội thoại CSKH ngắn theo lượt
+
+- **Xác nhận đúng lượt vừa hỏi trong câu đầu:** tránh mở đầu bằng đoạn đồng cảm mẫu dài dòng (*"Chúng tôi vô cùng thấu hiểu sự bất tiện..."*, *"Sự hài lòng của quý khách luôn là ưu tiên hàng đầu của chúng tôi"* — `VI-HUM-D08`). Một câu ghi nhận ngắn rồi đi ngay vào trạng thái kiểm tra là đủ tôn trọng người chờ.
+- **Nêu bước tiếp theo gắn với điều kiện/mốc đã biết:** giữ nguyên xưng hô mà đội ngũ đang dùng (`anh/chị – em` hoặc `bạn – mình` hoặc `quý khách – chúng tôi`). Nếu bản gốc chưa có mốc thời gian xử lý hay thẩm quyền hoàn tiền/đổi trả, chuyển `needs_author_decision` hoặc `review_comment`, không tự điền `"trong 24 giờ"` hay `"sẽ hoàn tiền ngay"`.
+
+Ví dụ CSKH ngắn:
+- **Gọt sáo ngữ đồng cảm (`clean_rewrite`):** Input `"Chào bạn, chúng tôi vô cùng thấu hiểu sự bất tiện bạn đang gặp phải và thành thật xin lỗi vì những trải nghiệm chưa trọn vẹn. Bộ phận kỹ thuật đã mở lại đơn #4821 để kiểm tra trong chiều nay. Sự hài lòng của quý khách luôn là ưu tiên hàng đầu của chúng tôi."` → Gợi ý: `"Chào bạn, bộ phận kỹ thuật đã mở lại đơn #4821 để kiểm tra trong chiều nay. Mong bạn thông cảm vì sự bất tiện này."`
+- **Giữ nguyên (`no_change`):** `"Chào anh, em đã kiểm tra đơn #4821: bên vận chuyển hẹn giao lại trước 17:00 hôm nay. Nếu sau 17:00 anh chưa nhận được, anh nhắn lại mã đơn giúp em nha."` (Ngắn, đúng lượt, giữ mốc 17:00 và tiểu từ `nha` phù hợp chat).
+
 ## Kịch bản để nghe và các dạng văn nói
 
 Ưu tiên mỗi nhịp một ý dễ giữ trong trí nhớ. Có thể tách câu chứa nhiều mệnh đề; giữ các điều kiện gắn với đúng hành động. Giữ số và đơn vị chính xác; viết bằng chữ khi hữu ích cho việc đọc và không đổi giá trị. Giữ code, đường dẫn và trích dẫn nguyên văn; khi không thể đọc rõ, góp ý về cách trình bày thay vì sửa identifier.

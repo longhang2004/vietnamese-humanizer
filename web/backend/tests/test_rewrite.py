@@ -549,3 +549,14 @@ def test_commentary_essay_review_loads_new_reference_selectively():
         RewriteStyle(profile="business", channel="email"),
     )
     assert "[Reference: commentary-essay-review.md]" not in plain_email
+
+    cskh_cliche = build_rewrite_prompt(
+        "Chúng tôi vô cùng thấu hiểu sự bất tiện bạn đang gặp phải.",
+        "humanizer-vi",
+        None,
+        "",
+        RewriteStyle(),
+    )
+    assert "[Reference: formulaic-prose.md]" in cskh_cliche
+    assert "[Reference: conversational.md]" in cskh_cliche
+    assert "[Reference: registers.md]" in cskh_cliche

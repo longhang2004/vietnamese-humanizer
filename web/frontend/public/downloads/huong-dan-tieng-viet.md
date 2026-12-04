@@ -151,7 +151,7 @@ Biên tập chất lượng viết theo người đọc và mục đích văn b�
 
 - Không tuyên bố văn bản do AI viết, chấm "xác suất AI" hay tối ưu để vượt detector.
 - Không thêm lỗi, tiếng lóng giả, chi tiết bịa hoặc lời mời trợ lý ("Nếu bạn muốn, tôi có thể…") vào bản sửa.
-- Không áp một giọng thân mật cho mọi văn bản, không gọt phẳng cá tính hoặc góc nhìn sẵn có của tác giả thành giọng thông cáo báo chí hay tổng đài CSKH vô trùng, không làm phẳng khác biệt vùng miền/thế hệ/nghề nghiệp, hay rút gọn làm mất ý quan trọng.
+- Không áp một giọng thân mật cho mọi văn bản, không gọt phẳng cá tính hoặc góc nhìn sẵn có của tác giả thành giọng thông cáo báo chí hay tổng đài CSKH vô trùng (như lớp đồng cảm công thức dài dòng hay gọt bỏ tiểu từ vùng miền `nhé / nha / nghen / lận / rứa`), không làm phẳng khác biệt vùng miền/thế hệ/nghề nghiệp, hay rút gọn làm mất ý quan trọng.
 - Không thay từ đồng nghĩa hàng loạt khi cấu trúc mới là vấn đề, và không biến nội dung kỹ thuật, học thuật hoặc pháp lý thành văn quảng cáo.
 
 ## Đầu ra
@@ -324,6 +324,15 @@ Không đổi "trước 15:00" thành "khoảng 15:00". Chỉ thêm "nhé" khi q
 Nếu có lịch sử hội thoại, phân biệt việc đã trả lời với việc còn cần trả lời. Có thể bỏ phần nhắc lại máy móc nhưng phải giữ xác nhận có chức năng giao tiếp, câu hỏi chưa được giải đáp và điều kiện xử lý.
 
 Nếu không có lượt trước, đừng bịa lỗi của khách, cảm xúc của họ hay việc nhân viên đã làm. Không thêm lời xin lỗi nhận trách nhiệm hoặc hứa hoàn tiền khi input chưa có.
+
+### Hội thoại CSKH ngắn theo lượt
+
+- **Xác nhận đúng lượt vừa hỏi trong câu đầu:** tránh mở đầu bằng đoạn đồng cảm mẫu dài dòng (*"Chúng tôi vô cùng thấu hiểu sự bất tiện..."*, *"Sự hài lòng của quý khách luôn là ưu tiên hàng đầu của chúng tôi"* — `VI-HUM-D08`). Một câu ghi nhận ngắn rồi đi ngay vào trạng thái kiểm tra là đủ tôn trọng người chờ.
+- **Nêu bước tiếp theo gắn với điều kiện/mốc đã biết:** giữ nguyên xưng hô mà đội ngũ đang dùng (`anh/chị – em` hoặc `bạn – mình` hoặc `quý khách – chúng tôi`). Nếu bản gốc chưa có mốc thời gian xử lý hay thẩm quyền hoàn tiền/đổi trả, chuyển `needs_author_decision` hoặc `review_comment`, không tự điền `"trong 24 giờ"` hay `"sẽ hoàn tiền ngay"`.
+
+Ví dụ CSKH ngắn:
+- **Gọt sáo ngữ đồng cảm (`clean_rewrite`):** Input `"Chào bạn, chúng tôi vô cùng thấu hiểu sự bất tiện bạn đang gặp phải và thành thật xin lỗi vì những trải nghiệm chưa trọn vẹn. Bộ phận kỹ thuật đã mở lại đơn #4821 để kiểm tra trong chiều nay. Sự hài lòng của quý khách luôn là ưu tiên hàng đầu của chúng tôi."` → Gợi ý: `"Chào bạn, bộ phận kỹ thuật đã mở lại đơn #4821 để kiểm tra trong chiều nay. Mong bạn thông cảm vì sự bất tiện này."`
+- **Giữ nguyên (`no_change`):** `"Chào anh, em đã kiểm tra đơn #4821: bên vận chuyển hẹn giao lại trước 17:00 hôm nay. Nếu sau 17:00 anh chưa nhận được, anh nhắn lại mã đơn giúp em nha."` (Ngắn, đúng lượt, giữ mốc 17:00 và tiểu từ `nha` phù hợp chat).
 
 ## Kịch bản để nghe và các dạng văn nói
 
@@ -809,11 +818,11 @@ Cho phép ngôn ngữ thuyết phục nếu có căn cứ. Thay lời khen chung
 
 ## Chăm sóc khách hàng
 
-Thừa nhận vấn đề vừa đủ, rồi nêu trạng thái và bước tiếp theo. Không thêm cảm xúc kịch tính, hứa quá thẩm quyền hoặc đổi "quý khách" sang giọng thân mật.
+Thừa nhận vấn đề vừa đủ, rồi nêu trạng thái và bước tiếp theo gắn với mốc đã có trong đầu vào (`conversational.md`). Gọt lớp đồng cảm công thức lặp dài (`VI-HUM-D08`) nhưng không thêm cảm xúc kịch tính, hứa quá thẩm quyền hoặc tự đổi "quý khách" sang giọng thân mật.
 
 ## Mạng xã hội và blog
 
-Có thể giữ nhịp lệch, khẩu ngữ, câu ngắn và tiếng địa phương nếu đó là giọng thật. Không "chuẩn hóa" thành văn bản doanh nghiệp. Nếu bài có sắc thái cợt nhả, tự trào hoặc châm biếm có chủ đích, giữ nguyên mũi nhọn đối lập và điểm rơi câu đùa theo [văn cợt nhả và trào phúng](#resource-skills-humanizer-vi-references-humor-and-satire-md).
+Có thể giữ nhịp lệch, khẩu ngữ, câu ngắn và sắc thái phương ngữ Bắc – Trung – Nam (`nhé`, `nha`, `nghen`, `lận`, `rứa`, `đấy`) nếu đó là giọng thật theo [bài đăng mạng xã hội](#resource-skills-humanizer-vi-references-social-writing-md). Không "chuẩn hóa" thành văn bản doanh nghiệp. Nếu bài có sắc thái cợt nhả, tự trào hoặc châm biếm có chủ đích, giữ nguyên mũi nhọn đối lập và điểm rơi câu đùa theo [văn cợt nhả và trào phúng](#resource-skills-humanizer-vi-references-humor-and-satire-md).
 
 ## Văn viết gần gũi và hội thoại
 
@@ -857,6 +866,26 @@ Giữ giờ, nơi, cách xưng hô và lời mời; phần bị lược đã đ�
 **Giữ nhịp khi đổi người làm:** “Chị nhắn là xe tới rồi. Mình đọc xong, cất điện thoại. Một lát lại lôi ra xem giờ.” “Mình” nối lại góc nhìn người kể sau hành động của chị. Câu cuối theo cùng chủ thể nên có thể đứng như vậy.
 
 **Cần tác giả quyết định:** “Chiều thứ Bảy gặp ở chỗ cũ nhé.” Nếu tác giả muốn chuyển từ nhóm bạn sang lời mời công khai, hỏi địa điểm và giờ; không tự đoán.
+
+## Bài đăng ngắn đời thường
+
+- **Đi thẳng vào chuyện đang kể:** bỏ lời dạo hào hứng kiểu `"Mình vô cùng vui mừng khi chia sẻ..."` khi chỉ đang kể một việc nhỏ trong ngày hoặc đặt câu hỏi cho bạn bè/cộng đồng.
+- **Tôn trọng khoảng dừng và cấu trúc kết mở:** bài ngắn đời thường có thể kết ở đúng một nhận xét tự nhiên; không tự nối thêm câu hỏi tương tác (`"Còn bạn thì sao?"`) hay câu rút bài học đạo lý (`VI-HUM-D07`).
+
+## Bảo toàn sắc thái vùng miền (Bắc – Trung – Nam)
+
+Tiểu từ cuối câu và từ địa phương giúp người đọc nhận ra giọng thật và khoảng cách giao tiếp của người viết. Chỉ sửa nếu bản gốc viết tài liệu hành chính/kỹ thuật trang trọng nhưng lỡ trộn phương ngữ ngoài ý muốn; mặc định ở mạng xã hội và blog cá nhân là **giữ nguyên**:
+
+| Vùng / lớp từ | Dấu hiệu thường gặp | Chức năng sắc thái | Cách xử lý chuẩn |
+| --- | --- | --- | --- |
+| Miền Nam | `nha`, `nghen` / `nhen`, `lận`, `vậy đó`, `hen`, `hổng` | Dặn dò gần gũi (`nghen`), nhấn mức nhiều bất ngờ (`lận`), chốt nhẹ (`vậy đó`) | Giữ nguyên kể cả khi gọt câu khẩu hiệu thừa; không đổi `nghen` → `nhé` |
+| Miền Trung / Bắc Trung Bộ | `rứa`, `mô`, `chi`, `hỉ` | Mộc mạc, xác nhận hoặc hỏi thân tình | Giữ nguyên nhịp câu; không dịch lại sang `"thế"`, `"đâu"`, `"gì"` |
+| Miền Bắc & toàn dân | `nhé`, `đấy`, `nhỉ`, `cơ mà` | Mềm hóa đề nghị (`nhé`), nhấn đối thoại (`đấy`, `cơ mà`) | Giữ đúng vai giao tiếp; không xóa để ép thành câu văn bản hành chính |
+
+Ví dụ giữ sắc thái vùng miền:
+- **Giữ nguyên (Miền Nam):** `"Sáng nay chạy qua tới nơi mới nhớ quên mang thẻ, đợi bảo vệ xác nhận hơn 20 phút lận. Tới sớm chút nghen mọi người, trưa nắng gắt rồi đó."` (`no_change` — giữ `lận`, `nghen` và nhịp nhắc thân quen).
+- **Giữ nguyên (Bắc Trung Bộ):** `"Chiều ni trời chuyển gió sớm, quán đầu ngõ nghỉ bán rồi rứa."` (`no_change`).
+- **Cắt câu sáo nhưng giữ nguyên tiểu từ vùng miền (`clean_rewrite`):** Input `"Chiều thứ Bảy nhóm chạy bộ vẫn tập hợp lúc 5h30 nghen, nhớ mang theo chai nước nhỏ vì nắng tới trưa lận. Cuối cùng thì điều quan trọng nhất vẫn là sống khỏe mỗi ngày."` → Gợi ý: `"Chiều thứ Bảy nhóm chạy bộ vẫn tập hợp lúc 5h30 nghen, nhớ mang theo chai nước nhỏ vì nắng tới trưa lận."`
 
 ## Rà cuối
 

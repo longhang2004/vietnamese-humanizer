@@ -48,12 +48,12 @@
     "skills/grammar-checker-vi/references/common-errors.md": "5f0ee04e2d66bc83d7c522e67983897a21f084f78718df619696b69c55c51f8c",
     "skills/grammar-checker-vi/references/examples.md": "99432fa4df13086fcdc70fd4ad1c9b6d8300288a6abf02bc2b8b42c530f73e9c",
     "skills/grammar-checker-vi/references/punctuation.md": "bf255092948f57c12aa372fa94b83e459334c791de7371a594d7c760754003ed",
-    "skills/humanizer-vi/SKILL.md": "7dc54315fa9396baeba71a7d4c8a7d2b123ca17df31dc1694d6718bb1986709c",
+    "skills/humanizer-vi/SKILL.md": "909666e53def47346613b6553bdbf90d0c46881a756a8107b39b892965f8e987",
     "skills/humanizer-vi/assets/review-template.md": "f26469135d0fc7c10583b5f20a1f7e1a45a072698719c6bf7529336dc2ea2150",
     "skills/humanizer-vi/references/administrative-writing.md": "f97654ffc3c71db18d27f36ba768e26105b2ef64565dccaa5d114d57c7ec80d6",
     "skills/humanizer-vi/references/business-writing.md": "f8dcfb6cabf0c1ccf2ada7339efc859f869e07ebc7c1d4ccc22ff9c23a7095aa",
     "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956",
-    "skills/humanizer-vi/references/conversational.md": "584e96d7f6ce712ffbc8f9f54dc0184e2767f8768c26f1d8b714045eda2075f8",
+    "skills/humanizer-vi/references/conversational.md": "854b0b9dbdec51bf311bdd2f72cd829496584842c1afe815b7262be3bc15dbd5",
     "skills/humanizer-vi/references/evaluation.md": "24af84713bbad1f3742842cd1b3f45f005ecf01c0a1539316aed9203ef496446",
     "skills/humanizer-vi/references/examples.md": "eb5411f03f37c99572c7207f8bbb9ff522e00abbe2f401aa78a10387d62dc70f",
     "skills/humanizer-vi/references/formulaic-prose.md": "0c05232b8024c0017e086ba53e374a4c2516bbd4805cbc94a8d3b6c994480f42",
@@ -63,8 +63,8 @@
     "skills/humanizer-vi/references/patterns.md": "cbc0476886d6d1136ef025bb6398a107042291e39deb20174b0a93241455db60",
     "skills/humanizer-vi/references/plain-writing.md": "dc4119093178b3632e5e6bc6377d79a9b9bac6834aa07b1e42b0baf2a589bd7e",
     "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
-    "skills/humanizer-vi/references/registers.md": "963277c6139cebc0c04420479f0e0993689cb24e4f0391ce3136ede3f2cc189f",
-    "skills/humanizer-vi/references/social-writing.md": "0432ab41225378cf93d6a2def22b1c08e98c8f94f5ffeab4cffd1135a568b000",
+    "skills/humanizer-vi/references/registers.md": "fd335d7d7333d54dcc3714a49794a42175dfa3bd8a923ef214dbf7f4285cb5f1",
+    "skills/humanizer-vi/references/social-writing.md": "5914c70beff3397a1ba00900d6c804e9d232dc6eecd25815abdc3c2a86918b24",
     "skills/humanizer-vi/references/technical-writing.md": "5781c726c195e47fd0af8e9a642e31c699a281da5281251a9d875c0da2e295ba",
     "skills/humanizer-vi/references/workflow.md": "98ac4d392db04122c1709a31e645f5f4b1266281bedae798e376bb421e9edf61",
     "skills/humanizer-vi/references/writing-profiles.md": "471c89d2ac99bc9304a6110c9aa798e9c3da24097a5f2d03332ae26f2d3832fd",
@@ -86,16 +86,16 @@
       "sha256": "f81985b4758bcb289fbe3127125a14495678dd1631145eb258aa14f2b49b9abe"
     },
     "chatgpt/vietnamese-writing-skills.zip": {
-      "bytes": 147964,
-      "sha256": "034be63770cbd9deb7651390a39fec8d9bc7e1d3de49d3b6eae31a31456db28b"
+      "bytes": 152985,
+      "sha256": "2bac4a8b7eee13ec28b1160e39aef914211c7316b4cca109f4b9f158d61ad256"
     },
     "claude/grammar-checker-vi.zip": {
       "bytes": 9554,
       "sha256": "73c7e1f941c8a39123f9ee933930d2033dd4d21ec1a879190b8a4711c1da8fe5"
     },
     "claude/humanizer-vi.zip": {
-      "bytes": 106068,
-      "sha256": "6602895c3482ab50270c10217ff0120ef1c7bd57208aec4064bdf01506a358b5"
+      "bytes": 111089,
+      "sha256": "1f527f4e5890afb426a92db399784e157fd1c42afc4ad64fe3675ace85a96f3a"
     },
     "claude/style-guide-vi.zip": {
       "bytes": 14033,
@@ -110,8 +110,8 @@
       "sha256": "e80d3db22080ed685c4dc9bf171db9545db4f2181315ce62b9b2fa5b23482153"
     },
     "gemini/humanizer-vi.zip": {
-      "bytes": 105522,
-      "sha256": "8367875597e0be56f9f4c550c56c22724c750ddd413c30697790e8843edf9499"
+      "bytes": 110543,
+      "sha256": "c1e856e56a92f26df153334daca1fb03f9595bb877a371b58d70589286c0c516"
     },
     "gemini/style-guide-vi.zip": {
       "bytes": 13793,
@@ -122,8 +122,8 @@
       "sha256": "f68517ff373689b24d0c8e0e874430e49615225d6f8e3c79e81d02a51e9be9fb"
     },
     "huong-dan-tieng-viet.md": {
-      "bytes": 143456,
-      "sha256": "c5f5f92ff22cfba4443ff90f06791435bbfee4850baeb207ee9437261bdd8b2c"
+      "bytes": 148518,
+      "sha256": "75a2227423cfdbdbbdc000464176dcc68a9b8cf52d5d06d7c9c5f37d4eb0886f"
     },
     "yeu-cau-bien-tap.txt": {
       "bytes": 1674,

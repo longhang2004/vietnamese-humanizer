@@ -96,6 +96,13 @@ Các nguồn bổ sung chỉ được liên kết và diễn giải ngắn cho m
 - Chuyên mục *Góc nhìn* (*VnExpress*, điển hình như [Góc nhìn về 'trò lừa mang tên AI'](https://vnexpress.net/goc-nhin-ve-tro-lua-mang-ten-ai-4892404.html) và chuyên mục [Giáo dục & tri thức](https://vnexpress.net/goc-nhin/giao-duc-tri-thuc)) cùng tạp chí *Tia Sáng* (phân tích chính sách khoa học–công nghệ và mô hình *sandbox*): tham khảo cách mở thẳng vào điểm nghẽn thực thi, phân tách dữ kiện với lập luận và giữ độ dè dặt khoa học mà không kết bài bằng khẩu hiệu đạo lý.
 - Tác giả trên *Spiderum* (*Nhện Thẩm Sách*, tản văn và điểm phim/sách dài) cùng cộng đồng *Tinh tế* (các bài trải nghiệm dài hạn sau 1–6 tháng dùng thực tế): tham khảo cách neo chi tiết đời sống hoặc bối cảnh sử dụng thật (thời gian dùng, giá, mục đích), nêu thẳng nhược điểm thay cho lời khen PR sáo rỗng và giữ nhịp câu dài–ngắn tự nhiên của người viết. Chỉ tổng hợp bằng lời riêng; không sao chép văn bản nguồn làm corpus.
 
+## Mạng xã hội đời thường, hội thoại CSKH và phương ngữ vùng miền
+
+Đọc và tổng hợp ngày 04-12-2026. Nhật ký: [khảo sát mạng xã hội, hội thoại CSKH và phương ngữ vùng miền](research/2026-12-04-social-support-regional.md). Phần vận dụng nằm trong [bài đăng mạng xã hội](../skills/humanizer-vi/references/social-writing.md), [hội thoại và kịch bản nói](../skills/humanizer-vi/references/conversational.md) và [register tiếng Việt](../skills/humanizer-vi/references/registers.md).
+
+- Tài liệu ngữ dụng học tiếng Việt về nhóm **tiểu từ tình thái cuối câu và phương ngữ vùng miền** (`nhé`, `nha`, `nghen/nhen`, `lận`, `rứa`, `mô`, `chi`, `đấy`, `cơ mà`): dùng để phân biệt tiểu từ mang sắc thái liên cá nhân hoặc đánh giá chủ quan của từng vùng miền, làm căn cứ giữ nguyên (`no_change`) giọng tác giả thay vì ép về giọng toàn dân đồng nhất.
+- Thực hành hội thoại hỗ trợ khách hàng ngắn theo lượt đáp trực tiếp và hướng dẫn tách bạch đồng cảm vừa đủ khỏi thẩm quyền cam kết hoàn/đổi: tham chiếu cùng [Intuit Voice and tone](https://contentdesign.intuit.com/voice-tone/) và [Mailchimp Voice and tone](https://styleguide.mailchimp.com/voice-and-tone/) bằng lời phân tích riêng cho tiếng Việt.
+
 ## Giới hạn vận dụng
 
 Các nguyên tắc về lược chủ ngữ, phép lặp, kết hợp từ và quyền giảm cường điệu trong [naturalness](../skills/humanizer-vi/references/naturalness.md) là quyết định biên tập của dự án dựa trên việc đọc và đối chiếu ví dụ, không được gán thành kết luận thực nghiệm của các nguồn trên. Hai bài báo không đủ đại diện cho văn viết Việt Nam. Cần review độc lập theo vùng miền, ngành và kênh trước khi công bố mức cải thiện.

@@ -4,6 +4,10 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+### Added
+
+- Guidance and corpus coverage grounded in Vietnamese commentary, essay, review, everyday social, customer support, and regional writing research (`docs/research/2026-12-04-commentary-essay-review.md`, `docs/research/2026-12-04-social-support-regional.md`, `skills/humanizer-vi/references/commentary-essay-review.md`, and updated `social-writing.md`, `conversational.md`, `registers.md`), plus three deterministic patterns (`VI-HUM-D07`, `VI-HUM-L05`, `VI-HUM-D08`) and 20 paired benchmarks (`BENCH-HUM-133..152`, bringing totals to 57 patterns and 199 benchmark cases).
+
 ## [0.9.0] - 2026-12-04
 
 ### Added

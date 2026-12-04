@@ -482,3 +482,26 @@ def test_commentary_essay_review_cases_are_valid() -> None:
         elif case["expected_output_mode"] == "no_change":
             assert found == set(), f"{case['id']} báo nhầm trên case no_change: {found}"
     assert {"VI-HUM-D07", "VI-HUM-L05", "VI-HUM-D03"}.issubset(triggered_patterns)
+
+
+def test_social_support_regional_cases_are_valid() -> None:
+    cases = load_jsonl(ROOT / "benchmarks" / "cases" / "social-support-regional.jsonl")
+    assert len(cases) == 10
+    assert {"customer-support", "social-media", "team-chat"} <= {
+        case["domain"] for case in cases
+    }
+    assert {case["expected_output_mode"] for case in cases} == {
+        "clean_rewrite",
+        "no_change",
+        "needs_author_decision",
+    }
+    triggered_patterns: set[str] = set()
+    for case in cases:
+        found = {issue["pattern_id"] for issue in lint_text(case["input"], {case["skill"]})}
+        expected = set(case["expected_patterns"])
+        if expected:
+            assert expected.issubset(found), f"{case['id']} thiếu pattern {expected}"
+            triggered_patterns.update(expected)
+        elif case["expected_output_mode"] == "no_change":
+            assert found == set(), f"{case['id']} báo nhầm trên case no_change: {found}"
+    assert {"VI-HUM-D08", "VI-HUM-D07"}.issubset(triggered_patterns)

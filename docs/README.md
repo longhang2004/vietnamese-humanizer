@@ -21,7 +21,7 @@ The public project overview and contribution guide are available in English and 
 - [User distribution](user-distribution.md): onboarding, platform downloads, generated assets, and release packaging.
 - [Web copy guide](web-copy-guide.md): Vietnamese UI voice, task names, examples, and preservation checks using the repository's own skills.
 - [Pattern authoring guide](pattern-authoring-guide.md): requirements for adding or changing patterns.
-- [Generated pattern catalog](generated-patterns.md): the current generated catalog (54 patterns).
+- [Generated pattern catalog](generated-patterns.md): the current generated catalog (57 patterns).
 - [Maintenance agent prompt](maintenance-agent-prompt.md): repository maintenance guidance for coding agents.
 
 ## Research and empirical runs
@@ -36,5 +36,6 @@ The public project overview and contribution guide are available in English and 
 - [Report and research notes](research/2026-11-22-report-and-research.md): reporting periods, interview quotes, and scope of conclusions.
 - [Spoken dialogue, humor and satire notes](research/2026-11-23-spoken-humor-satire.md): film dialogue, vlog, explainer scripts, social self-deprecation, and *Số đỏ*-inspired satirical techniques.
 - [Commentary, personal essay and review notes](research/2026-12-04-commentary-essay-review.md): opinion journalism (*Góc nhìn*, *Tia Sáng*), personal essays/blogs, and candid product/book/film reviews.
+- [Everyday social, support dialogue and regional dialect notes](research/2026-12-04-social-support-regional.md): short social posts, direct customer-support turns, and North–Central–South modal particle preservation.
 
 If an English summary differs from a Vietnamese specialist document, follow the Vietnamese specialist document and the validated schemas for linguistic behavior.

@@ -57,7 +57,7 @@ Biên tập chất lượng viết theo người đọc và mục đích văn b�
 
 - Không tuyên bố văn bản do AI viết, chấm "xác suất AI" hay tối ưu để vượt detector.
 - Không thêm lỗi, tiếng lóng giả, chi tiết bịa hoặc lời mời trợ lý ("Nếu bạn muốn, tôi có thể…") vào bản sửa.
-- Không áp một giọng thân mật cho mọi văn bản, không gọt phẳng cá tính hoặc góc nhìn sẵn có của tác giả thành giọng thông cáo báo chí hay tổng đài CSKH vô trùng, không làm phẳng khác biệt vùng miền/thế hệ/nghề nghiệp, hay rút gọn làm mất ý quan trọng.
+- Không áp một giọng thân mật cho mọi văn bản, không gọt phẳng cá tính hoặc góc nhìn sẵn có của tác giả thành giọng thông cáo báo chí hay tổng đài CSKH vô trùng (như lớp đồng cảm công thức dài dòng hay gọt bỏ tiểu từ vùng miền `nhé / nha / nghen / lận / rứa`), không làm phẳng khác biệt vùng miền/thế hệ/nghề nghiệp, hay rút gọn làm mất ý quan trọng.
 - Không thay từ đồng nghĩa hàng loạt khi cấu trúc mới là vấn đề, và không biến nội dung kỹ thuật, học thuật hoặc pháp lý thành văn quảng cáo.
 
 ## Đầu ra

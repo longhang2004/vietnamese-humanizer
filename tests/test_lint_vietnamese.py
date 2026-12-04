@@ -759,3 +759,37 @@ Hãy cùng nhau chung tay vì sản phẩm xứng đáng từng đồng.
 Xem `xứng đáng từng đồng` tại https://example.com/chung_tay.
 """
     assert {"VI-HUM-D07", "VI-HUM-L05"}.isdisjoint(ids(protected))
+
+
+def test_support_social_and_regional_preservation_controls() -> None:
+    cskh_cliche = (
+        "Chúng tôi vô cùng thấu hiểu sự bất tiện bạn gặp phải. "
+        "Sự hài lòng của quý khách luôn là ưu tiên hàng đầu của chúng tôi."
+    )
+    direct_support = (
+        "Em đã kiểm tra đơn hàng và bên vận chuyển hẹn giao lại trước 17:00 hôm nay."
+    )
+    assert "VI-HUM-D08" in ids(cskh_cliche, "humanizer-vi")
+    assert "VI-HUM-D08" not in ids(direct_support, "humanizer-vi")
+
+    protected = """```text
+Chúng tôi vô cùng thấu hiểu sự bất tiện này.
+```
+Xem `ưu tiên hàng đầu` tại https://example.com/cskh_khuon_mau.
+"""
+    assert "VI-HUM-D08" not in ids(protected)
+
+    southern = (
+        "Sáng nay chạy qua tới nơi mới nhớ quên mang thẻ, đợi bảo vệ xác nhận hơn 20 phút lận. "
+        "Tới sớm chút nghen mọi người, trưa nắng gắt vậy đó."
+    )
+    central = (
+        "Chiều ni trời chuyển gió sớm, quán đầu ngõ nghỉ bán rồi rứa. "
+        "Mai qua lấy đồ chi nhắn trước kẻo mất công đi xa mô."
+    )
+    northern = (
+        "Tài liệu họp chiều nay tôi đẩy lên thư mục chung rồi đấy, bạn rà giúp phần ngân sách nhé. "
+        "Mục này cần chốt trước 16:00 cơ mà."
+    )
+    for regional_sample in (southern, central, northern):
+        assert lint_text(regional_sample, {"humanizer-vi"}) == []

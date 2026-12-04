@@ -383,6 +383,24 @@
 - Exceptions:
   - Lời phát biểu vận động cộng đồng hoặc bài kêu gọi quyên góp cần lời hiệu triệu trực tiếp.
 
+## VI-HUM-D08: `dong-cam-cskh-khuon-mau`
+
+- Skill: `humanizer-vi`
+- Finding type: `preference`
+- Scope / aggregation: `paragraph` / `single`
+- Severity / confidence: `low` / `high`
+- False-positive risk: `low`
+- Tóm tắt: Lặp lời đồng cảm CSKH rập khuôn dài dòng như "vô cùng thấu hiểu sự bất tiện" hay "sự hài lòng của quý khách luôn là ưu tiên hàng đầu".
+- Rewrite strategy:
+  - Giữ lời ghi nhận ngắn đúng mức, đặt trạng thái kiểm tra và bước tiếp theo có thật ngay đầu câu trả lời.
+- Good examples:
+  - `clean_rewrite`: Bộ phận kỹ thuật đã mở lại đơn hàng để kiểm tra trong chiều nay. Mong bạn thông cảm vì sự bất tiện này.
+    - Reason: Đặt thông tin xử lý lên trước và giữ lời ghi nhận vừa đủ.
+  - `no_change`: Em đã kiểm tra đơn hàng và bên vận chuyển hẹn giao lại trước 17:00 hôm nay.
+    - Reason: Trả lời thẳng đúng lượt và nêu rõ mốc thời gian tiếp theo.
+- Exceptions:
+  - Thư xin lỗi chính thức cấp doanh nghiệp về sự cố diện rộng cần giữ phần mở đầu theo mẫu truyền thông đã duyệt.
+
 ## VI-HUM-L01: `dong-vai-tro-trong-viec`
 
 - Skill: `humanizer-vi`
@@ -1025,4 +1043,4 @@
 - Exceptions:
   - Tên cơ quan, học hàm, chức danh hoặc trích dẫn điều khoản pháp lý bắt buộc giữ nguyên tầng cấp chính thức.
 
-Tổng cộng: **56 pattern**.
+Tổng cộng: **57 pattern**.
