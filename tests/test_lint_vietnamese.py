@@ -734,3 +734,28 @@ Xem `tự hào sở hữu` tại https://example.com/nha_cua_toi.
 """
     new_ids = {"VI-TRA-S09", "VI-TRA-S10", "VI-HUM-L04", "VI-HUM-S05", "VI-HUM-D06"}
     assert new_ids.isdisjoint(ids(protected))
+
+
+def test_commentary_essay_review_patterns_and_boundary_controls() -> None:
+    slogan_close = (
+        "Thủ tục còn bốn bước. Hãy cùng nhau chung tay xây dựng tương lai số."
+    )
+    mechanism_close = (
+        "Nếu bỏ bớt hai bước xác nhận giấy, thời gian chờ rút xuống còn ba tuần."
+    )
+    assert "VI-HUM-D07" in ids(slogan_close, "humanizer-vi")
+    assert "VI-HUM-D07" not in ids(mechanism_close, "humanizer-vi")
+
+    pr_review = "Bàn phím gõ êm và giữ pin 10 ngày, thật sự xứng đáng từng đồng."
+    candid_review = (
+        "Pin trụ gần ba tuần khi đọc mỗi tối, bù lại vỏ lưng nhựa bám mồ hôi tay."
+    )
+    assert "VI-HUM-L05" in ids(pr_review, "humanizer-vi")
+    assert "VI-HUM-L05" not in ids(candid_review, "humanizer-vi")
+
+    protected = """```text
+Hãy cùng nhau chung tay vì sản phẩm xứng đáng từng đồng.
+```
+Xem `xứng đáng từng đồng` tại https://example.com/chung_tay.
+"""
+    assert {"VI-HUM-D07", "VI-HUM-L05"}.isdisjoint(ids(protected))

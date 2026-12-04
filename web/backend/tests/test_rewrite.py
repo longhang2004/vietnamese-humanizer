@@ -516,3 +516,36 @@ def test_new_humanizer_patterns_trigger_matching_references():
     )
     assert "[Reference: formulaic-prose.md]" in joke_explainer
     assert "[Reference: humor-and-satire.md]" in joke_explainer
+
+
+def test_commentary_essay_review_loads_new_reference_selectively():
+    from app.schemas import RewriteStyle
+    from app.services.rewriter import build_rewrite_prompt
+
+    review_prompt = build_rewrite_prompt(
+        "Tai nghe này xứng đáng từng đồng sau hai tháng sử dụng.",
+        "humanizer-vi",
+        None,
+        "Bài review trải nghiệm thực tế trên cộng đồng công nghệ.",
+        RewriteStyle(),
+    )
+    assert "[Reference: commentary-essay-review.md]" in review_prompt
+    assert "[Reference: formulaic-prose.md]" in review_prompt
+
+    opinion_slogan = build_rewrite_prompt(
+        "Thủ tục còn 4 bước. Hãy cùng nhau chung tay xây dựng tương lai số.",
+        "humanizer-vi",
+        None,
+        "",
+        RewriteStyle(),
+    )
+    assert "[Reference: commentary-essay-review.md]" in opinion_slogan
+
+    plain_email = build_rewrite_prompt(
+        "Nhờ anh gửi bảng kế hoạch trước 15:00 thứ Năm.",
+        "humanizer-vi",
+        None,
+        "Email nội bộ gửi trưởng nhóm.",
+        RewriteStyle(profile="business", channel="email"),
+    )
+    assert "[Reference: commentary-essay-review.md]" not in plain_email

@@ -24,9 +24,9 @@ Mô hình nhiều chiều của [NN/g](https://www.nngroup.com/articles/tone-of-
 | Social, caption, lời mời | Mở đầu đúng nhu cầu, thông tin cốt lõi, bước tiếp theo | Giật tít, thêm emoji hoặc ép mọi bài thật ngắn | Đã có profile từ v0.6.0; cần review bản ngữ |
 | Kịch bản nói, video, podcast | Nhịp nghe, chuyển ý, cách đọc số và tham chiếu hình ảnh | Chép nguyên cấu trúc bài dài hoặc thêm ngập ngừng giả | Đã mở rộng [conversational.md](../skills/humanizer-vi/references/conversational.md) cho thoại phim, vlog và video kiến thức; chờ review bản ngữ |
 | Giải thích, giáo dục | Kiến thức tiền đề, ví dụ, quan hệ khái niệm | Ví dụ sai, giảng giải quá mức hoặc đơn giản hóa sai | Khảo sát cùng tài liệu kỹ thuật |
-| Báo chí, bản tin, thông báo | Thông tin chính, quy nguồn, sự kiện và nhận định | Đưa bình luận thành sự thật hoặc thêm địa điểm | Có pilot nhỏ; cần nhiều nguồn khác nhau |
-| Kể chuyện, blog cá nhân, tản văn | Điểm nhìn, trình tự, chi tiết, nhịp và cảm xúc | Bịa trải nghiệm hoặc biến mọi đoạn thành giọng trữ tình | Khảo sát bằng tư liệu có quyền rõ |
-| Review, phê bình | Căn cứ đánh giá, tiêu chí, trải nghiệm và giới hạn | Giả vờ đã dùng/xem, ép nhận xét tích cực | Thử sau khi có rubric riêng |
+| Báo chí, bản tin, thông báo | Thông tin chính, quy nguồn, sự kiện và nhận định | Đưa bình luận thành sự thật hoặc thêm địa điểm | Đã bổ sung hướng dẫn Góc nhìn/chính luận tại [bình luận, tản văn và review](../skills/humanizer-vi/references/commentary-essay-review.md); chờ review bản ngữ |
+| Kể chuyện, blog cá nhân, tản văn | Điểm nhìn, trình tự, chi tiết, nhịp và cảm xúc | Bịa trải nghiệm hoặc biến mọi đoạn thành giọng trữ tình | Đã có hướng dẫn giữ chi tiết mở và nhịp câu riêng tại [bình luận, tản văn và review](../skills/humanizer-vi/references/commentary-essay-review.md); chờ review bản ngữ |
+| Review, phê bình | Căn cứ đánh giá, tiêu chí, trải nghiệm và giới hạn | Giả vờ đã dùng/xem, ép nhận xét tích cực | Đã có hướng dẫn neo thời gian dùng/tiêu chí và rule `VI-HUM-L05`; chờ chấm bản ngữ |
 | Bình luận, lập luận | Luận điểm, bằng chứng, phản biện và mức chắc chắn | Tăng mức khẳng định hoặc xóa phản biện | Cần kiểm bảo toàn lập trường riêng |
 | Hành chính | Thể loại văn bản, mẫu duyệt, thẩm quyền và trách nhiệm | Câu đúng văn phong nhưng sai mẫu hoặc nghĩa vụ | Đã có profile từ v0.6.0; cần reviewer lĩnh vực |
 | Học thuật | Thuật ngữ, phương pháp, hạn chế và dẫn nguồn | Xóa dè dặt khoa học hoặc bịa citation | Cần nguồn và reviewer theo chuyên ngành |

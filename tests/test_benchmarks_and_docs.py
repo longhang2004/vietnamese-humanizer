@@ -459,3 +459,26 @@ def test_v08_naturalness_pattern_cases_cover_true_positives_and_no_change() -> N
         "VI-HUM-S05",
         "VI-HUM-D06",
     }
+
+
+def test_commentary_essay_review_cases_are_valid() -> None:
+    cases = load_jsonl(ROOT / "benchmarks" / "cases" / "commentary-essay-review.jsonl")
+    assert len(cases) == 10
+    assert {"journalism", "personal-essay", "blog", "product-description"} <= {
+        case["domain"] for case in cases
+    }
+    assert {case["expected_output_mode"] for case in cases} == {
+        "clean_rewrite",
+        "no_change",
+        "review_comment",
+    }
+    triggered_patterns: set[str] = set()
+    for case in cases:
+        found = {issue["pattern_id"] for issue in lint_text(case["input"], {case["skill"]})}
+        expected = set(case["expected_patterns"])
+        if expected:
+            assert expected.issubset(found), f"{case['id']} thiếu pattern {expected}"
+            triggered_patterns.update(expected)
+        elif case["expected_output_mode"] == "no_change":
+            assert found == set(), f"{case['id']} báo nhầm trên case no_change: {found}"
+    assert {"VI-HUM-D07", "VI-HUM-L05", "VI-HUM-D03"}.issubset(triggered_patterns)

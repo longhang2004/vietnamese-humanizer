@@ -11,7 +11,7 @@
       "summary": "Rút câu vòng, sửa chỗ còn gượng và giữ cách nói riêng của người viết.",
       "description": "Sửa câu sáo rỗng, máy móc hoặc lệch giọng để bài viết rõ và tự nhiên hơn. Giữ dữ kiện và giọng tác giả; dùng để biên tập, không để đoán ai viết.",
       "request": "Biên tập đoạn dưới đây cho rõ, tự nhiên và hợp người đọc. Giữ giọng của tôi. Chỉ sửa chỗ cần thiết.",
-      "skill_version": "0.6.0"
+      "skill_version": "0.7.0"
     },
     {
       "id": "translationese-cleaner-vi",
@@ -48,10 +48,11 @@
     "skills/grammar-checker-vi/references/common-errors.md": "5f0ee04e2d66bc83d7c522e67983897a21f084f78718df619696b69c55c51f8c",
     "skills/grammar-checker-vi/references/examples.md": "99432fa4df13086fcdc70fd4ad1c9b6d8300288a6abf02bc2b8b42c530f73e9c",
     "skills/grammar-checker-vi/references/punctuation.md": "bf255092948f57c12aa372fa94b83e459334c791de7371a594d7c760754003ed",
-    "skills/humanizer-vi/SKILL.md": "ecf6dc655c3ab06409028e3584a443bfb437b65d9a3eb3b8c803184fd13bae97",
+    "skills/humanizer-vi/SKILL.md": "7dc54315fa9396baeba71a7d4c8a7d2b123ca17df31dc1694d6718bb1986709c",
     "skills/humanizer-vi/assets/review-template.md": "f26469135d0fc7c10583b5f20a1f7e1a45a072698719c6bf7529336dc2ea2150",
     "skills/humanizer-vi/references/administrative-writing.md": "f97654ffc3c71db18d27f36ba768e26105b2ef64565dccaa5d114d57c7ec80d6",
     "skills/humanizer-vi/references/business-writing.md": "f8dcfb6cabf0c1ccf2ada7339efc859f869e07ebc7c1d4ccc22ff9c23a7095aa",
+    "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956",
     "skills/humanizer-vi/references/conversational.md": "584e96d7f6ce712ffbc8f9f54dc0184e2767f8768c26f1d8b714045eda2075f8",
     "skills/humanizer-vi/references/evaluation.md": "24af84713bbad1f3742842cd1b3f45f005ecf01c0a1539316aed9203ef496446",
     "skills/humanizer-vi/references/examples.md": "eb5411f03f37c99572c7207f8bbb9ff522e00abbe2f401aa78a10387d62dc70f",
@@ -85,16 +86,16 @@
       "sha256": "f81985b4758bcb289fbe3127125a14495678dd1631145eb258aa14f2b49b9abe"
     },
     "chatgpt/vietnamese-writing-skills.zip": {
-      "bytes": 141301,
-      "sha256": "258cb1872f5e31a1f268d8285ab8d30b43111e6833a6d476427bfeecc1975336"
+      "bytes": 147964,
+      "sha256": "034be63770cbd9deb7651390a39fec8d9bc7e1d3de49d3b6eae31a31456db28b"
     },
     "claude/grammar-checker-vi.zip": {
       "bytes": 9554,
       "sha256": "73c7e1f941c8a39123f9ee933930d2033dd4d21ec1a879190b8a4711c1da8fe5"
     },
     "claude/humanizer-vi.zip": {
-      "bytes": 99419,
-      "sha256": "fc84d3b6cc75ada1d606a6b60857e10c04f8585031d27d3f179cac62ed932cde"
+      "bytes": 106068,
+      "sha256": "6602895c3482ab50270c10217ff0120ef1c7bd57208aec4064bdf01506a358b5"
     },
     "claude/style-guide-vi.zip": {
       "bytes": 14033,
@@ -109,8 +110,8 @@
       "sha256": "e80d3db22080ed685c4dc9bf171db9545db4f2181315ce62b9b2fa5b23482153"
     },
     "gemini/humanizer-vi.zip": {
-      "bytes": 98899,
-      "sha256": "49eba8495d175070430212de812f777535b99c9cad7d406fe4a00be2df864757"
+      "bytes": 105522,
+      "sha256": "8367875597e0be56f9f4c550c56c22724c750ddd413c30697790e8843edf9499"
     },
     "gemini/style-guide-vi.zip": {
       "bytes": 13793,
@@ -121,8 +122,8 @@
       "sha256": "f68517ff373689b24d0c8e0e874430e49615225d6f8e3c79e81d02a51e9be9fb"
     },
     "huong-dan-tieng-viet.md": {
-      "bytes": 136696,
-      "sha256": "28b5c7ab4991e0829b198754c88396a62ea2eab83cafe7d55a876f96b292ed84"
+      "bytes": 143456,
+      "sha256": "c5f5f92ff22cfba4443ff90f06791435bbfee4850baeb207ee9437261bdd8b2c"
     },
     "yeu-cau-bien-tap.txt": {
       "bytes": 1674,

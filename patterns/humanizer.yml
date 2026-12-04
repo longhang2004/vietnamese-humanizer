@@ -554,3 +554,75 @@ patterns:
   - loi-dan
   - chung-chung
   min_occurrences: 1
+- id: VI-HUM-D07
+  name: ket-bai-khau-hieu-dao-ly
+  skill: humanizer-vi
+  category: discourse
+  finding_type: preference
+  scope: document
+  aggregation: single
+  severity: low
+  confidence: high
+  summary: Kết bài bằng khẩu hiệu hô hào chung chung như "hãy cùng nhau chung tay" hoặc "tương lai nằm trong tay chúng ta".
+  signals:
+    regex:
+    - '\b(?:hãy cùng nhau chung tay|chỉ khi đó chúng ta mới có thể|tương lai nằm trong tay chúng ta|mỗi chúng ta đều có thể góp một phần nhỏ|cuối cùng thì điều quan trọng nhất vẫn là)\b'
+  why_it_matters: Câu kết hô khẩu hiệu làm loãng lập luận chính sách hoặc cảm nhận cá nhân và tạo giọng văn mẫu nặng nề.
+  rewrite_strategy:
+  - Chốt lại ở kết luận, hệ quả hoặc bước thực thi cụ thể đã có trong bài thay vì kêu gọi chung chung.
+  bad_examples:
+  - text: Thủ tục còn qua bốn tầng thẩm định khiến doanh nghiệp chờ 9 tháng. Hãy cùng nhau chung tay xây dựng tương lai số bền vững.
+    reason: Nhảy từ số liệu cụ thể sang câu kết hô hào sáo rỗng.
+  - text: Cuối cùng thì điều quan trọng nhất vẫn là giữ ngọn lửa đam mê mỗi ngày.
+    reason: Câu chốt rút bài học đạo lý làm phẳng giọng chia sẻ cá nhân.
+  good_examples:
+  - mode: clean_rewrite
+    text: Thủ tục còn qua bốn tầng thẩm định khiến doanh nghiệp chờ 9 tháng.
+    reason: Dừng đúng ở dữ kiện chính sách đã có mà không thêm khẩu hiệu.
+  - mode: no_change
+    text: Nếu bỏ bớt hai bước xác nhận giấy, thời gian chờ dự kiến rút từ 9 tháng xuống 3 tuần.
+    reason: Kết thúc bằng dự kiến giải pháp gắn với cơ chế thực thi.
+  exceptions:
+  - Lời phát biểu vận động cộng đồng hoặc bài kêu gọi quyên góp cần lời hiệu triệu trực tiếp.
+  false_positive_risk: low
+  tags:
+  - ket-bai
+  - khau-hieu
+  - chung-chung
+  min_occurrences: 1
+- id: VI-HUM-L05
+  name: khen-review-sao-rong
+  skill: humanizer-vi
+  category: lexical
+  finding_type: warning
+  scope: phrase
+  aggregation: single
+  severity: medium
+  confidence: high
+  summary: Dùng cụm khen review sáo rỗng kiểu "xứng đáng từng đồng", "một kiệt tác thực sự" hoặc "lựa chọn hoàn hảo cho mọi nhu cầu".
+  signals:
+    regex:
+    - '\b(?:xứng đáng từng đồng|không thể bỏ qua đối với bất kỳ ai|một kiệt tác thực sự|định nghĩa lại hoàn toàn trải nghiệm|lựa chọn hoàn hảo cho mọi nhu cầu)\b'
+  why_it_matters: Lời khen PR sáo rỗng thay thế cho tiêu chí đánh giá, bối cảnh sử dụng và nhược điểm thực tế trong bài review.
+  rewrite_strategy:
+  - Thay bằng trải nghiệm, thông số, mức giá hoặc tiêu chí đánh giá đã có; nếu đầu vào thiếu căn cứ, chuyển sang review_comment.
+  bad_examples:
+  - text: Bàn phím gõ êm và pin 10 ngày, thật sự xứng đáng từng đồng và là lựa chọn hoàn hảo cho mọi nhu cầu.
+    reason: Đính thêm cụm khen PR sáo sau các thông số cụ thể.
+  - text: Tai nghe chống ồn này là một kiệt tác thực sự và không thể bỏ qua đối với bất kỳ ai.
+    reason: Khẳng định tuyệt đối mà thiếu giá, thời gian dùng hay tiêu chí so sánh.
+  good_examples:
+  - mode: clean_rewrite
+    text: Bàn phím gõ êm và giữ pin được 10 ngày ở mức đèn nền 30%.
+    reason: Giữ nhận xét gắn với thông số trải nghiệm và cắt lời tâng bốc sáo.
+  - mode: no_change
+    text: Pin trụ gần ba tuần khi đọc mỗi tối, bù lại vỏ lưng nhựa hơi bám mồ hôi tay.
+    reason: Nêu rõ ưu–nhược điểm thực tế không dùng từ sáo PR.
+  exceptions:
+  - Trích dẫn nguyên văn khẩu hiệu quảng cáo của nhà sản xuất được đặt trong ngoặc kép để phân tích.
+  false_positive_risk: low
+  tags:
+  - review
+  - quang-cao
+  - thieu-bang-chung
+  min_occurrences: 1

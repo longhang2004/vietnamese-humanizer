@@ -365,6 +365,24 @@
 - Exceptions:
   - Lời thoại nhân vật cố ý diễn đạt ngập ngừng hoặc văn phong khẩu ngữ mô phỏng lời nói.
 
+## VI-HUM-D07: `ket-bai-khau-hieu-dao-ly`
+
+- Skill: `humanizer-vi`
+- Finding type: `preference`
+- Scope / aggregation: `document` / `single`
+- Severity / confidence: `low` / `high`
+- False-positive risk: `low`
+- Tóm tắt: Kết bài bằng khẩu hiệu hô hào chung chung như "hãy cùng nhau chung tay" hoặc "tương lai nằm trong tay chúng ta".
+- Rewrite strategy:
+  - Chốt lại ở kết luận, hệ quả hoặc bước thực thi cụ thể đã có trong bài thay vì kêu gọi chung chung.
+- Good examples:
+  - `clean_rewrite`: Thủ tục còn qua bốn tầng thẩm định khiến doanh nghiệp chờ 9 tháng.
+    - Reason: Dừng đúng ở dữ kiện chính sách đã có mà không thêm khẩu hiệu.
+  - `no_change`: Nếu bỏ bớt hai bước xác nhận giấy, thời gian chờ dự kiến rút từ 9 tháng xuống 3 tuần.
+    - Reason: Kết thúc bằng dự kiến giải pháp gắn với cơ chế thực thi.
+- Exceptions:
+  - Lời phát biểu vận động cộng đồng hoặc bài kêu gọi quyên góp cần lời hiệu triệu trực tiếp.
+
 ## VI-HUM-L01: `dong-vai-tro-trong-viec`
 
 - Skill: `humanizer-vi`
@@ -438,6 +456,24 @@
     - Reason: Cụm trung tính gọi đúng chức năng kỹ thuật, không mắc lối hoa mỹ.
 - Exceptions:
   - Trích dẫn phát ngôn thương hiệu, diễn văn kỷ niệm hoặc bài PR có ý định biểu cảm đã duyệt.
+
+## VI-HUM-L05: `khen-review-sao-rong`
+
+- Skill: `humanizer-vi`
+- Finding type: `warning`
+- Scope / aggregation: `phrase` / `single`
+- Severity / confidence: `medium` / `high`
+- False-positive risk: `low`
+- Tóm tắt: Dùng cụm khen review sáo rỗng kiểu "xứng đáng từng đồng", "một kiệt tác thực sự" hoặc "lựa chọn hoàn hảo cho mọi nhu cầu".
+- Rewrite strategy:
+  - Thay bằng trải nghiệm, thông số, mức giá hoặc tiêu chí đánh giá đã có; nếu đầu vào thiếu căn cứ, chuyển sang review_comment.
+- Good examples:
+  - `clean_rewrite`: Bàn phím gõ êm và giữ pin được 10 ngày ở mức đèn nền 30%.
+    - Reason: Giữ nhận xét gắn với thông số trải nghiệm và cắt lời tâng bốc sáo.
+  - `no_change`: Pin trụ gần ba tuần khi đọc mỗi tối, bù lại vỏ lưng nhựa hơi bám mồ hôi tay.
+    - Reason: Nêu rõ ưu–nhược điểm thực tế không dùng từ sáo PR.
+- Exceptions:
+  - Trích dẫn nguyên văn khẩu hiệu quảng cáo của nhà sản xuất được đặt trong ngoặc kép để phân tích.
 
 ## VI-HUM-S01: `lap-cau-mo-dau-bang-viec`
 
@@ -989,4 +1025,4 @@
 - Exceptions:
   - Tên cơ quan, học hàm, chức danh hoặc trích dẫn điều khoản pháp lý bắt buộc giữ nguyên tầng cấp chính thức.
 
-Tổng cộng: **54 pattern**.
+Tổng cộng: **56 pattern**.

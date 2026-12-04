@@ -17,14 +17,19 @@ REWRITE_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite")
 FORMULAIC_PATTERN_IDS = {
     "VI-HUM-L02",
     "VI-HUM-L03",
+    "VI-HUM-L04",
+    "VI-HUM-L05",
     "VI-HUM-D01",
     "VI-HUM-D02",
     "VI-HUM-D04",
     "VI-HUM-D05",
+    "VI-HUM-D06",
+    "VI-HUM-D07",
     "VI-HUM-S01",
     "VI-HUM-S02",
     "VI-HUM-S03",
     "VI-HUM-S04",
+    "VI-HUM-S05",
 }
 
 INLINE_CODE_TOKEN_RE = re.compile(r"`[^`\n]+`")
@@ -36,6 +41,12 @@ NUMERIC_TOKEN_RE = re.compile(
 HUMOR_SATIRE_CUE_RE = re.compile(
     r"\b(?:cợt nhả|trào phúng|châm biếm|hài hước|dí dỏm|"
     r"tự trào|giễu nhại|mỉa mai|tưng tửng|khen ngược|nghịch ngữ)\b",
+    flags=re.IGNORECASE,
+)
+COMMENTARY_ESSAY_REVIEW_CUE_RE = re.compile(
+    r"\b(?:góc nhìn|bình luận|chính luận|phản biện|tản văn|blog cá nhân|"
+    r"tự sự|review|đánh giá sản phẩm|điểm sách|phê bình|ưu nhược điểm|"
+    r"trải nghiệm thực tế)\b",
     flags=re.IGNORECASE,
 )
 
@@ -173,6 +184,11 @@ def load_skill_guidelines(
             or HUMOR_SATIRE_CUE_RE.search(cue_haystack)
         ):
             filenames.append("humor-and-satire.md")
+        if (
+            bool({"VI-HUM-D07", "VI-HUM-L05"} & detected_set)
+            or COMMENTARY_ESSAY_REVIEW_CUE_RE.search(cue_haystack)
+        ):
+            filenames.append("commentary-essay-review.md")
     filenames = list(dict.fromkeys(filenames))
     sections = [directory.joinpath("SKILL.md").read_text(encoding="utf-8")]
     for filename in filenames:

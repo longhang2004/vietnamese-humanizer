@@ -35,5 +35,6 @@ The public project overview and contribution guide are available in English and 
 - [Marketing voice notes](research/2026-11-22-marketing-voice.md): register flexibility, meaningful negation, and proximity of offer conditions.
 - [Report and research notes](research/2026-11-22-report-and-research.md): reporting periods, interview quotes, and scope of conclusions.
 - [Spoken dialogue, humor and satire notes](research/2026-11-23-spoken-humor-satire.md): film dialogue, vlog, explainer scripts, social self-deprecation, and *Số đỏ*-inspired satirical techniques.
+- [Commentary, personal essay and review notes](research/2026-12-04-commentary-essay-review.md): opinion journalism (*Góc nhìn*, *Tia Sáng*), personal essays/blogs, and candid product/book/film reviews.
 
 If an English summary differs from a Vietnamese specialist document, follow the Vietnamese specialist document and the validated schemas for linguistic behavior.
