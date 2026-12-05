@@ -3,6 +3,8 @@ import io
 import json
 import posixpath
 import re
+import struct
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -110,3 +112,32 @@ def test_quick_start_prompt_covers_core_skill_rules_and_optional_slots(packs) ->
         "Đoạn mẫu giọng viết của tôi",
     ):
         assert expected in prompt
+
+
+def test_claude_plugin_manifests_and_directory_icons_are_valid() -> None:
+    expected_version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]["version"]
+    plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    marketplace = json.loads(
+        (ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8")
+    )
+
+    assert plugin["name"] == "vietnamese-writing-skills"
+    assert plugin["version"] == expected_version
+    assert plugin["license"] == "MIT"
+
+    assert marketplace["name"] == "vietnamese-writing-skills"
+    assert marketplace["metadata"]["version"] == expected_version
+    assert len(marketplace["plugins"]) == 1
+    entry = marketplace["plugins"][0]
+    assert entry["name"] == "vietnamese-writing-skills"
+    assert entry["source"] == "./"
+    assert entry["version"] == expected_version
+
+    for filename, expected_size in (("icon-256.png", 256), ("icon-48.png", 48)):
+        raw = (ROOT / "distribution" / filename).read_bytes()
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+        assert raw[12:16] == b"IHDR"
+        width, height = struct.unpack(">II", raw[16:24])
+        assert (width, height) == (expected_size, expected_size)

@@ -89,6 +89,13 @@ npx skills add longhang2004/vietnamese-humanizer
 npx skills add longhang2004/vietnamese-humanizer --skill humanizer-vi
 ```
 
+Or install via the built-in Claude Code plugin marketplace (`.claude-plugin/`):
+
+```text
+/plugin marketplace add longhang2004/vietnamese-humanizer
+/plugin install vietnamese-writing-skills@vietnamese-writing-skills
+```
+
 Alternatively, install manually from a git checkout:
 
 ```bash
@@ -107,7 +114,15 @@ every number, product name, condition, and deadline.
 
 ## Install the Python CLI
 
-Python 3.11 or newer is required. Install from a source checkout:
+Python 3.11 or newer is required. Install from PyPI:
+
+```bash
+python -m pip install vietnamese-writing-skills
+# Or install as an isolated CLI tool with uv
+uv tool install vietnamese-writing-skills
+```
+
+Install from a source checkout:
 
 ```bash
 python -m pip install .

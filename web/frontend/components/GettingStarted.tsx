@@ -163,9 +163,9 @@ export function GettingStarted() {
                         rồi chọn Upload a skill và mở tệp vừa tải.
                       </li>
                       <li>
-                        Bật skill sau khi tải lên. Nếu Claude yêu cầu, vào
-                        Settings → Capabilities để bật Code execution and file
-                        creation.
+                        Bật skill sau khi tải lên (dùng được trên cả gói Claude
+                        Free). Nếu Claude yêu cầu, vào Settings → Capabilities
+                        để bật Code execution and file creation.
                       </li>
                     </>
                   ) : (
@@ -174,7 +174,11 @@ export function GettingStarted() {
                         Trong Gemini trên web, vào Customize → Skills → Create →
                         Upload. Chọn tệp ZIP vừa tải.
                       </li>
-                      <li>Kiểm tra nội dung rồi bấm Create.</li>
+                      <li>
+                        Kiểm tra nội dung rồi bấm Create. Nếu tài khoản chưa có
+                        mục Skills, bạn có thể tạo một Gem, dán yêu cầu mẫu vào
+                        hướng dẫn và đính kèm huong-dan-tieng-viet.md.
+                      </li>
                     </>
                   )}
                   <li>
@@ -198,7 +202,9 @@ export function GettingStarted() {
                 ) : (
                   <p>
                     Plugin chưa có bản cài công khai. Bạn có thể sao chép yêu
-                    cầu mẫu và dán vào cuộc trò chuyện mới.
+                    cầu mẫu và dán vào cuộc trò chuyện mới, hoặc tạo một
+                    Project, dán yêu cầu mẫu vào phần hướng dẫn và đính kèm
+                    huong-dan-tieng-viet.md để dùng lại nhiều lần.
                   </p>
                 )}
               </div>

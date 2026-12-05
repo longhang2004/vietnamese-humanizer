@@ -35,6 +35,9 @@ export function SiteFooter() {
               <Link href="/about">Về dự án</Link>
             </li>
             <li>
+              <Link href="/privacy">Quyền riêng tư & điều khoản</Link>
+            </li>
+            <li>
               <a
                 href={REPOSITORY_URL}
                 target="_blank"

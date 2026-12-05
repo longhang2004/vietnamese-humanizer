@@ -39,11 +39,17 @@ Workflow release kiểm đồng bộ, build Python wheel/sdist và tạo `vietna
 
 Plugin ChatGPT có manifest portable và icon, chưa được nộp hoặc chấp thuận trong Plugins Directory. Trang mặc định cung cấp yêu cầu dùng nhanh và ghi đúng trạng thái. Sau khi listing thật đã phát hành, đặt URL chính thức vào `chatgpt_install_url` trong catalog rồi sinh lại; trang sẽ hiện nút cài. Tạo gói ZIP không tự xuất bản plugin. Không dùng link tải ZIP làm link cài đặt.
 
-Để chuẩn bị submission, tải gói trong `chatgpt/`, kiểm metadata publisher, icon, mô tả và các reference. Cần thực hiện kiểm tra nạp skill trên tài khoản thử, hoàn tất các yêu cầu xác minh/xét duyệt hiện hành và kiểm đường cài trên các surface được hỗ trợ. Không thêm MCP vào gói này nếu chưa quyết định kiến trúc server và đường nâng cấp; tài liệu OpenAI hiện nêu hạn chế thêm MCP vào một plugin skills-only đã có.
+Để chuẩn bị submission miễn phí lên OpenAI Plugin Directory, tải gói trong `chatgpt/`, hoàn tất **Individual Identity Verification** trên OpenAI Platform, kiểm metadata publisher, icon PNG kích thước chuẩn (`distribution/icon-256.png`, `distribution/icon-48.png`), và điền URL hỗ trợ (`GitHub Issues`), chính sách quyền riêng tư & điều khoản (`https://vietnamese-humanizer-g1o9.vercel.app/privacy`). Không thêm MCP vào gói này nếu chưa quyết định kiến trúc server và đường nâng cấp; tài liệu OpenAI hiện nêu hạn chế thêm MCP vào một plugin skills-only đã có.
+
+## Claude Code Marketplace & gói miễn phí cho người dùng
+
+- **Claude Web/Desktop (dùng được trên cả gói Free):** người dùng tải ZIP trong `claude/`, bật *Code execution and file creation* trong *Settings → Capabilities*, rồi nạp qua *Customize → Skills → Upload a skill*.
+- **Claude Code Marketplace từ GitHub (miễn phí 100%):** repo đã có sẵn `.claude-plugin/plugin.json` và `.claude-plugin/marketplace.json` trỏ về `./` và `skills/`. Người dùng chạy `/plugin marketplace add longhang2004/vietnamese-humanizer` rồi `/plugin install vietnamese-writing-skills@vietnamese-writing-skills`. Việc gửi lên Anthropic Official Directory (`claude.ai/directory/manage`) yêu cầu tài khoản trả phí (Pro/Max/Team/Enterprise), trong khi đường GitHub Marketplace và ZIP hoạt động miễn phí.
+- **Dùng lại trong ChatGPT Project hoặc Gemini Gem:** nếu tài khoản chưa có Skills hoặc chưa cài plugin công khai, người dùng có thể tạo một Project (ChatGPT/Claude) hoặc Gem (Gemini), dán `yeu-cau-bien-tap.txt` vào phần hướng dẫn và đính kèm `huong-dan-tieng-viet.md`.
 
 ## Đối chiếu nền tảng
 
-Đối chiếu ngày 4 tháng 11 năm 2026; không tự động giả định giao diện đã rollout tới mọi tài khoản.
+Đối chiếu ngày 6 tháng 12 năm 2026; không tự động giả định giao diện đã rollout tới mọi tài khoản.
 
 - [OpenAI — package a plugin](https://developers.openai.com/plugins/build/plugins): manifest portable, thư mục skill và metadata trình bày.
 - [OpenAI — upload and submit](https://developers.openai.com/plugins/deploy/submission): quy trình kiểm tra, xét duyệt và phát hành; gói hiện chỉ mới chuẩn bị cấu trúc.

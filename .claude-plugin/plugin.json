@@ -1,0 +1,21 @@
+{
+  "name": "vietnamese-writing-skills",
+  "version": "0.10.1",
+  "description": "Biên tập tiếng Việt rõ, tự nhiên, nhất quán và giữ dữ kiện (4 skill: humanizer-vi, translationese-cleaner-vi, grammar-checker-vi, style-guide-vi).",
+  "author": {
+    "name": "Vietnamese Writing Skills contributors",
+    "url": "https://github.com/longhang2004/vietnamese-humanizer"
+  },
+  "homepage": "https://vietnamese-humanizer-g1o9.vercel.app/start",
+  "repository": "https://github.com/longhang2004/vietnamese-humanizer",
+  "license": "MIT",
+  "keywords": [
+    "vietnamese",
+    "writing",
+    "editing",
+    "humanizer",
+    "grammar",
+    "style-guide",
+    "translationese"
+  ]
+}

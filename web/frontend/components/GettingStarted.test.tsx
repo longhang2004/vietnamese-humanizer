@@ -24,6 +24,7 @@ test("offers a usable ChatGPT prompt while the plugin has no public listing", ()
   expect(
     screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
   ).toContain("Bắc – Trung – Nam");
+  expect(screen.getByText(/tạo một Project/i)).toBeInTheDocument();
 });
 
 test.each(["Claude", "Gemini"])(

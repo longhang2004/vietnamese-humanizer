@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated: 2026-12-04. The latest tagged product release is **0.10.0**. Further work on `main` is listed under `[Unreleased]` in the [changelog](CHANGELOG.md); a web deployment does not create a new release.
+Updated: 2026-12-06. The latest tagged product release is **0.10.1**. Further work on `main` is listed under `[Unreleased]` in the [changelog](CHANGELOG.md); a web deployment does not create a new release.
 
 ## Available today
 

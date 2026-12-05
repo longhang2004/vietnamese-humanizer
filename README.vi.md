@@ -89,6 +89,13 @@ npx skills add longhang2004/vietnamese-humanizer
 npx skills add longhang2004/vietnamese-humanizer --skill humanizer-vi
 ```
 
+Hoặc cài qua Claude Code plugin marketplace có sẵn trong repo (`.claude-plugin/`):
+
+```text
+/plugin marketplace add longhang2004/vietnamese-humanizer
+/plugin install vietnamese-writing-skills@vietnamese-writing-skills
+```
+
 Hoặc cài thủ công từ source checkout:
 
 ```bash
@@ -107,7 +114,15 @@ mọi con số, tên sản phẩm, điều kiện và hạn chót.
 
 ## Cài Python CLI
 
-Yêu cầu Python 3.11 trở lên. Cài trực tiếp từ source checkout:
+Yêu cầu Python 3.11 trở lên. Cài trực tiếp từ PyPI:
+
+```bash
+python -m pip install vietnamese-writing-skills
+# Hoặc cài CLI độc lập bằng uv
+uv tool install vietnamese-writing-skills
+```
+
+Cài trực tiếp từ source checkout:
 
 ```bash
 python -m pip install .

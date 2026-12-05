@@ -4,9 +4,17 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-06
+
+### Added
+
+- Claude Code plugin and marketplace manifests (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`) enabling direct installation via `/plugin marketplace add longhang2004/vietnamese-humanizer`.
+- Static `/privacy` page (`Quyền riêng tư và điều khoản`) wired in `SiteFooter` and `sitemap.ts`, plus `distribution/icon-256.png` and `distribution/icon-48.png` for free OpenAI Plugin Directory submission.
+
 ### Changed
 
 - Expanded `distribution/catalog.json` `quick_start` prompt (and synchronized `yeu-cau-bien-tap.txt`, `huong-dan-tieng-viet.md`, and `/start` onboarding) to cover Topic–Comment / serial-verb restructuring, concrete translationese and formulaic-prose checks, full preservation rules, North–Central–South dialect/particle and spoken/satire guardrails, anti-goals, and an optional protected-terms/conventions slot.
+- Updated `docs_checked_on` to `2026-12-06`, added ChatGPT Project / Gemini Gem reuse tips and Claude Free notes to `/start`, `BAT-DAU.txt`, and `docs/user-distribution.md`, and documented PyPI (`pip` / `uv tool`) and Claude Code Marketplace installation in `README.md` and `README.vi.md`.
 
 ## [0.10.0] - 2026-12-04
 

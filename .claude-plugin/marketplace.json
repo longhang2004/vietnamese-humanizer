@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vietnamese-writing-skills",
+  "owner": {
+    "name": "Vietnamese Writing Skills contributors",
+    "url": "https://github.com/longhang2004/vietnamese-humanizer"
+  },
+  "metadata": {
+    "description": "Bộ 4 skill biên tập tiếng Việt giữ dữ kiện và giọng gốc cho Claude Code và AI agent.",
+    "version": "0.10.1"
+  },
+  "plugins": [
+    {
+      "name": "vietnamese-writing-skills",
+      "source": "./",
+      "description": "Biên tập tiếng Việt rõ, tự nhiên, nhất quán và giữ dữ kiện (humanizer-vi, translationese-cleaner-vi, grammar-checker-vi, style-guide-vi).",
+      "version": "0.10.1",
+      "license": "MIT",
+      "keywords": [
+        "vietnamese",
+        "writing",
+        "editing",
+        "humanizer",
+        "grammar",
+        "style-guide"
+      ]
+    }
+  ]
+}
