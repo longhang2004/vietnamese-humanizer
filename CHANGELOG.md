@@ -4,6 +4,10 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+### Changed
+
+- Expanded `distribution/catalog.json` `quick_start` prompt (and synchronized `yeu-cau-bien-tap.txt`, `huong-dan-tieng-viet.md`, and `/start` onboarding) to cover Topic–Comment / serial-verb restructuring, concrete translationese and formulaic-prose checks, full preservation rules, North–Central–South dialect/particle and spoken/satire guardrails, anti-goals, and an optional protected-terms/conventions slot.
+
 ## [0.10.0] - 2026-12-04
 
 ### Added

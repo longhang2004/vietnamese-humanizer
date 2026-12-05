@@ -97,3 +97,16 @@ def test_check_mode_rejects_a_corrupt_or_extra_download(tmp_path, packs, capsys)
     message = capsys.readouterr().out
     assert "claude/humanizer-vi.zip" in message
     assert "old.zip" in message
+
+
+def test_quick_start_prompt_covers_core_skill_rules_and_optional_slots(packs) -> None:
+    prompt = packs["yeu-cau-bien-tap.txt"].decode("utf-8")
+    for expected in (
+        "Đề – Thuyết",
+        "đóng vai trò như một",
+        "Bắc – Trung – Nam",
+        "lách detector",
+        "Thuật ngữ / quy ước cần giữ nguyên",
+        "Đoạn mẫu giọng viết của tôi",
+    ):
+        assert expected in prompt
