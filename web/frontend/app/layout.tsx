@@ -10,8 +10,7 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://vietnamese-humanizer-g1o9.vercel.app";
 
-const siteTitle =
-  "Vietnamese Writing Skills | Sửa câu tiếng Việt nghe đỡ như AI";
+const siteTitle = "Vietnamese Writing Skills — Soát và biên tập tiếng Việt";
 const siteDescription =
   "Bộ quy tắc bắt câu dịch sát tiếng Anh, văn mẫu AI và lỗi tiếng Việt. Dùng luôn trên web hoặc gắn vào chatbot.";
 
