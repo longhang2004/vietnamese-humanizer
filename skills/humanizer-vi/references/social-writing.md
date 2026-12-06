@@ -31,8 +31,9 @@ Giữ giờ, nơi, cách xưng hô và lời mời; phần bị lược đã đ�
 
 ## Bài đăng ngắn đời thường
 
-- **Đi thẳng vào chuyện đang kể:** bỏ lời dạo hào hứng kiểu `"Mình vô cùng vui mừng khi chia sẻ..."` khi chỉ đang kể một việc nhỏ trong ngày hoặc đặt câu hỏi cho bạn bè/cộng đồng.
-- **Tôn trọng khoảng dừng và cấu trúc kết mở:** bài ngắn đời thường có thể kết ở đúng một nhận xét tự nhiên; không tự nối thêm câu hỏi tương tác (`"Còn bạn thì sao?"`) hay câu rút bài học đạo lý (`VI-HUM-D07`).
+- **Đi thẳng vào chuyện đang kể:** bỏ lời dạo hào hứng kiểu `"Mình vô cùng vui mừng khi chia sẻ..."` hoặc câu hỏi tu từ sáo `"Bạn đã bao giờ tự hỏi..."` (`VI-HUM-D09`) khi chỉ đang kể một việc nhỏ trong ngày hoặc đặt câu hỏi cho bạn bè/cộng đồng.
+- **Tôn trọng khoảng dừng và cấu trúc kết mở:** bài ngắn đời thường có thể kết ở đúng một nhận xét tự nhiên; không tự nối thêm câu hỏi kéo tương tác (`"Hãy chia sẻ suy nghĩ của bạn ở phần bình luận"`, `"Còn bạn thì sao?"`) hay câu rút bài học đạo lý (`VI-HUM-D07`).
+- **Tránh khuôn "broetry", emoji trang trí và sáo ngữ chữa lành:** không tách từng câu ngắn thành một đoạn rời (`VI-HUM-S07`), không rải emoji đầu dòng (`VI-STY-F03`) hay cụm *"hành trình tìm kiếm bản ngã / vỗ về đứa trẻ bên trong"* (`VI-HUM-L06`) trừ khi tác giả chủ động yêu cầu.
 
 ## Bảo toàn sắc thái vùng miền (Bắc – Trung – Nam)
 

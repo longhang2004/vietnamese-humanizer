@@ -53,6 +53,15 @@ Tham khảo hệ mẫu từ `blader/humanizer`, `op7418/Humanizer-zh`, `hardikpa
 
 Không bỏ dấu gạch ngang, từ nối, thuật ngữ hay chi tiết đúng chỉ vì chúng được gắn nhãn “AI tell” trên mạng.
 
+## Dấu hiệu AI slop trên mạng xã hội, blog và diễn đàn Việt Nam
+
+- **Mở bài câu hỏi tu từ & kêu gọi bình luận công thức (`VI-HUM-D09`):** bỏ câu mở sáo kiểu *"Bạn đã bao giờ tự hỏi..."* hoặc *"Liệu chúng ta có đang bỏ lỡ..."* và lời kéo tương tác mẫu (*"Hãy chia sẻ suy nghĩ của bạn ở phần bình luận nhé!"*, *"Còn bạn thì sao?"*) khi tác giả không yêu cầu khảo sát cộng đồng; đi thẳng vào sự việc hoặc câu hỏi chuyên môn cụ thể.
+- **Từ ngữ truyền cảm hứng / "chữa lành" trôi nổi (`VI-HUM-L06`):** thay các cụm self-help sáo rỗng (*"giữa một thế giới vội vã"*, *"hành trình tìm kiếm bản ngã"*, *"vỗ về đứa trẻ bên trong"*, *"ôm lấy những tổn thương"*, *"lan tỏa năng lượng tích cực"*) bằng thời gian, địa điểm và hành động có thật. Giữ chữ `"hành trình"` khi dùng đúng nghĩa chuyến đi hay tiến trình cụ thể.
+- **Lặp khuôn đối lập dựng sẵn `"không phải… mà là…"` (`VI-HUM-S06`):** chỉ giữ một phép đối chiếu khi nó bác bỏ đúng một ngộ nhận có căn cứ; không xếp chồng nhiều câu *"không phải là X, mà là Y"* hay *"tưởng chừng… nhưng thực chất…"* cho các ý thông thường.
+- **Ngắt mỗi câu ngắn thành một đoạn riêng kiểu LinkedIn broetry (`VI-HUM-S07`):** gộp chuỗi từ bốn đoạn đơn câu ngắn liên tiếp trở lên thành đoạn văn liền mạch; giữ nguyên nếu đó là hội thoại theo lượt, kịch bản nói, thơ hoặc danh sách gạch đầu dòng.
+- **Emoji trang trí đầu dòng & dày đặc dấu gạch ngang dài `—` (`VI-STY-F03`, `VI-STY-F04`):** gọt dải emoji trang trí lặp lại (🚀, 💡, 📌, ✨, 🎯…) ở đầu tiêu đề/bullet khi không làm ký hiệu trạng thái, và thay bớt chuỗi gạch ngang dài `—` trong cùng một đoạn văn xuôi bằng dấu phẩy, ngoặc đơn hoặc tách câu.
+- **Tránh văn phong "ba phải / hòa bình thế giới":** không tự cân bằng hai mặt ưu–nhược điểm đều tăm tắp rồi kết bằng lời khuyên hòa giải chung chung làm mất lập trường hoặc độ sắc sẵn có của bài gốc.
+
 ## Rà bản sửa
 
 Mỗi phần giữ lại có làm việc gì cho người đọc không? Bản sửa có tự thêm một khuôn khác, lời bình hay chi tiết mới không? Đối chiếu lại các vế phủ định, điều kiện, khoảng số và lập trường. Nếu cách sửa cần chọn giữa các nghĩa hoặc bỏ một nhận định riêng, dùng nhận xét/câu hỏi thay cho tự quyết. Văn bản đã phù hợp được giữ nguyên.

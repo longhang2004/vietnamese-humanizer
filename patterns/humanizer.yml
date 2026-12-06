@@ -662,3 +662,180 @@ patterns:
   - dong-cam
   - khuon-mau
   min_occurrences: 1
+- id: VI-HUM-D09
+  name: mo-bai-tu-hoi-cau-tuong-tac
+  skill: humanizer-vi
+  category: discourse
+  finding_type: preference
+  scope: document
+  aggregation: count
+  severity: low
+  confidence: medium
+  summary: Mở bài bằng câu hỏi tu từ sáo ("Bạn đã bao giờ tự hỏi...") hoặc chốt bằng lời kêu gọi bình luận công thức.
+  signals:
+    regex:
+    - '(?:\b(?:bạn đã bao giờ tự hỏi|đã bao giờ bạn tự hỏi|có bao giờ bạn tự hỏi|liệu chúng ta có đang bỏ lỡ|hãy chia sẻ (?:suy nghĩ|quan điểm|ý kiến|câu chuyện) của bạn (?:ở|tại|dưới) (?:phần )?bình luận|hãy để lại (?:ý kiến|bình luận|suy nghĩ) của bạn (?:ở )?bên dưới)\b|còn bạn thì sao\?\s*bạn nghĩ sao về điều này\?)'
+  why_it_matters: Câu mở và CTA rập khuôn làm bài viết nghe như mẫu kéo tương tác tạo hàng loạt thay vì xuất phát từ vấn đề thật.
+  rewrite_strategy:
+  - Đi thẳng vào tình huống hoặc nhận xét cốt lõi ở câu đầu; nếu cần hỏi cộng đồng, đặt câu hỏi cụ thể gắn với trải nghiệm thực tế.
+  bad_examples:
+  - text: Bạn đã bao giờ tự hỏi vì sao dự án chậm tiến độ dù cả nhóm làm việc tới tối? Cuối quý vừa rồi nhóm tôi cắt bớt ba cuộc họp định kỳ.
+    reason: Mở bài bằng câu hỏi tu từ rập khuôn trước khi nêu sự việc thật.
+  - text: Chúng tôi chuyển quy trình xét duyệt sang bảng theo dõi chung trong tháng 5. Hãy chia sẻ suy nghĩ của bạn ở phần bình luận bên dưới nhé!
+    reason: Gắn lời kêu gọi bình luận mẫu vào cuối thông tin đã trọn ý.
+  good_examples:
+  - mode: clean_rewrite
+    text: Cuối quý vừa rồi nhóm tôi cắt bớt ba cuộc họp định kỳ để giải phóng thời gian làm việc trực tiếp.
+    reason: Đi thẳng vào sự việc và lý do cụ thể.
+  - mode: no_change
+    text: Bạn nào chạy PostgreSQL 16 trên Ubuntu 24.04 từng gặp lỗi này chưa?
+    reason: Câu hỏi kỹ thuật cụ thể tới cộng đồng, không dùng mẫu sáo.
+  exceptions:
+  - Bài khảo sát cộng đồng chủ đích cần lời mời góp ý ở phần bình luận và đã gắn đúng ngữ cảnh.
+  false_positive_risk: low
+  tags:
+  - mo-bai
+  - ket-bai
+  - ai-slop
+  min_occurrences: 1
+- id: VI-HUM-L06
+  name: tu-ngu-truyen-cam-hung-sao-rong
+  skill: humanizer-vi
+  category: lexical
+  finding_type: heuristic
+  scope: document
+  aggregation: density
+  severity: low
+  confidence: medium
+  summary: Lặp cụm từ truyền cảm hứng và "chữa lành" sáo rỗng như "hành trình tìm kiếm bản ngã", "giữa một thế giới vội vã" hay "vỗ về đứa trẻ bên trong".
+  signals:
+    regex:
+    - '\b(?:hành trình (?:chinh phục|tìm kiếm bản ngã|khám phá bản thân|trưởng thành|chữa lành)|giữa (?:một )?(?:thế giới|dòng đời|nhịp sống) (?:vội vã|hối hả)|vỗ về đứa trẻ bên trong|ôm lấy những tổn thương|tái định nghĩa chính mình|lan tỏa (?:những )?năng lượng tích cực|lắng nghe tiếng nói từ sâu thẳm|mảnh ghép không trọn vẹn|bến đỗ (?:thực sự )?của sự bình yên)\b'
+  why_it_matters: Chuỗi cụm từ self-help trôi nổi làm mờ chi tiết đời sống thật và tạo cảm giác văn mẫu trên mạng xã hội.
+  rewrite_strategy:
+  - Giữ các chi tiết thời gian, địa điểm và hành động cụ thể; thay cụm khẩu hiệu cảm xúc bằng diễn đạt trực tiếp có căn cứ trong bài.
+  bad_examples:
+  - text: Giữa một thế giới vội vã, đôi khi ta quên mất hành trình tìm kiếm bản ngã và vỗ về đứa trẻ bên trong.
+    reason: Dồn ba cụm self-help sáo rỗng mà không có chi tiết thật nào.
+  - text: Sau chuyến đi hai ngày ở Đà Lạt, tôi học cách ôm lấy những tổn thương để lan tỏa năng lượng tích cực hơn mỗi ngày.
+    reason: Gắn sáo ngữ chữa lành thay cho trải nghiệm cụ thể của chuyến đi.
+  good_examples:
+  - mode: clean_rewrite
+    text: Sau hai ngày ở Đà Lạt không mở máy tính, tôi ngủ đủ giấc hơn và bớt cáu gắt khi quay lại làm việc.
+    reason: Thay khẩu hiệu chung bằng quan sát sinh hoạt cụ thể.
+  - mode: no_change
+    text: Hành trình tàu hỏa từ Huế vào Đà Nẵng kéo dài gần ba tiếng qua đèo Hải Vân.
+    reason: Từ "hành trình" dùng đúng nghĩa chuyến đi cụ thể, không thuộc sáo ngữ cảm xúc.
+  exceptions:
+  - Trích dẫn lời bài hát, sách self-help hoặc phép nhại có chủ đích trong văn châm biếm.
+  false_positive_risk: medium
+  tags:
+  - sao-rong
+  - mang-xa-hoi
+  - ai-slop
+  min_occurrences: 2
+- id: VI-HUM-S06
+  name: doi-lap-dung-san-khong-phai-ma-la
+  skill: humanizer-vi
+  category: structural
+  finding_type: heuristic
+  scope: document
+  aggregation: count
+  severity: low
+  confidence: medium
+  summary: Lặp khuôn đối lập dựng sẵn "không phải... mà là..." hoặc "tưởng chừng... nhưng thực chất" để tạo cảm giác sâu sắc giả tạo.
+  signals:
+    regex:
+    - '\b(?:không phải(?: là)? [^.!?\n]{2,60},?\s+mà(?: chính)? là|tưởng chừng(?: như)? [^.!?\n]{2,60},?\s+nhưng thực chất|vấn đề không nằm ở [^.!?\n]{2,60},?\s+mà(?: nằm)? ở)\b'
+  why_it_matters: Lặp lại mô-típ phủ định rồi khẳng định khiến bài viết dài dòng và làm phẳng lập luận thật.
+  rewrite_strategy:
+  - Chỉ giữ một phép đối chiếu khi nó sửa đúng một hiểu lầm có căn cứ; các câu còn lại nêu thẳng ý chính.
+  bad_examples:
+  - text: Thành công không phải là đích đến cuối cùng, mà là cách bạn giữ kỷ luật mỗi sáng. Tưởng chừng như việc đọc sách mỗi ngày chỉ tốn thời gian, nhưng thực chất đó là khoản đầu tư bền vững nhất.
+    reason: Hai câu liên tiếp dùng hai khuôn đối lập dựng sẵn để nâng giọng triết lý.
+  - text: Vấn đề không nằm ở công cụ bạn chọn, mà nằm ở tư duy hệ thống của cả đội. Viết tài liệu tốt không phải là viết cho dài, mà là giúp người mới làm theo được ngay.
+    reason: Lặp khuôn đối lập cho hai nhận định hoàn toàn có thể viết thẳng.
+  good_examples:
+  - mode: clean_rewrite
+    text: Giữ kỷ luật mỗi sáng và đọc tài liệu đều đặn giúp nhóm xử lý công việc ổn định hơn.
+    reason: Nêu thẳng hành động và tác dụng thay vì bọc khuôn đối lập.
+  - mode: no_change
+    text: Vấn đề không nằm ở thiếu thiết bị, mà ở lịch bảo trì bị bỏ trống suốt hai quý.
+    reason: Một phép đối chiếu duy nhất chỉ rõ nguyên nhân thực sự thay cho giả định sai.
+  exceptions:
+  - Một phép đối lập đơn lẻ dùng để bác bỏ trực tiếp một ngộ nhận đã nêu trong bài.
+  false_positive_risk: medium
+  tags:
+  - doi-lap
+  - khuon-mau
+  - ai-slop
+  min_occurrences: 2
+- id: VI-HUM-S07
+  name: ngat-dong-kieu-linkedin-broetry
+  skill: humanizer-vi
+  category: structural
+  finding_type: heuristic
+  scope: document
+  aggregation: sequence
+  severity: low
+  confidence: low
+  summary: Ngắt liên tiếp từ bốn câu ngắn trở lên thành từng đoạn riêng biệt kiểu bài đăng truyền cảm hứng trên mạng xã hội.
+  signals:
+    regex:
+    - '(?s)(?:^[^\n]{10,80}[.!?]\n\s*\n){3,}[^\n]{10,80}[.!?]'
+  why_it_matters: Ngắt mỗi câu thành một đoạn rời làm đứt mạch đọc và mang dáng dấp công thức câu tương tác trên LinkedIn hoặc Facebook.
+  rewrite_strategy:
+  - Gộp các câu cùng một ý thành đoạn văn liền mạch; giữ nguyên nếu đó là hội thoại theo lượt, kịch bản đọc hoặc thơ.
+  bad_examples:
+  - text: 'Hôm nay nhóm đã kịp chốt bản phát hành.
+
+
+      Cả tuần qua ai cũng mệt nhưng không bỏ cuộc.
+
+
+      Sáng nay mọi người ngồi rà lại từng lỗi nhỏ.
+
+
+      Chiều nay hệ thống chạy ổn định.
+
+
+      Không cần hoàn tác một lần nào.'
+    reason: Năm câu ngắn nối tiếp nhau bị tách thành năm đoạn riêng rời rạc.
+  - text: 'Nhiều người nghĩ viết tài liệu rất dễ.
+
+
+      Họ mở file mới và gõ ngay lập tức.
+
+
+      Nhưng người đọc mới lại không hiểu bước đầu.
+
+
+      Đọc xong họ vẫn phải hỏi lại nhóm.
+
+
+      Vì thế câu mở đầu cần nêu đúng bối cảnh.'
+    reason: Nhịp ngắt từng câu một dòng kéo dài bài viết một cách cơ học.
+  good_examples:
+  - mode: clean_rewrite
+    text: Hôm nay nhóm đã kịp chốt bản phát hành sau một tuần rà từng lỗi nhỏ, và hệ thống chạy ổn định lúc năm giờ chiều.
+    reason: Gom các câu cùng mạch sự việc thành một đoạn rõ ràng.
+  - mode: no_change
+    text: 'Khách: Đơn #4821 giao chưa bạn?
+
+
+      CSKH: Đơn đã tới kho quận 7 lúc 14:20.
+
+
+      Khách: Khoảng mấy giờ nhận được?
+
+
+      CSKH: Trong khung 16:00–17:30 hôm nay.'
+    reason: Hội thoại nhiều lượt ngắn theo vai người nói, không phải broetry.
+  exceptions:
+  - Hội thoại theo lượt giữa nhiều người nói, kịch bản nói, trích dẫn thơ hoặc danh sách gạch đầu dòng.
+  false_positive_risk: high
+  tags:
+  - bo-cuc
+  - nhip-cau
+  - mang-xa-hoi
+  min_occurrences: 4

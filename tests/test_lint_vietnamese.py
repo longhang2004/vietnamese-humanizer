@@ -862,3 +862,87 @@ def test_false_positive_audit_links_headings_acronyms_and_pronouns() -> None:
         "Chúng tôi hỗ trợ cài đặt. Chúng ta cần xác nhận từ chúng tôi.",
         "style-guide-vi",
     )
+
+
+def test_vietnamese_ai_slop_wave_c_patterns_and_restraint_controls() -> None:
+    rhetorical_cta = (
+        "Bạn đã bao giờ tự hỏi vì sao dự án chậm tiến độ? "
+        "Quý II nhóm cắt ba cuộc họp. Hãy chia sẻ suy nghĩ của bạn ở phần bình luận bên dưới!"
+    )
+    assert "VI-HUM-D09" in ids(rhetorical_cta, "humanizer-vi")
+    assert "VI-HUM-D09" not in ids(
+        "Bạn nào chạy PostgreSQL 16 trên Ubuntu 24.04 từng gặp lỗi này chưa?",
+        "humanizer-vi",
+    )
+
+    self_help_slop = (
+        "Giữa một thế giới vội vã, tôi bước vào hành trình tìm kiếm bản ngã "
+        "và vỗ về đứa trẻ bên trong."
+    )
+    assert "VI-HUM-L06" in ids(self_help_slop, "humanizer-vi")
+    assert "VI-HUM-L06" not in ids(
+        "Hành trình tàu hỏa từ Huế vào Đà Nẵng kéo dài gần ba tiếng qua đèo Hải Vân.",
+        "humanizer-vi",
+    )
+
+    contrast_stack = (
+        "Viết tài liệu tốt không phải là viết cho dài, mà là giúp người mới làm theo được ngay. "
+        "Tưởng chừng như việc rà từng bước chỉ tốn công, nhưng thực chất đó là cách giảm vé hỗ trợ."
+    )
+    assert "VI-HUM-S06" in ids(contrast_stack, "humanizer-vi")
+    assert "VI-HUM-S06" not in ids(
+        "Vấn đề không nằm ở thiếu thiết bị, mà ở lịch bảo trì bị bỏ trống suốt hai quý.",
+        "humanizer-vi",
+    )
+
+    broetry = (
+        "Sáng nay nhóm đã chốt xong bản phát hành.\n\n"
+        "Cả tuần qua mọi người xử lý mười bốn lỗi.\n\n"
+        "Khâu kiểm thử hoàn tất lúc năm giờ chiều.\n\n"
+        "Hệ thống chạy ổn định không cần hoàn tác."
+    )
+    assert "VI-HUM-S07" in ids(broetry, "humanizer-vi")
+
+    dialogue = (
+        "Khách: Đơn #4821 giao chưa bạn?\n\n"
+        "CSKH: Đơn đã tới kho quận 7 lúc 14:20.\n\n"
+        "Khách: Khoảng mấy giờ nhận được?\n\n"
+        "CSKH: Trong khung 16:00–17:30 hôm nay."
+    )
+    assert "VI-HUM-S07" not in ids(dialogue, "humanizer-vi")
+
+    emoji_spam = "## ✨ Điểm mới\n\n🚀 Giảm thời gian tải.\n💡 Xuất CSV nhanh.\n📌 Giữ cấu hình."
+    assert "VI-STY-F03" in ids(emoji_spam, "style-guide-vi")
+    assert "VI-STY-F03" not in ids("- Giảm thời gian tải.\n- Xuất CSV nhanh.", "style-guide-vi")
+
+    em_dash_spam = (
+        "Bản cập nhật mới — phát hành thứ Hai — rút ngắn thời gian xuất tệp — "
+        "vốn chậm lâu nay — xuống còn 12 giây."
+    )
+    assert "VI-STY-F04" in ids(em_dash_spam, "style-guide-vi")
+
+    em_dash_bullets = (
+        "Quầy mở từ 09:00–11:30 thứ Bảy — sớm hơn nửa tiếng.\n\n"
+        "- `humanizer-vi` — viết tự nhiên hơn\n"
+        "- `grammar-checker-vi` — soát lỗi tiếng Việt\n"
+        "- `style-guide-vi` — giữ nhất quán\n"
+        "- `translationese-cleaner-vi` — sửa câu dịch"
+    )
+    assert "VI-STY-F04" not in ids(em_dash_bullets, "style-guide-vi")
+
+    protected = (
+        "```text\n"
+        "Bạn đã bao giờ tự hỏi?\n"
+        "🚀 Giữ nguyên — trong code — rất nhiều — dấu gạch.\n"
+        "```\n"
+        "Xem `hành trình tìm kiếm bản ngã` và `vỗ về đứa trẻ bên trong` tại https://example.com."
+    )
+    wave_c = {
+        "VI-HUM-D09",
+        "VI-HUM-L06",
+        "VI-HUM-S06",
+        "VI-HUM-S07",
+        "VI-STY-F03",
+        "VI-STY-F04",
+    }
+    assert wave_c.isdisjoint(ids(protected))

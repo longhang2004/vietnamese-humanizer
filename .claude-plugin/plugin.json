@@ -1,6 +1,6 @@
 {
   "name": "vietnamese-writing-skills",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "Biên tập tiếng Việt rõ, tự nhiên, nhất quán và giữ dữ kiện (4 skill: humanizer-vi, translationese-cleaner-vi, grammar-checker-vi, style-guide-vi).",
   "author": {
     "name": "Vietnamese Writing Skills contributors",

@@ -20,6 +20,7 @@ FORMULAIC_PATTERN_IDS = {
     "VI-HUM-L03",
     "VI-HUM-L04",
     "VI-HUM-L05",
+    "VI-HUM-L06",
     "VI-HUM-D01",
     "VI-HUM-D02",
     "VI-HUM-D04",
@@ -27,11 +28,16 @@ FORMULAIC_PATTERN_IDS = {
     "VI-HUM-D06",
     "VI-HUM-D07",
     "VI-HUM-D08",
+    "VI-HUM-D09",
     "VI-HUM-S01",
     "VI-HUM-S02",
     "VI-HUM-S03",
     "VI-HUM-S04",
     "VI-HUM-S05",
+    "VI-HUM-S06",
+    "VI-HUM-S07",
+    "VI-STY-F03",
+    "VI-STY-F04",
 }
 
 INLINE_CODE_TOKEN_RE = re.compile(r"`[^`\n]+`")

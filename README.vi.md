@@ -52,9 +52,9 @@ Agent không cần viết lại mọi input. Khi chủ thể, phạm vi, ngày t
 ```text
 vietnamese-humanizer/
 ├── skills/                         # Bộ Agent Skills chuẩn nguồn (SKILL.md + references)
-├── patterns/                       # 57 quy tắc linter deterministic & JSON schema
+├── patterns/                       # 63 quy tắc linter deterministic & JSON schema
 ├── examples/                       # 103 cặp ví dụ đã rà bảo toàn dữ kiện
-├── benchmarks/                     # 199 benchmark case, schema & quy trình chấm mù
+├── benchmarks/                     # 211 benchmark case, schema & quy trình chấm mù
 ├── src/vietnamese_writing_skills/  # Python package (core validators, CLI & bundled resources)
 ├── distribution/                   # Prompt khởi đầu chatbot & catalog xuất gói tải
 ├── web/
@@ -185,7 +185,7 @@ Mỗi pattern cũng có `scope` và `aggregation`. Lặp mở đầu câu dùng 
 
 ## Corpus và benchmark
 
-Catalog có 57 pattern, mỗi pattern nêu finding type, scope, aggregation, ngoại lệ và rủi ro false positive. Có 103 example với output mode, `context`, `must_preserve`, `must_not_add` và nguồn gốc đánh giá. Có 199 benchmark case ghi expected output mode, context, blocker cụ thể và ràng buộc bảo toàn; trong đó có 30 case dài theo 15 cặp, 24 case writing profile theo 12 cặp, 12 case lối viết theo khuôn theo sáu cặp đối chiếu ngữ cảnh, 18 case hành chính/mạng xã hội/marketing theo chín cặp đối chiếu ngữ cảnh, 12 case mẫu giọng/cấu trúc tiếng Việt theo sáu cặp đối chiếu ngữ cảnh, 10 case văn nói/cợt nhả/trào phúng theo năm cặp đối chiếu ngữ cảnh, 8 case kiểm ranh giới/không sửa quá tay (`no_change`) cho `VI-TRA-S06..S08` và `VI-HUM-D04..D05`, 10 case cho nhóm pattern tự nhiên (`VI-TRA-S09..S10`, `VI-HUM-L04/S05/D06`), 10 case báo chí bình luận, tản văn/blog và review (`BENCH-HUM-133..142`) và 10 case mạng xã hội ngắn, CSKH và bảo toàn phương ngữ vùng miền (`BENCH-HUM-143..152`). Các case mới do agent tự viết. JSON Schema kiểm tra kết quả đánh giá thủ công; một case có thể có nhiều reviewer.
+Catalog có 63 pattern, mỗi pattern nêu finding type, scope, aggregation, ngoại lệ và rủi ro false positive. Có 103 example với output mode, `context`, `must_preserve`, `must_not_add` và nguồn gốc đánh giá. Có 211 benchmark case ghi expected output mode, context, blocker cụ thể và ràng buộc bảo toàn; trong đó có 30 case dài theo 15 cặp, 24 case writing profile theo 12 cặp, 12 case lối viết theo khuôn theo sáu cặp đối chiếu ngữ cảnh, 18 case hành chính/mạng xã hội/marketing theo chín cặp đối chiếu ngữ cảnh, 12 case mẫu giọng/cấu trúc tiếng Việt theo sáu cặp đối chiếu ngữ cảnh, 10 case văn nói/cợt nhả/trào phúng theo năm cặp đối chiếu ngữ cảnh, 8 case kiểm ranh giới/không sửa quá tay (`no_change`) cho `VI-TRA-S06..S08` và `VI-HUM-D04..D05`, 10 case cho nhóm pattern tự nhiên (`VI-TRA-S09..S10`, `VI-HUM-L04/S05/D06`), 10 case báo chí bình luận, tản văn/blog và review (`BENCH-HUM-133..142`), 10 case mạng xã hội ngắn, CSKH và bảo toàn phương ngữ vùng miền (`BENCH-HUM-143..152`) và 12 case dấu hiệu AI slop trên diễn đàn, blog và mạng xã hội Việt Nam (`BENCH-HUM-153..164`). Các case mới do agent tự viết. JSON Schema kiểm tra kết quả đánh giá thủ công; một case có thể có nhiều reviewer.
 
 Khi tính năng rewrite được bật, web cho chọn loại bài (`preserve`, `plain`, `business`, `technical`, `administrative`, `social`, `marketing`), kênh, giọng, độc giả, quan hệ, xưng hô, mức sửa và context. Loại bài chọn hướng dẫn biên tập, giữ nguyên các lựa chọn khác. Mặc định giữ giọng gốc, sửa nhẹ. Giảm cường điệu là lựa chọn riêng vì có thể làm nhẹ cường độ cảm xúc. Xem [writing profiles](skills/humanizer-vi/references/writing-profiles.md), [hướng dẫn diễn đạt tự nhiên](skills/humanizer-vi/references/naturalness.md), [nguồn đọc có tác giả](docs/sources.md) và [quy trình review profile độc lập](benchmarks/profile-review.md).
 

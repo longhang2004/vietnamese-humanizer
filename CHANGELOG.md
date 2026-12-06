@@ -4,8 +4,11 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-06
+
 ### Added
 
+- Wave C Vietnamese forum/blog/social AI slop coverage (`docs/research/2026-12-06-vietnamese-ai-slop-signals.md`, updated `formulaic-prose.md`, `social-writing.md`, `SKILL.md`, and `quick_start`), adding 6 deterministic patterns (`VI-HUM-D09`, `VI-HUM-L06`, `VI-HUM-S06`, `VI-HUM-S07`, `VI-STY-F03`, `VI-STY-F04`) and 12 paired benchmarks (`BENCH-HUM-153..164` in `benchmarks/cases/vietnamese-ai-slop.jsonl`, bringing totals to 63 patterns and 211 benchmark cases).
 - Reusable `.pre-commit-hooks.yaml` hook and composite GitHub Action (`action.yml`) for `viet-writing-lint` with `.viet-writing.yml` auto-discovery.
 - Multi-path positional arguments (`paths` with deduplication and per-file config discovery), `--format github` PR annotations, and `--fail-on {any,error,warning,never}` exit thresholds in `viet-writing-lint`, documented in `docs/cli-config.md`, `README.md`, and `README.vi.md`.
 

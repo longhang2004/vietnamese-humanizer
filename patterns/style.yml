@@ -558,3 +558,89 @@ patterns:
   - in-dam
   - bullet
   min_occurrences: 3
+- id: VI-STY-F03
+  name: lam-dung-emoji-dau-dong
+  skill: style-guide-vi
+  category: formatting
+  finding_type: heuristic
+  scope: document
+  aggregation: count
+  severity: low
+  confidence: medium
+  summary: Gắn lặp lại emoji trang trí vào đầu nhiều tiêu đề hoặc mục gạch đầu dòng trong bài viết thông thường.
+  signals:
+    regex:
+    - '(?m)^\s*(?:#{1,6}\s+|[-*]\s+)?[🚀💡📌🔍✨🎯🔥✅⚡👉🌟💼📈🔑]'
+  why_it_matters: Dải emoji trang trí đều đặn ở đầu mục khiến bài viết giống mẫu sinh tự động, đặc biệt lạc giọng trong tài liệu công việc và kỹ thuật.
+  rewrite_strategy:
+  - Gọt emoji trang trí thừa ở đầu mục; chỉ giữ ký hiệu trạng thái khi bảng tin hoặc checklist quy ước dùng chúng để phân biệt kết quả.
+  bad_examples:
+  - text: '🚀 Tăng tốc độ xử lý hóa đơn.
+
+      💡 Tự động đối chiếu số liệu.
+
+      📌 Giảm sai sót khi nhập tay.'
+    reason: Ba dòng liên tiếp dùng emoji trang trí đầu dòng theo khuôn bài đăng AI.
+  - text: '## ✨ Điểm nổi bật
+
+      - 🔥 Giao diện gọn hơn
+
+      - 🎯 Tìm kiếm nhanh hơn'
+    reason: Tiêu đề và bullet đều gắn emoji trang trí không thêm nghĩa tra cứu.
+  good_examples:
+  - mode: clean_rewrite
+    text: '- Tăng tốc độ xử lý hóa đơn.
+
+      - Tự động đối chiếu số liệu.
+
+      - Giảm sai sót khi nhập tay.'
+    reason: Danh sách sạch, giữ nguyên thông tin mà không gắn emoji trang trí.
+  - mode: no_change
+    text: '1. Kiểm tra cấu hình mạng.
+
+      2. Khởi động lại dịch vụ.'
+    reason: Danh sách hướng dẫn chuẩn không dùng emoji trang trí.
+  exceptions:
+  - Checklist trạng thái đạt/chưa đạt có quy ước ký hiệu rõ ràng hoặc bài quảng bá ngắn do tác giả yêu cầu giữ emoji.
+  false_positive_risk: medium
+  tags:
+  - emoji
+  - markdown
+  - dinh-dang
+  min_occurrences: 3
+- id: VI-STY-F04
+  name: lam-dung-dau-gach-ngang-dai
+  skill: style-guide-vi
+  category: formatting
+  finding_type: heuristic
+  scope: paragraph
+  aggregation: density
+  severity: low
+  confidence: low
+  summary: Chèn dày đặc dấu gạch ngang dài (—) trong cùng một đoạn văn xuôi để ngắt ý liên tiếp.
+  signals:
+    regex:
+    - '(?<!\d)(?:\s+—\s+|(?<=[^\s\n])—(?=[^\s\n]))'
+  why_it_matters: Nhiều đoạn chêm bằng dấu gạch ngang dài trong một đoạn ngắn làm câu đứt khúc và là dấu vết phổ biến của bản nháp AI dịch từ tiếng Anh.
+  rewrite_strategy:
+  - Thay bớt các cặp gạch ngang chêm bằng dấu phẩy, ngoặc đơn hoặc tách thành câu riêng; giữ dấu gạch ngang ở chỗ thật sự cần nhấn hoặc phân lượt thoại.
+  bad_examples:
+  - text: Bản cập nhật mới — phát hành sáng thứ Hai — giúp rút ngắn thời gian xuất tệp — vốn là điểm nghẽn lâu nay — xuống còn 12 giây.
+    reason: Chèn liên tiếp bốn dấu gạch ngang dài trong một câu văn xuôi ngắn.
+  - text: Quy trình mới — áp dụng cho cả hai chi nhánh — giúp giảm bước duyệt — đặc biệt với đơn nhỏ — từ ba ngày xuống một ngày.
+    reason: Nhiều đoạn chêm dùng gạch ngang dài chồng chéo trong cùng đoạn.
+  good_examples:
+  - mode: clean_rewrite
+    text: Bản cập nhật phát hành sáng thứ Hai rút ngắn thời gian xuất tệp xuống còn 12 giây, khắc phục điểm nghẽn trước đây.
+    reason: Diễn đạt lại mạch câu tự nhiên không cần nhiều đoạn chêm.
+  - mode: no_change
+    text: Quầy nhận sách mở từ 09:00–11:30 thứ Bảy — sớm hơn tuần trước nửa tiếng.
+    reason: Chỉ dùng một dấu gạch ngang ngắt ý và một dấu gạch nối khoảng giờ.
+  exceptions:
+  - Lượt thoại đầu dòng, khoảng số hoặc thời gian, bảng chú giải dùng dấu gạch ngang phân cách và đoạn chỉ có một đến hai dấu chêm có chủ đích.
+  false_positive_risk: high
+  tags:
+  - dau-cau
+  - nhip-cau
+  - ai-slop
+  min_occurrences: 3

@@ -401,6 +401,24 @@
 - Exceptions:
   - Thư xin lỗi chính thức cấp doanh nghiệp về sự cố diện rộng cần giữ phần mở đầu theo mẫu truyền thông đã duyệt.
 
+## VI-HUM-D09: `mo-bai-tu-hoi-cau-tuong-tac`
+
+- Skill: `humanizer-vi`
+- Finding type: `preference`
+- Scope / aggregation: `document` / `count`
+- Severity / confidence: `low` / `medium`
+- False-positive risk: `low`
+- Tóm tắt: Mở bài bằng câu hỏi tu từ sáo ("Bạn đã bao giờ tự hỏi...") hoặc chốt bằng lời kêu gọi bình luận công thức.
+- Rewrite strategy:
+  - Đi thẳng vào tình huống hoặc nhận xét cốt lõi ở câu đầu; nếu cần hỏi cộng đồng, đặt câu hỏi cụ thể gắn với trải nghiệm thực tế.
+- Good examples:
+  - `clean_rewrite`: Cuối quý vừa rồi nhóm tôi cắt bớt ba cuộc họp định kỳ để giải phóng thời gian làm việc trực tiếp.
+    - Reason: Đi thẳng vào sự việc và lý do cụ thể.
+  - `no_change`: Bạn nào chạy PostgreSQL 16 trên Ubuntu 24.04 từng gặp lỗi này chưa?
+    - Reason: Câu hỏi kỹ thuật cụ thể tới cộng đồng, không dùng mẫu sáo.
+- Exceptions:
+  - Bài khảo sát cộng đồng chủ đích cần lời mời góp ý ở phần bình luận và đã gắn đúng ngữ cảnh.
+
 ## VI-HUM-L01: `dong-vai-tro-trong-viec`
 
 - Skill: `humanizer-vi`
@@ -492,6 +510,24 @@
     - Reason: Nêu rõ ưu–nhược điểm thực tế không dùng từ sáo PR.
 - Exceptions:
   - Trích dẫn nguyên văn khẩu hiệu quảng cáo của nhà sản xuất được đặt trong ngoặc kép để phân tích.
+
+## VI-HUM-L06: `tu-ngu-truyen-cam-hung-sao-rong`
+
+- Skill: `humanizer-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `document` / `density`
+- Severity / confidence: `low` / `medium`
+- False-positive risk: `medium`
+- Tóm tắt: Lặp cụm từ truyền cảm hứng và "chữa lành" sáo rỗng như "hành trình tìm kiếm bản ngã", "giữa một thế giới vội vã" hay "vỗ về đứa trẻ bên trong".
+- Rewrite strategy:
+  - Giữ các chi tiết thời gian, địa điểm và hành động cụ thể; thay cụm khẩu hiệu cảm xúc bằng diễn đạt trực tiếp có căn cứ trong bài.
+- Good examples:
+  - `clean_rewrite`: Sau hai ngày ở Đà Lạt không mở máy tính, tôi ngủ đủ giấc hơn và bớt cáu gắt khi quay lại làm việc.
+    - Reason: Thay khẩu hiệu chung bằng quan sát sinh hoạt cụ thể.
+  - `no_change`: Hành trình tàu hỏa từ Huế vào Đà Nẵng kéo dài gần ba tiếng qua đèo Hải Vân.
+    - Reason: Từ "hành trình" dùng đúng nghĩa chuyến đi cụ thể, không thuộc sáo ngữ cảm xúc.
+- Exceptions:
+  - Trích dẫn lời bài hát, sách self-help hoặc phép nhại có chủ đích trong văn châm biếm.
 
 ## VI-HUM-S01: `lap-cau-mo-dau-bang-viec`
 
@@ -589,6 +625,42 @@
 - Exceptions:
   - Khi vế sau dấu phẩy nêu tác động có căn cứ trực tiếp trong ngữ cảnh và không lặp lại trong cùng đoạn.
 
+## VI-HUM-S06: `doi-lap-dung-san-khong-phai-ma-la`
+
+- Skill: `humanizer-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `document` / `count`
+- Severity / confidence: `low` / `medium`
+- False-positive risk: `medium`
+- Tóm tắt: Lặp khuôn đối lập dựng sẵn "không phải... mà là..." hoặc "tưởng chừng... nhưng thực chất" để tạo cảm giác sâu sắc giả tạo.
+- Rewrite strategy:
+  - Chỉ giữ một phép đối chiếu khi nó sửa đúng một hiểu lầm có căn cứ; các câu còn lại nêu thẳng ý chính.
+- Good examples:
+  - `clean_rewrite`: Giữ kỷ luật mỗi sáng và đọc tài liệu đều đặn giúp nhóm xử lý công việc ổn định hơn.
+    - Reason: Nêu thẳng hành động và tác dụng thay vì bọc khuôn đối lập.
+  - `no_change`: Vấn đề không nằm ở thiếu thiết bị, mà ở lịch bảo trì bị bỏ trống suốt hai quý.
+    - Reason: Một phép đối chiếu duy nhất chỉ rõ nguyên nhân thực sự thay cho giả định sai.
+- Exceptions:
+  - Một phép đối lập đơn lẻ dùng để bác bỏ trực tiếp một ngộ nhận đã nêu trong bài.
+
+## VI-HUM-S07: `ngat-dong-kieu-linkedin-broetry`
+
+- Skill: `humanizer-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `document` / `sequence`
+- Severity / confidence: `low` / `low`
+- False-positive risk: `high`
+- Tóm tắt: Ngắt liên tiếp từ bốn câu ngắn trở lên thành từng đoạn riêng biệt kiểu bài đăng truyền cảm hứng trên mạng xã hội.
+- Rewrite strategy:
+  - Gộp các câu cùng một ý thành đoạn văn liền mạch; giữ nguyên nếu đó là hội thoại theo lượt, kịch bản đọc hoặc thơ.
+- Good examples:
+  - `clean_rewrite`: Hôm nay nhóm đã kịp chốt bản phát hành sau một tuần rà từng lỗi nhỏ, và hệ thống chạy ổn định lúc năm giờ chiều.
+    - Reason: Gom các câu cùng mạch sự việc thành một đoạn rõ ràng.
+  - `no_change`: Khách: Đơn #4821 giao chưa bạn? CSKH: Đơn đã tới kho quận 7 lúc 14:20. Khách: Khoảng mấy giờ nhận được? CSKH: Trong khung 16:00–17:30 hôm nay.
+    - Reason: Hội thoại nhiều lượt ngắn theo vai người nói, không phải broetry.
+- Exceptions:
+  - Hội thoại theo lượt giữa nhiều người nói, kịch bản nói, trích dẫn thơ hoặc danh sách gạch đầu dòng.
+
 ## VI-STY-C01: `viet-hoa-danh-tu-chung`
 
 - Skill: `style-guide-vi`
@@ -636,6 +708,42 @@
   - `clean_rewrite`: 1. Mở file. 2. Chọn Lưu.
 - Exceptions:
   - Glossary, danh sách thuộc tính, changelog hoặc nội dung cần quét nhanh theo nhãn.
+
+## VI-STY-F03: `lam-dung-emoji-dau-dong`
+
+- Skill: `style-guide-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `document` / `count`
+- Severity / confidence: `low` / `medium`
+- False-positive risk: `medium`
+- Tóm tắt: Gắn lặp lại emoji trang trí vào đầu nhiều tiêu đề hoặc mục gạch đầu dòng trong bài viết thông thường.
+- Rewrite strategy:
+  - Gọt emoji trang trí thừa ở đầu mục; chỉ giữ ký hiệu trạng thái khi bảng tin hoặc checklist quy ước dùng chúng để phân biệt kết quả.
+- Good examples:
+  - `clean_rewrite`: - Tăng tốc độ xử lý hóa đơn. - Tự động đối chiếu số liệu. - Giảm sai sót khi nhập tay.
+    - Reason: Danh sách sạch, giữ nguyên thông tin mà không gắn emoji trang trí.
+  - `no_change`: 1. Kiểm tra cấu hình mạng. 2. Khởi động lại dịch vụ.
+    - Reason: Danh sách hướng dẫn chuẩn không dùng emoji trang trí.
+- Exceptions:
+  - Checklist trạng thái đạt/chưa đạt có quy ước ký hiệu rõ ràng hoặc bài quảng bá ngắn do tác giả yêu cầu giữ emoji.
+
+## VI-STY-F04: `lam-dung-dau-gach-ngang-dai`
+
+- Skill: `style-guide-vi`
+- Finding type: `heuristic`
+- Scope / aggregation: `paragraph` / `density`
+- Severity / confidence: `low` / `low`
+- False-positive risk: `high`
+- Tóm tắt: Chèn dày đặc dấu gạch ngang dài (—) trong cùng một đoạn văn xuôi để ngắt ý liên tiếp.
+- Rewrite strategy:
+  - Thay bớt các cặp gạch ngang chêm bằng dấu phẩy, ngoặc đơn hoặc tách thành câu riêng; giữ dấu gạch ngang ở chỗ thật sự cần nhấn hoặc phân lượt thoại.
+- Good examples:
+  - `clean_rewrite`: Bản cập nhật phát hành sáng thứ Hai rút ngắn thời gian xuất tệp xuống còn 12 giây, khắc phục điểm nghẽn trước đây.
+    - Reason: Diễn đạt lại mạch câu tự nhiên không cần nhiều đoạn chêm.
+  - `no_change`: Quầy nhận sách mở từ 09:00–11:30 thứ Bảy — sớm hơn tuần trước nửa tiếng.
+    - Reason: Chỉ dùng một dấu gạch ngang ngắt ý và một dấu gạch nối khoảng giờ.
+- Exceptions:
+  - Lượt thoại đầu dòng, khoảng số hoặc thời gian, bảng chú giải dùng dấu gạch ngang phân cách và đoạn chỉ có một đến hai dấu chêm có chủ đích.
 
 ## VI-STY-N01: `don-vi-khong-co-khoang-trang`
 
@@ -1043,4 +1151,4 @@
 - Exceptions:
   - Tên cơ quan, học hàm, chức danh hoặc trích dẫn điều khoản pháp lý bắt buộc giữ nguyên tầng cấp chính thức.
 
-Tổng cộng: **57 pattern**.
+Tổng cộng: **63 pattern**.

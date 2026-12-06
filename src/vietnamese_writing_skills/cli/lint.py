@@ -230,6 +230,7 @@ SPECIAL_PATTERN_IDS = {
     "VI-GRA-P04",
     "VI-HUM-S01",
     "VI-HUM-S04",
+    "VI-HUM-S07",
     "VI-STY-N02",
     "VI-STY-P01",
     "VI-STY-T01",
@@ -532,7 +533,7 @@ def _catalog_issues(
         if pattern.get("scope") == "paragraph":
             for start, end in paragraph_ranges:
                 local = [match for match in ordered if start <= match.start() < end]
-                if pattern["id"] == "VI-HUM-S03":
+                if pattern["id"] in {"VI-HUM-S03", "VI-STY-F04"}:
                     local = [
                         match
                         for match in local
@@ -652,6 +653,60 @@ def _uniform_length_issue(
             occurrence_spans=[(long_sentences[0][0].start(), long_sentences[0][0].end())],
         )
     ]
+
+
+_BROETRY_SKIP_PREFIX_RE = re.compile(
+    r"^(?:#|[-*+–—>]|\d+[.)]|[A-ZÀ-Ỹ][\wÀ-ỹĐđ ]{0,15}:)"
+)
+
+
+def _staccato_paragraph_issues(
+    text: str,
+    masked: str,
+    patterns: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    pattern = patterns.get("VI-HUM-S07")
+    if pattern is None:
+        return []
+    issues: list[dict[str, Any]] = []
+    run: list[tuple[int, int]] = []
+
+    def flush_run() -> None:
+        if len(run) < pattern.get("min_occurrences", 4):
+            return
+        issues.append(
+            _issue(
+                text,
+                run[0][0],
+                run[-1][1],
+                pattern,
+                occurrence_spans=list(run),
+            )
+        )
+
+    for start, end in _paragraph_ranges(masked):
+        para_masked = masked[start:end].strip()
+        para_orig = text[start:end].strip()
+        if not para_masked or not para_orig:
+            flush_run()
+            run = []
+            continue
+        if "\n" in para_orig or _BROETRY_SKIP_PREFIX_RE.match(para_orig):
+            flush_run()
+            run = []
+            continue
+        sents = _sentences(masked[start:end])
+        if (
+            len(sents) == 1
+            and 3 <= len(sents[0][1]) <= 14
+            and para_orig[-1] in ".!?"
+        ):
+            run.append((start, end))
+        else:
+            flush_run()
+            run = []
+    flush_run()
+    return issues
 
 
 def _is_reflexive_minh(lower: str, start: int) -> bool:
@@ -1108,6 +1163,7 @@ def lint_text(
     if not effective_skills or "humanizer-vi" in effective_skills:
         issues.extend(_repeated_opening_issues(text, masked, patterns))
         issues.extend(_uniform_length_issue(text, masked, patterns))
+        issues.extend(_staccato_paragraph_issues(text, masked, patterns))
     if not effective_skills or "grammar-checker-vi" in effective_skills:
         issues.extend(_redundant_connector_issues(text, masked, patterns))
         issues.extend(_repeated_word_issues(text, masked, patterns))

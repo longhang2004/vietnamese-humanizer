@@ -89,7 +89,7 @@ Thêm hook `viet-writing-lint` từ `.pre-commit-hooks.yaml` vào `.pre-commit-c
 ```yaml
 repos:
   - repo: https://github.com/longhang2004/vietnamese-humanizer
-    rev: v0.10.1
+    rev: v0.11.0
     hooks:
       - id: viet-writing-lint
         args: [--fail-on, error]
@@ -101,7 +101,7 @@ Dùng action composite (`action.yml`) ở gốc repo để soát các tệp Mark
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: longhang2004/vietnamese-humanizer@v0.10.1
+- uses: longhang2004/vietnamese-humanizer@v0.11.0
   with:
     paths: docs/
     fail-on: error
