@@ -18,9 +18,9 @@ export default function ExamplesPage() {
   return (
     <div className={styles.examples}>
       <ReadingHeader title="Hai con AI sửa cùng một bản nháp">
-        Một con chỉ đọc đề bài. Con kia đọc thêm bộ skill tiếng Việt. Mười hai
-        cặp dưới đây giữ nguyên văn từ lúc chạy, có cặp đổi nhiều, có cặp chỉ
-        khác vài chữ.
+        Cùng một đoạn gốc, một lượt chạy chay còn lượt kia có đọc thêm bộ skill
+        tiếng Việt. Cả 12 cặp dưới đây ra sao để yên vậy, có bài đổi rõ, có bài
+        chỉ sửa vài chữ.
       </ReadingHeader>
       <ComparisonExplorer
         cases={comparisons.cases}

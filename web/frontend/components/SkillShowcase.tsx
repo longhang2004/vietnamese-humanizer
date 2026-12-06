@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { starterSkills } from "../lib/onboarding";
 import { InstallCommand } from "./InstallCommand";
+import { SpotlightCard } from "./SpotlightCard";
 
 interface SkillSpecimen {
   before: string;
@@ -15,7 +16,7 @@ const SPECIMENS: Record<string, SkillSpecimen> = {
     before:
       "Trong bài viết này, chúng ta sẽ cùng tìm hiểu cách bộ nhớ đệm giảm số lần đọc lại cùng một dữ liệu.",
     after: "Bộ nhớ đệm giảm số lần ứng dụng phải đọc lại cùng một dữ liệu.",
-    note: "Bỏ câu mở bài kiểu giáo án, đi thẳng vào việc bộ nhớ đệm làm gì.",
+    note: "Bỏ câu mở bài thừa, vào thẳng chuyện bộ nhớ đệm làm gì.",
   },
   "translationese-cleaner-vi": {
     before:
@@ -65,7 +66,7 @@ export function SkillShowcase() {
         })}
       </div>
 
-      <div className="skill-stage">
+      <SpotlightCard className="skill-stage">
         <div key={active.id} className="skill-stage-body panel-swap">
           <div className="skill-stage-head">
             <div>
@@ -96,7 +97,7 @@ export function SkillShowcase() {
             />
           </div>
         </div>
-      </div>
+      </SpotlightCard>
     </div>
   );
 }

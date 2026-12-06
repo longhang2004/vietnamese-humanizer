@@ -45,6 +45,11 @@ export function ComparisonExplorer({
     <div className="comparison-explorer">
       <div className="comparison-chrome">
         <div className="comparison-chrome-left">
+          <span className="window-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
           <div className="comparison-select">
             <label htmlFor={topicId} className="sr-only">
               Chọn chủ đề
