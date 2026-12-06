@@ -31,6 +31,17 @@ BATCH_SPECS = (
             "conditions. No fixed sampling seed or independent human evaluation."
         ),
     },
+    {
+        "id": "2026-12-06-wave-c-comparisons",
+        "directory": "docs/research/2026-12-06-wave-c-comparisons",
+        "generator": "Antigravity research subagents",
+        "modelVersion": "Exact provider version is not exposed by the subagent tool",
+        "method": (
+            "Two separate research subagent contexts, identical requests and drafts; "
+            "both Wave C social AI-slop pairs published verbatim. Shared host instructions "
+            "apply to both conditions. No fixed sampling seed or independent human evaluation."
+        ),
+    },
 )
 
 
@@ -116,8 +127,9 @@ def render() -> str:
         "modelVersion": latest["modelVersion"],
         "skillCommit": latest["skillCommit"],
         "method": (
-            "Recorded across two separate isolated agent-subagent batches "
-            "(2026-11-04 Codex baseline/skill runs and 2026-12-04 Antigravity Wave A/B runs); "
+            "Recorded across three separate isolated agent-subagent batches "
+            "(2026-11-04 Codex baseline/skill runs, 2026-12-04 Antigravity Wave A/B runs, "
+            "and 2026-12-06 Antigravity Wave C runs); "
             "all pairs published verbatim without fixed sampling seeds or "
             "independent human scoring."
         ),

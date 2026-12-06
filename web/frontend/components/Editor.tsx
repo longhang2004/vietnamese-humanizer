@@ -45,6 +45,11 @@ const QUICK_SAMPLES: { id: string; label: string; text: string }[] = [
     label: "Giữ giọng Nam",
     text: `Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm hẻm bên này vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận.`,
   },
+  {
+    id: "social_slop",
+    label: "Bài mạng xã hội (khuôn AI)",
+    text: `Có bao giờ bạn tự hỏi vì sao mình làm mãi vẫn thấy kiệt sức?\n\nMình từng cố chạy theo đủ mọi mục tiêu lớn.\n\nSau hai tháng nghỉ ở Đà Lạt, mình học cách vỗ về đứa trẻ bên trong.\n\nThành công không phải là làm nhiều nhất — mà là biết dừng đúng lúc — để giữ nhịp làm việc bền hơn.\n\n🚀 Ngủ đủ 7 tiếng mỗi ngày\n✨ Giới hạn lịch họp buổi sáng\n🔥 Dành 1 tiếng cuối ngày rà lại việc tồn\n\nCòn bạn thì sao? Chia sẻ bên dưới nhé!`,
+  },
 ];
 
 function parseProtectedTerms(raw: string): string[] {

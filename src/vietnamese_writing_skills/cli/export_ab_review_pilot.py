@@ -33,12 +33,12 @@ def render() -> str:
         )
     pilot = {
         "study": {
-            "id": "public-pilot-2026-12-04",
+            "id": "public-pilot-2026-12-06",
             "version": 1,
             "title": "Góp đánh giá văn phong tiếng Việt",
             "disclosure": (
-                "Đợt thử gồm 10 cặp AI đã công khai (6 cặp đợt 11/2026 và 4 cặp đợt 12/2026). "
-                "Lựa chọn của bạn được lưu để cải thiện bộ skill."
+                "Đợt thử gồm 12 cặp AI đã công khai (6 cặp đợt 11/2026, 4 cặp ngày 04/12/2026 "
+                "và 2 cặp ngày 06/12/2026). Lựa chọn của bạn được lưu để cải thiện bộ skill."
             ),
             "provenance": "anonymous_web",
             "source": provenance,
@@ -57,7 +57,8 @@ def main() -> int:
         if not TARGET.is_file() or TARGET.read_text(encoding="utf-8") != expected:
             print("A/B public pilot is missing or differs from its recorded source.")
             return 1
-        print("A/B public pilot: all ten recorded pairs and provenance match.")
+        case_count = len(json.loads(expected)["cases"])
+        print(f"A/B public pilot: all {case_count} recorded pairs and provenance match.")
         return 0
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(expected, encoding="utf-8")

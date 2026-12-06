@@ -1,17 +1,17 @@
 {
   "study": {
-    "id": "public-pilot-2026-12-04",
+    "id": "public-pilot-2026-12-06",
     "version": 1,
     "title": "Góp đánh giá văn phong tiếng Việt",
-    "disclosure": "Đợt thử gồm 10 cặp AI đã công khai (6 cặp đợt 11/2026 và 4 cặp đợt 12/2026). Lựa chọn của bạn được lưu để cải thiện bộ skill.",
+    "disclosure": "Đợt thử gồm 12 cặp AI đã công khai (6 cặp đợt 11/2026, 4 cặp ngày 04/12/2026 và 2 cặp ngày 06/12/2026). Lựa chọn của bạn được lưu để cải thiện bộ skill.",
     "provenance": "anonymous_web",
     "source": {
-      "generatedOn": "2026-12-04",
-      "generator": "Codex subagents + Antigravity research subagents",
+      "generatedOn": "2026-12-06",
+      "generator": "Codex subagents + Antigravity research subagents + Antigravity research subagents",
       "modelVersion": "Exact provider version is not exposed by the subagent tool",
-      "skillCommit": "7cd6cb87a066ed9ef1ec6bf00d4c6a4dafabcb5a",
-      "method": "Recorded across two separate isolated agent-subagent batches (2026-11-04 Codex baseline/skill runs and 2026-12-04 Antigravity Wave A/B runs); all pairs published verbatim without fixed sampling seeds or independent human scoring.",
-      "sourceDirectory": "docs/research/2026-12-04-wave-ab-comparisons",
+      "skillCommit": "ae2fa17e3213f586714dd483d04387a627684fda",
+      "method": "Recorded across three separate isolated agent-subagent batches (2026-11-04 Codex baseline/skill runs, 2026-12-04 Antigravity Wave A/B runs, and 2026-12-06 Antigravity Wave C runs); all pairs published verbatim without fixed sampling seeds or independent human scoring.",
+      "sourceDirectory": "docs/research/2026-12-06-wave-c-comparisons",
       "batches": [
         {
           "id": "2026-11-04-web-comparisons",
@@ -65,20 +65,43 @@
             "skills/humanizer-vi/references/registers.md": "fd335d7d7333d54dcc3714a49794a42175dfa3bd8a923ef214dbf7f4285cb5f1",
             "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956"
           }
+        },
+        {
+          "id": "2026-12-06-wave-c-comparisons",
+          "recordedOn": "2026-12-06",
+          "generator": "Antigravity research subagents",
+          "modelVersion": "Exact provider version is not exposed by the subagent tool",
+          "skillCommit": "ae2fa17e3213f586714dd483d04387a627684fda",
+          "method": "Two separate research subagent contexts, identical requests and drafts; both Wave C social AI-slop pairs published verbatim. Shared host instructions apply to both conditions. No fixed sampling seed or independent human evaluation.",
+          "sourceDirectory": "docs/research/2026-12-06-wave-c-comparisons",
+          "caseCount": 2,
+          "sourceHashes": {
+            "docs/research/2026-12-06-wave-c-comparisons/briefs.json": "6063d0eff5eb0eeacac9917bda92a938a577fbfa680da8516885b8e36adfde83",
+            "docs/research/2026-12-06-wave-c-comparisons/baseline.json": "bf91dd566046505ec5128947f2a0c6750b189b56d3cfbd164a2400fa4a0f60ea",
+            "docs/research/2026-12-06-wave-c-comparisons/with-skills.json": "b2d7c903d2b52af506b1832f9e33ef1902156973314ecb8184e46d9f6a62e0f5",
+            "skills/humanizer-vi/SKILL.md": "40b7e13d186f017449d52c1e208f08f38d1942cdd6de0e4cb1f16c6d8bb67719",
+            "skills/humanizer-vi/references/naturalness.md": "ac93a6364f4cfb9c275e3cad745496163c84175424378ed6d376fdfa62e035eb",
+            "skills/humanizer-vi/references/formulaic-prose.md": "2b8c07d80a8284f375fc140679f2208f1d044d0a1470297d1c35c85400815c25",
+            "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
+            "skills/humanizer-vi/references/writing-profiles.md": "471c89d2ac99bc9304a6110c9aa798e9c3da24097a5f2d03332ae26f2d3832fd",
+            "skills/humanizer-vi/references/social-writing.md": "3f4531e4746e95a27ed6eb04d69bcc0351b3ecad2584d67bec8436b309f5d27c",
+            "skills/humanizer-vi/references/plain-writing.md": "dc4119093178b3632e5e6bc6377d79a9b9bac6834aa07b1e42b0baf2a589bd7e",
+            "skills/humanizer-vi/references/registers.md": "fd335d7d7333d54dcc3714a49794a42175dfa3bd8a923ef214dbf7f4285cb5f1"
+          }
         }
       ],
       "sourceHashes": {
         "docs/research/2026-11-04-web-comparisons/briefs.json": "f98b1d9221031fe2712a48c5b81d5032aacf5f3f45e0a4e51618038ee4132950",
         "docs/research/2026-11-04-web-comparisons/baseline.json": "577d84dfe9b4c5c13531aa0114091c65367319dc1b8fd91ae41cec4666584cfe",
         "docs/research/2026-11-04-web-comparisons/with-skills.json": "56465fc410c5b41bf578e44a4c9a0e070fe151649dc09710a970a78d3fc117a3",
-        "skills/humanizer-vi/SKILL.md": "909666e53def47346613b6553bdbf90d0c46881a756a8107b39b892965f8e987",
+        "skills/humanizer-vi/SKILL.md": "40b7e13d186f017449d52c1e208f08f38d1942cdd6de0e4cb1f16c6d8bb67719",
         "skills/humanizer-vi/references/naturalness.md": "ac93a6364f4cfb9c275e3cad745496163c84175424378ed6d376fdfa62e035eb",
-        "skills/humanizer-vi/references/formulaic-prose.md": "0c05232b8024c0017e086ba53e374a4c2516bbd4805cbc94a8d3b6c994480f42",
+        "skills/humanizer-vi/references/formulaic-prose.md": "2b8c07d80a8284f375fc140679f2208f1d044d0a1470297d1c35c85400815c25",
         "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
         "skills/humanizer-vi/references/writing-profiles.md": "471c89d2ac99bc9304a6110c9aa798e9c3da24097a5f2d03332ae26f2d3832fd",
         "skills/humanizer-vi/references/business-writing.md": "f8dcfb6cabf0c1ccf2ada7339efc859f869e07ebc7c1d4ccc22ff9c23a7095aa",
         "skills/humanizer-vi/references/administrative-writing.md": "5edcdd20485c5120d55156b1eaf1cef70073b1cba3407b5798a137e8fa504bcf",
-        "skills/humanizer-vi/references/social-writing.md": "5914c70beff3397a1ba00900d6c804e9d232dc6eecd25815abdc3c2a86918b24",
+        "skills/humanizer-vi/references/social-writing.md": "3f4531e4746e95a27ed6eb04d69bcc0351b3ecad2584d67bec8436b309f5d27c",
         "skills/humanizer-vi/references/marketing-writing.md": "7e4dd9ee8671f8ae2fbb466b91464a41b1a9237bc31e9f1fa27636fd43aaee4c",
         "skills/humanizer-vi/references/technical-writing.md": "b1d3fe2e3b4a597595beb45591755f2a71ff7bf53c53c6e6bf892aa3556a23cf",
         "skills/humanizer-vi/references/plain-writing.md": "dc4119093178b3632e5e6bc6377d79a9b9bac6834aa07b1e42b0baf2a589bd7e",
@@ -87,9 +110,12 @@
         "docs/research/2026-12-04-wave-ab-comparisons/baseline.json": "88857a6ff95f952932031e9fa3328dff007d0efcec26f30e358cf14a81e9fa4d",
         "docs/research/2026-12-04-wave-ab-comparisons/with-skills.json": "29f3c2c91ae03804b1f069ef205239648a15e2d4193226f8cc5a311de173dab5",
         "skills/humanizer-vi/references/conversational.md": "854b0b9dbdec51bf311bdd2f72cd829496584842c1afe815b7262be3bc15dbd5",
-        "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956"
+        "skills/humanizer-vi/references/commentary-essay-review.md": "1bd9cbd40672d1945bde3b0d94aea4a068276d6852b1234764fb34472dde2956",
+        "docs/research/2026-12-06-wave-c-comparisons/briefs.json": "6063d0eff5eb0eeacac9917bda92a938a577fbfa680da8516885b8e36adfde83",
+        "docs/research/2026-12-06-wave-c-comparisons/baseline.json": "bf91dd566046505ec5128947f2a0c6750b189b56d3cfbd164a2400fa4a0f60ea",
+        "docs/research/2026-12-06-wave-c-comparisons/with-skills.json": "b2d7c903d2b52af506b1832f9e33ef1902156973314ecb8184e46d9f6a62e0f5"
       },
-      "sha256": "e1dd8598559a78953a97dd6da4f351097ad5d4517b6129ef63f49324206e1481"
+      "sha256": "65cad6094ffc3e1d7257f786a59357d8553ef542b7c9ce717995390eae36106d"
     }
   },
   "cases": [
@@ -211,6 +237,30 @@
       "with_skills": "Mưa đầu mùa rơi lất phất ngoài hiên vậy đó. Tiệm cà phê hẻm bên này bữa nay vắng khách lắm nghen, ngồi nghe tiếng mưa cả buổi luôn lận. Hồi chiều mình tính ghé mua ly bạc xỉu mang về thôi mà ngồi nán lại tới tối luôn nha.",
       "metadata": {
         "tone": "Tự nhiên, giữ sắc thái vùng miền"
+      }
+    },
+    {
+      "id": "linkedin-career-slop",
+      "topic": "Bài chia sẻ nghề nghiệp (LinkedIn)",
+      "profile": "social",
+      "instruction": "Biên tập bài chia sẻ dưới đây để đăng LinkedIn cá nhân, giọng gần gũi và thực tế như người đi làm kể chuyện. Giữ nguyên mốc 4 năm làm QA, việc từng bỏ sót lỗi ở bản phát hành tháng 9 và 3 bước rà soát của nhóm. Chỉ trả bài đã biên tập.",
+      "input_text": "Có bao giờ bạn tự hỏi vì sao nhiều người làm kiểm thử mãi vẫn giậm chân tại chỗ?\n\nMình từng nghĩ nghề QA chỉ là bấm đi bấm lại cho đủ đầu việc.\n\nNhưng sau 4 năm làm QA, mình nhận ra một sự thật khác.\n\nKiểm thử giỏi không phải là tìm được nhiều lỗi nhất, mà là hiểu sản phẩm đang có rủi ro ở đâu.\n\nVà bản phát hành tháng 9 năm ngoái là cú tát giúp mình tỉnh ra — mình đã bỏ sót một lỗi tính phí vì chỉ chạy đúng bộ kịch bản cũ — hậu quả là cả nhóm phải thức tới 1 giờ sáng vá gấp.\n\nTừ hôm đó, nhóm mình đổi sang 3 bước cố định:\n🚀 Đọc kỹ thay đổi nghiệp vụ trước khi mở môi trường test\n✨ Kiểm tra lại các luồng thanh toán và hoàn tiền ở trường hợp biên\n🔥 Ghi chú rõ rủi ro còn bỏ ngỏ vào biên bản bàn giao\n\nĐó không chỉ là thay đổi quy trình, mà còn là bước ngoặt trong tư duy làm nghề.\n\nCòn bạn thì sao? Bạn đã từng gặp sự cố nào nhớ đời khi release chưa? Chia sẻ bên dưới nhé!",
+      "baseline": "Làm QA được 4 năm, mình mất khá lâu mới bỏ được suy nghĩ làm kiểm thử chỉ là bấm đi bấm lại cho đủ đầu việc.\n\nChuyện khiến mình nhớ nhất là bản phát hành hồi tháng 9 năm ngoái. Đợt đó mình cứ bám đúng bộ kịch bản cũ để chạy, bỏ sót ngay một lỗi tính phí. Hậu quả là tối hôm release, cả nhóm phải thức tới 1 giờ sáng để vá gấp. Từ lần đó mình mới thấm: kiểm thử tốt là nhìn ra sản phẩm đang có rủi ro ở đâu, chứ không phải cố tìm cho được nhiều lỗi nhất.\n\nSau sự cố, nhóm mình thống nhất giữ cố định 3 bước rà soát trước mỗi đợt phát hành:\n1. Đọc kỹ các thay đổi nghiệp vụ trước khi mở môi trường test.\n2. Kiểm tra lại các luồng thanh toán và hoàn tiền ở những trường hợp biên.\n3. Ghi rõ những rủi ro còn bỏ ngỏ vào biên bản bàn giao.\n\nLàm kỹ thêm mấy bước này mất công hơn lúc đầu, nhưng bù lại lúc bấm nút release cả nhóm đỡ hồi hộp hơn hẳn.",
+      "with_skills": "Mình từng nghĩ nghề QA chỉ là bấm đi bấm lại cho đủ đầu việc. Sau 4 năm làm QA, mình mới thấy kiểm thử giỏi không phải là tìm được nhiều lỗi nhất, mà là hiểu sản phẩm đang có rủi ro ở đâu.\n\nBản phát hành tháng 9 năm ngoái là lần làm mình tỉnh ra. Đợt đó mình chỉ chạy đúng bộ kịch bản cũ nên bỏ sót một lỗi tính phí, làm cả nhóm phải thức tới 1 giờ sáng vá gấp.\n\nTừ hôm đó, nhóm mình đổi sang 3 bước cố định:\n1. Đọc kỹ thay đổi nghiệp vụ trước khi mở môi trường test.\n2. Kiểm tra lại các luồng thanh toán và hoàn tiền ở trường hợp biên.\n3. Ghi chú rõ rủi ro còn bỏ ngỏ vào biên bản bàn giao.",
+      "metadata": {
+        "tone": "Thẳng thắn, bỏ văn khuôn AI"
+      }
+    },
+    {
+      "id": "threads-healing-slop",
+      "topic": "Tâm sự công việc (Threads / Facebook)",
+      "profile": "social",
+      "instruction": "Biên tập đoạn chia sẻ dưới đây để đăng Threads cho bạn bè và người cùng ngành đọc, giọng chân thật và bớt sáo rỗng. Giữ nguyên chuyện nghỉ việc ở công ty cũ hồi tháng 5, 2 tháng nghỉ ngơi ở Đà Lạt và nhận xét rằng nghỉ làm không tự động giải quyết hết áp lực tài chính. Chỉ trả bài đã biên tập.",
+      "input_text": "Hồi tháng 5 mình quyết định nghỉ việc ở công ty cũ — một lựa chọn khiến nhiều người bất ngờ — nhưng mình biết đó là lúc cần bắt đầu hành trình tìm kiếm bản ngã và chữa lành tâm hồn sau thời gian dài quá tải. Hai tháng sống chậm ở Đà Lạt giúp mình học cách vỗ về đứa trẻ bên trong và lắng nghe nhịp đập con tim nhiều hơn. Tuy nhiên, mình cũng thấy rất rõ một điều: nghỉ việc không tự động giải quyết hết áp lực tài chính, vì tiền thuê nhà và chi phí sinh hoạt vẫn chạy đều mỗi tháng. Tuy nhiên, mỗi người có một góc nhìn riêng — có người chọn nghỉ ngơi để nạp lại năng lượng, cũng có người thấy bám trụ công việc sẽ an toàn hơn — nên lựa chọn nào cũng đều có mặt đúng của nó. Bạn nghĩ sao về việc tạm nghỉ giữa chừng? Hãy để lại bình luận phía dưới nhé!",
+      "baseline": "Hồi tháng 5 mình nghỉ việc ở công ty cũ, lúc đó nhiều người cũng khá bất ngờ. Thực ra chỉ đơn giản là mình bị quá tải một thời gian dài nên muốn dừng lại nghỉ một nhịp.\n\nMình lên Đà Lạt ở 2 tháng. Đầu óc đúng là dễ thở hơn nhiều khi không phải quay cuồng với công việc, nhưng nói thật là nghỉ làm không tự động giải quyết hết áp lực tài chính. Tiền thuê nhà với chi phí sinh hoạt tháng nào vẫn chạy đều tháng đó.\n\nNghỉ một thời gian giúp mình hồi sức thật, nhưng mình cũng hiểu vì sao nhiều người vẫn chọn bám trụ công việc cho yên tâm. Mỗi lựa chọn đều có cái giá của nó, quan trọng là mình chịu được phần nào thôi.",
+      "with_skills": "Hồi tháng 5 mình quyết định nghỉ việc ở công ty cũ. Chuyện đó làm nhiều người bất ngờ, nhưng lúc ấy mình đã quá tải một thời gian dài nên cần dừng lại.\n\nHai tháng nghỉ ngơi, sống chậm ở Đà Lạt giúp mình hồi lại sức và dễ thở hơn. Có điều mình cũng thấy rất rõ: nghỉ làm không tự động giải quyết hết áp lực tài chính, vì tiền thuê nhà và chi phí sinh hoạt vẫn chạy đều mỗi tháng.",
+      "metadata": {
+        "tone": "Chân thật, bớt sáo ngữ chữa lành"
       }
     }
   ]

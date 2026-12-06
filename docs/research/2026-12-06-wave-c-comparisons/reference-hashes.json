@@ -1,0 +1,13 @@
+{
+  "skill_commit": "ae2fa17e3213f586714dd483d04387a627684fda",
+  "sha256": {
+    "skills/humanizer-vi/SKILL.md": "40b7e13d186f017449d52c1e208f08f38d1942cdd6de0e4cb1f16c6d8bb67719",
+    "skills/humanizer-vi/references/naturalness.md": "ac93a6364f4cfb9c275e3cad745496163c84175424378ed6d376fdfa62e035eb",
+    "skills/humanizer-vi/references/formulaic-prose.md": "2b8c07d80a8284f375fc140679f2208f1d044d0a1470297d1c35c85400815c25",
+    "skills/humanizer-vi/references/preservation-rules.md": "bbd666fe4ef7f93540c3bc7245e6516ce456ebe7a024d1848dc131427f338edb",
+    "skills/humanizer-vi/references/writing-profiles.md": "471c89d2ac99bc9304a6110c9aa798e9c3da24097a5f2d03332ae26f2d3832fd",
+    "skills/humanizer-vi/references/social-writing.md": "3f4531e4746e95a27ed6eb04d69bcc0351b3ecad2584d67bec8436b309f5d27c",
+    "skills/humanizer-vi/references/plain-writing.md": "dc4119093178b3632e5e6bc6377d79a9b9bac6834aa07b1e42b0baf2a589bd7e",
+    "skills/humanizer-vi/references/registers.md": "fd335d7d7333d54dcc3714a49794a42175dfa3bd8a923ef214dbf7f4285cb5f1"
+  }
+}

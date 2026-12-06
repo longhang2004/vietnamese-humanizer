@@ -92,6 +92,15 @@ const CONTEXT_PRESETS: {
     context:
       "Bài đăng ngắn đời thường; giữ nguyên tiểu từ và sắc thái Bắc – Trung – Nam như nhé, nha, nghen, lận, rứa, mô, đấy, vậy đó.",
   },
+  {
+    id: "social_ai_slop",
+    label: "LinkedIn / Threads (gỡ khuôn AI)",
+    profile: "social",
+    channel: "document",
+    register: "preserve",
+    context:
+      "Bài chia sẻ trên LinkedIn, Facebook hoặc Threads; gộp đoạn ngắt vụn broetry, bỏ mở bài tự hỏi/CTA công thức, emoji đầu dòng trang trí, dấu gạch ngang dài xếp lớp, sáo ngữ 'chữa lành' và kết bài 'ba phải', giữ chi tiết và quan điểm gốc.",
+  },
 ];
 
 const MODE_LABELS = {

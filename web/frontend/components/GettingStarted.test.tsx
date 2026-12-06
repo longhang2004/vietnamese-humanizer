@@ -24,6 +24,9 @@ test("offers a usable ChatGPT prompt while the plugin has no public listing", ()
   expect(
     screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
   ).toContain("Bắc – Trung – Nam");
+  expect(
+    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+  ).toContain("chữa lành");
   expect(screen.getByText(/tạo một Project/i)).toBeInTheDocument();
 });
 
@@ -129,4 +132,9 @@ test("selecting Wave A/B scenario presets appends commentary, support, or region
   expect(
     screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
   ).toContain("tiểu từ tình thái và phương ngữ tự nhiên");
+
+  await user.selectOptions(select, "social_ai_slop");
+  expect(
+    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+  ).toContain("broetry");
 });

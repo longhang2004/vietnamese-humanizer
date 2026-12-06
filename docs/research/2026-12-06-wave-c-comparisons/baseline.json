@@ -1,0 +1,14 @@
+{
+  "condition": "baseline-without-vietnamese-skills",
+  "generator": "Antigravity research subagent; inherited session model; exact provider version not exposed",
+  "cases": [
+    {
+      "id": "linkedin-career-slop",
+      "output": "Làm QA được 4 năm, mình mất khá lâu mới bỏ được suy nghĩ làm kiểm thử chỉ là bấm đi bấm lại cho đủ đầu việc.\n\nChuyện khiến mình nhớ nhất là bản phát hành hồi tháng 9 năm ngoái. Đợt đó mình cứ bám đúng bộ kịch bản cũ để chạy, bỏ sót ngay một lỗi tính phí. Hậu quả là tối hôm release, cả nhóm phải thức tới 1 giờ sáng để vá gấp. Từ lần đó mình mới thấm: kiểm thử tốt là nhìn ra sản phẩm đang có rủi ro ở đâu, chứ không phải cố tìm cho được nhiều lỗi nhất.\n\nSau sự cố, nhóm mình thống nhất giữ cố định 3 bước rà soát trước mỗi đợt phát hành:\n1. Đọc kỹ các thay đổi nghiệp vụ trước khi mở môi trường test.\n2. Kiểm tra lại các luồng thanh toán và hoàn tiền ở những trường hợp biên.\n3. Ghi rõ những rủi ro còn bỏ ngỏ vào biên bản bàn giao.\n\nLàm kỹ thêm mấy bước này mất công hơn lúc đầu, nhưng bù lại lúc bấm nút release cả nhóm đỡ hồi hộp hơn hẳn."
+    },
+    {
+      "id": "threads-healing-slop",
+      "output": "Hồi tháng 5 mình nghỉ việc ở công ty cũ, lúc đó nhiều người cũng khá bất ngờ. Thực ra chỉ đơn giản là mình bị quá tải một thời gian dài nên muốn dừng lại nghỉ một nhịp.\n\nMình lên Đà Lạt ở 2 tháng. Đầu óc đúng là dễ thở hơn nhiều khi không phải quay cuồng với công việc, nhưng nói thật là nghỉ làm không tự động giải quyết hết áp lực tài chính. Tiền thuê nhà với chi phí sinh hoạt tháng nào vẫn chạy đều tháng đó.\n\nNghỉ một thời gian giúp mình hồi sức thật, nhưng mình cũng hiểu vì sao nhiều người vẫn chọn bám trụ công việc cho yên tâm. Mỗi lựa chọn đều có cái giá của nó, quan trọng là mình chịu được phần nào thôi."
+    }
+  ]
+}

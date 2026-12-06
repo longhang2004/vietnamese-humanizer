@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-12-06",
+  "source_commit": "ae2fa17e3213f586714dd483d04387a627684fda",
+  "task": "Vietnamese editing from fictional Wave C social AI-slop supplied drafts",
+  "cases": [
+    {
+      "id": "linkedin-career-slop",
+      "topic": "Bài chia sẻ nghề nghiệp (LinkedIn)",
+      "tone": "Thẳng thắn, bỏ văn khuôn AI",
+      "profile": "social",
+      "prompt": "Biên tập bài chia sẻ dưới đây để đăng LinkedIn cá nhân, giọng gần gũi và thực tế như người đi làm kể chuyện. Giữ nguyên mốc 4 năm làm QA, việc từng bỏ sót lỗi ở bản phát hành tháng 9 và 3 bước rà soát của nhóm. Chỉ trả bài đã biên tập.",
+      "input": "Có bao giờ bạn tự hỏi vì sao nhiều người làm kiểm thử mãi vẫn giậm chân tại chỗ?\n\nMình từng nghĩ nghề QA chỉ là bấm đi bấm lại cho đủ đầu việc.\n\nNhưng sau 4 năm làm QA, mình nhận ra một sự thật khác.\n\nKiểm thử giỏi không phải là tìm được nhiều lỗi nhất, mà là hiểu sản phẩm đang có rủi ro ở đâu.\n\nVà bản phát hành tháng 9 năm ngoái là cú tát giúp mình tỉnh ra — mình đã bỏ sót một lỗi tính phí vì chỉ chạy đúng bộ kịch bản cũ — hậu quả là cả nhóm phải thức tới 1 giờ sáng vá gấp.\n\nTừ hôm đó, nhóm mình đổi sang 3 bước cố định:\n🚀 Đọc kỹ thay đổi nghiệp vụ trước khi mở môi trường test\n✨ Kiểm tra lại các luồng thanh toán và hoàn tiền ở trường hợp biên\n🔥 Ghi chú rõ rủi ro còn bỏ ngỏ vào biên bản bàn giao\n\nĐó không chỉ là thay đổi quy trình, mà còn là bước ngoặt trong tư duy làm nghề.\n\nCòn bạn thì sao? Bạn đã từng gặp sự cố nào nhớ đời khi release chưa? Chia sẻ bên dưới nhé!"
+    },
+    {
+      "id": "threads-healing-slop",
+      "topic": "Tâm sự công việc (Threads / Facebook)",
+      "tone": "Chân thật, bớt sáo ngữ chữa lành",
+      "profile": "social",
+      "prompt": "Biên tập đoạn chia sẻ dưới đây để đăng Threads cho bạn bè và người cùng ngành đọc, giọng chân thật và bớt sáo rỗng. Giữ nguyên chuyện nghỉ việc ở công ty cũ hồi tháng 5, 2 tháng nghỉ ngơi ở Đà Lạt và nhận xét rằng nghỉ làm không tự động giải quyết hết áp lực tài chính. Chỉ trả bài đã biên tập.",
+      "input": "Hồi tháng 5 mình quyết định nghỉ việc ở công ty cũ — một lựa chọn khiến nhiều người bất ngờ — nhưng mình biết đó là lúc cần bắt đầu hành trình tìm kiếm bản ngã và chữa lành tâm hồn sau thời gian dài quá tải. Hai tháng sống chậm ở Đà Lạt giúp mình học cách vỗ về đứa trẻ bên trong và lắng nghe nhịp đập con tim nhiều hơn. Tuy nhiên, mình cũng thấy rất rõ một điều: nghỉ việc không tự động giải quyết hết áp lực tài chính, vì tiền thuê nhà và chi phí sinh hoạt vẫn chạy đều mỗi tháng. Tuy nhiên, mỗi người có một góc nhìn riêng — có người chọn nghỉ ngơi để nạp lại năng lượng, cũng có người thấy bám trụ công việc sẽ an toàn hơn — nên lựa chọn nào cũng đều có mặt đúng của nó. Bạn nghĩ sao về việc tạm nghỉ giữa chừng? Hãy để lại bình luận phía dưới nhé!"
+    }
+  ]
+}

@@ -46,6 +46,11 @@ export const starterScenarios = [
     label: "Bài đời thường giữ sắc thái Bắc – Trung – Nam",
     note: "Ngữ cảnh: Bài đăng ngắn đời thường; giữ nguyên tiểu từ tình thái và phương ngữ tự nhiên (nhé, nha, nghen, lận, rứa, mô, chi, đấy, cơ mà, vậy đó), chỉ gọt câu thừa.",
   },
+  {
+    id: "social_ai_slop",
+    label: "Bài LinkedIn / Facebook / Threads (gỡ khuôn AI)",
+    note: "Ngữ cảnh: Bài chia sẻ cá nhân trên LinkedIn, Facebook hoặc Threads; gộp các đoạn ngắt vụn mỗi câu một dòng (broetry), bỏ mở bài tự hỏi / kêu gọi bình luận công thức, emoji đầu dòng trang trí, dấu gạch ngang dài xếp lớp, sáo ngữ 'chữa lành' và kết bài 'ba phải', giữ đúng chi tiết và quan điểm gốc.",
+  },
 ] as const;
 
 export type StarterScenarioId = (typeof starterScenarios)[number]["id"];

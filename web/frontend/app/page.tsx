@@ -38,7 +38,7 @@ export default function HomePage() {
             <InstallCommand variant="hero" label="Cài nhanh cho AI agent" />
           </div>
           <p className="home-facts hero-stagger" style={stagger(4)}>
-            4 skill chuyên biệt · 57 quy tắc soát · 103 ví dụ có rà bảo toàn
+            4 skill chuyên biệt · 63 quy tắc soát · 103 ví dụ · 211 ca kiểm thử
           </p>
         </div>
 
@@ -63,8 +63,8 @@ export default function HomePage() {
           </SpotlightCard>
           <div className="proof-end">
             <p>
-              10 chủ đề đối chiếu từ email công việc, review, CSKH đến bài đời
-              thường giữ giọng vùng miền.
+              12 chủ đề đối chiếu từ email công việc, review, CSKH, giữ giọng
+              vùng miền đến bài mạng xã hội gỡ khuôn AI.
             </p>
             <Link href="/examples" className="text-link action-link">
               Xem đầy đủ ví dụ và bản ghi{" "}
@@ -104,7 +104,7 @@ export default function HomePage() {
             <div>
               <h3>Trên web</h3>
               <p>
-                Dán văn bản để soát tức thì 57 quy tắc, xem vị trí lỗi và thử
+                Dán văn bản để soát tức thì 63 quy tắc, xem vị trí lỗi và thử
                 viết lại theo ngữ cảnh.
               </p>
             </div>
@@ -177,11 +177,11 @@ export default function HomePage() {
           <details>
             <summary>Hai bản ví dụ được tạo ra sao?</summary>
             <p>
-              Dự án ghi nhận hai đợt chạy subagent độc lập trên cùng đề bài (6
-              đề bài ngày 04/11/2026 và 4 đề bài bổ sung ngày 04/12/2026). Một
-              lượt chỉ đọc đề bài; lượt kia đọc thêm bộ hướng dẫn tiếng Việt.
-              Bạn có thể đọc nguyên văn cả hai kết quả cùng đề bài và bản ghi
-              trên GitHub.
+              Dự án ghi nhận ba đợt chạy subagent độc lập trên cùng đề bài (6 đề
+              bài ngày 04/11/2026, 4 đề bài ngày 04/12/2026 và 2 đề bài gỡ khuôn
+              AI mạng xã hội ngày 06/12/2026). Một lượt chỉ đọc đề bài; lượt kia
+              đọc thêm bộ hướng dẫn tiếng Việt. Bạn có thể đọc nguyên văn cả hai
+              kết quả cùng đề bài và bản ghi trên GitHub.
             </p>
           </details>
           <details>

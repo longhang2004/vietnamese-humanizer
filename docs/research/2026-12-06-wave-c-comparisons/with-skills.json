@@ -1,0 +1,25 @@
+{
+  "condition": "with-vietnamese-skills",
+  "generator": "Antigravity research subagent; inherited session model; exact provider version not exposed",
+  "skill_commit": "ae2fa17e3213f586714dd483d04387a627684fda",
+  "references_read": [
+    "skills/humanizer-vi/SKILL.md",
+    "skills/humanizer-vi/references/naturalness.md",
+    "skills/humanizer-vi/references/formulaic-prose.md",
+    "skills/humanizer-vi/references/preservation-rules.md",
+    "skills/humanizer-vi/references/writing-profiles.md",
+    "skills/humanizer-vi/references/social-writing.md",
+    "skills/humanizer-vi/references/plain-writing.md",
+    "skills/humanizer-vi/references/registers.md"
+  ],
+  "cases": [
+    {
+      "id": "linkedin-career-slop",
+      "output": "Mình từng nghĩ nghề QA chỉ là bấm đi bấm lại cho đủ đầu việc. Sau 4 năm làm QA, mình mới thấy kiểm thử giỏi không phải là tìm được nhiều lỗi nhất, mà là hiểu sản phẩm đang có rủi ro ở đâu.\n\nBản phát hành tháng 9 năm ngoái là lần làm mình tỉnh ra. Đợt đó mình chỉ chạy đúng bộ kịch bản cũ nên bỏ sót một lỗi tính phí, làm cả nhóm phải thức tới 1 giờ sáng vá gấp.\n\nTừ hôm đó, nhóm mình đổi sang 3 bước cố định:\n1. Đọc kỹ thay đổi nghiệp vụ trước khi mở môi trường test.\n2. Kiểm tra lại các luồng thanh toán và hoàn tiền ở trường hợp biên.\n3. Ghi chú rõ rủi ro còn bỏ ngỏ vào biên bản bàn giao."
+    },
+    {
+      "id": "threads-healing-slop",
+      "output": "Hồi tháng 5 mình quyết định nghỉ việc ở công ty cũ. Chuyện đó làm nhiều người bất ngờ, nhưng lúc ấy mình đã quá tải một thời gian dài nên cần dừng lại.\n\nHai tháng nghỉ ngơi, sống chậm ở Đà Lạt giúp mình hồi lại sức và dễ thở hơn. Có điều mình cũng thấy rất rõ: nghỉ làm không tự động giải quyết hết áp lực tài chính, vì tiền thuê nhà và chi phí sinh hoạt vẫn chạy đều mỗi tháng."
+    }
+  ]
+}

@@ -120,3 +120,18 @@ test("quick samples and protected terms pass optional protectedTerms array to on
     ["nghen", "lận", "vậy đó"],
   );
 });
+
+test("Wave C quick sample loads AI-slop LinkedIn/Threads draft into the editor", async () => {
+  const user = userEvent.setup();
+  render(<Editor skills={[]} onLint={() => undefined} loading={false} />);
+
+  await user.click(screen.getByText("Mẫu thử & từ cần giữ (tùy chọn)"));
+  await user.click(
+    screen.getByRole("button", { name: "Bài mạng xã hội (khuôn AI)" }),
+  );
+  const textarea = screen.getByLabelText(
+    "Văn bản cần soát",
+  ) as HTMLTextAreaElement;
+  expect(textarea.value).toContain("Có bao giờ bạn tự hỏi");
+  expect(textarea.value).toContain("vỗ về đứa trẻ bên trong");
+});

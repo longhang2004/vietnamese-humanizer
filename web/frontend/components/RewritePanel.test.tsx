@@ -358,3 +358,40 @@ test("supports Wave A/B presets and forwards protectedTerms into style.protected
     }),
   );
 });
+
+test("supports Wave C social AI-slop preset", async () => {
+  const user = userEvent.setup();
+  vi.mocked(rewriteText).mockResolvedValue({
+    rewrite: "Sau hai tháng nghỉ ở Đà Lạt, mình thấy dễ thở hơn.",
+    output_mode: "clean_rewrite",
+    comments: [],
+    review_status: "unreviewed",
+    disclaimer: "Cần duyệt",
+  });
+
+  render(
+    <RewritePanel originalText="Có bao giờ bạn tự hỏi vì sao mình kiệt sức?" />,
+  );
+  await user.click(screen.getByText("Chọn giọng và ngữ cảnh (tùy chọn)"));
+  await user.click(
+    screen.getByRole("button", { name: "LinkedIn / Threads (gỡ khuôn AI)" }),
+  );
+  expect(screen.getByLabelText("Loại bài viết")).toHaveValue("social");
+  expect(screen.getByLabelText("Kênh sử dụng")).toHaveValue("document");
+
+  await user.click(
+    screen.getByRole("button", { name: /Viết lại bằng Gemini/i }),
+  );
+  expect(rewriteText).toHaveBeenCalledWith(
+    "Có bao giờ bạn tự hỏi vì sao mình kiệt sức?",
+    "humanizer-vi",
+    undefined,
+    expect.objectContaining({
+      context: expect.stringContaining("broetry"),
+      style: expect.objectContaining({
+        profile: "social",
+        channel: "document",
+      }),
+    }),
+  );
+});
