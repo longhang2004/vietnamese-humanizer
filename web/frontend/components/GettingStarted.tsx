@@ -75,11 +75,8 @@ export function GettingStarted() {
     <div className={styles.page}>
       <header className={`page-heading ${styles.header}`}>
         <div>
-          <h1>Lôi bộ này vào chatbot bạn hay dùng</h1>
-          <p>
-            Chọn chatbot đang mở để tải gói skill hoặc chép yêu cầu mẫu — khỏi
-            mất công ngồi dặn lại từ đầu.
-          </p>
+          <h1>Dùng trong chatbot bạn đang mở</h1>
+          <p>Chọn nền tảng để tải gói ZIP hoặc copy sẵn đoạn prompt mẫu.</p>
         </div>
         <Link href="/check" className="text-link action-link">
           Soát văn bản trên web
@@ -148,9 +145,9 @@ export function GettingStarted() {
             {download && (
               <div className={styles.nativeSetup}>
                 <p>
-                  Tài khoản có mục Skills thì tải ZIP về nạp cho gọn. Chưa thấy
-                  mục đó cũng không sao, chép yêu cầu mẫu bên dưới dán thẳng vào
-                  chat vẫn chạy ngon.
+                  Tài khoản nào có mục Skills thì tải gói ZIP nạp thẳng vào.
+                  Chưa có cũng không sao, dùng đoạn prompt mẫu bên dưới vẫn
+                  được.
                 </p>
                 <a href={download.href} download className="button-primary">
                   <span>Tải skill “{skill.title}”</span>
@@ -205,18 +202,18 @@ export function GettingStarted() {
                   </a>
                 ) : (
                   <p>
-                    Plugin chưa lên kệ công khai, nhưng bạn vẫn dùng khỏe: sao
-                    chép yêu cầu mẫu dán vào cuộc trò chuyện mới, hoặc tạo một
-                    Project rồi dán yêu cầu mẫu vào phần hướng dẫn và đính kèm
-                    huong-dan-tieng-viet.md để dùng lại mãi.
+                    Chưa có plugin công khai trên ChatGPT. Bạn copy yêu cầu mẫu
+                    dán vào khung chat mới, hoặc tạo một Project, dán yêu cầu
+                    mẫu vào phần hướng dẫn rồi đính kèm huong-dan-tieng-viet.md
+                    để lần sau khỏi dán lại.
                   </p>
                 )}
               </div>
             )}
             {platformId === "other" && (
               <p className={styles.platformSetup}>
-                Sao chép yêu cầu mẫu rồi thả thẳng vào cuộc trò chuyện mới trong
-                chatbot nào bạn thích.
+                Copy yêu cầu mẫu rồi dán thẳng vào cuộc trò chuyện mới trong
+                chatbot bạn đang dùng.
               </p>
             )}
             {platform.url && (
@@ -234,9 +231,9 @@ export function GettingStarted() {
 
           <section className={styles.prompt} aria-labelledby="starter-try">
             <div className={styles.promptHeading}>
-              <h2 id="starter-try">Thả đoạn cần sửa vào đây rồi gửi</h2>
+              <h2 id="starter-try">Đoạn prompt mẫu</h2>
               <p>
-                Chép nguyên khung bên dưới dán sang chatbot, xong thay chỗ trong
+                Copy nguyên đoạn dưới đây dán vào chatbot, nhớ thay phần trong
                 ngoặc vuông bằng bài của bạn.
               </p>
             </div>
@@ -250,10 +247,10 @@ export function GettingStarted() {
 
       <div className={styles.support}>
         <section className={styles.fullGuide} aria-labelledby="starter-guide">
-          <h2 id="starter-guide">Tệp hướng dẫn trọn bộ để đính kèm</h2>
+          <h2 id="starter-guide">Bản hướng dẫn đầy đủ để đính kèm</h2>
           <p>
-            Chatbot nào cho gửi tệp thì đính kèm luôn bản này cho nó khỏi quên
-            bài. Nhớ dặn rõ bạn muốn dùng skill nào.
+            Chatbot nào cho gửi tệp thì đính kèm luôn bản này. Ghi thêm tên
+            skill bạn muốn dùng lúc gửi bài.
           </p>
           <a
             href="/downloads/huong-dan-tieng-viet.md"
@@ -265,7 +262,7 @@ export function GettingStarted() {
         </section>
 
         <details className={styles.references}>
-          <summary>Tài liệu chính chủ của từng chatbot</summary>
+          <summary>Xem thêm tài liệu của từng nền tảng</summary>
           <p>
             Các bước được đối chiếu ngày {docsCheckedOn}. Tên mục và quyền sử
             dụng có thể khác tùy tài khoản hoặc phiên bản.

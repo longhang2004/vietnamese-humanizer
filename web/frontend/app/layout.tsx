@@ -11,9 +11,9 @@ const siteUrl =
   "https://vietnamese-humanizer-g1o9.vercel.app";
 
 const siteTitle =
-  "Vietnamese Writing Skills — Chữa bệnh văn dịch, giữ giọng người thật";
+  "Vietnamese Writing Skills | Sửa câu tiếng Việt nghe đỡ như AI";
 const siteDescription =
-  "Bắt bài câu dịch sáo, văn mẫu AI và lỗi tiếng Việt mà không ép bạn viết như thông cáo báo chí. Soát ngay trên web hoặc gắn vào chatbot.";
+  "Bộ quy tắc bắt câu dịch sát tiếng Anh, văn mẫu AI và lỗi tiếng Việt. Dùng luôn trên web hoặc gắn vào chatbot.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 675,
-        alt: "Vietnamese Writing Skills. Chữa văn sáo. Giữ nguyên nết viết.",
+        alt: "Vietnamese Writing Skills. Sửa câu tiếng Việt nghe đỡ như AI.",
       },
     ],
   },

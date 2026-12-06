@@ -6,7 +6,7 @@ import { REPOSITORY_URL } from "../../lib/repository";
 export const metadata: Metadata = {
   title: "Về dự án",
   description:
-    "Bên trong Vietnamese Writing Skills có gì, lấy nguồn từ đâu, và giới hạn của bộ công cụ tiếng Việt mã nguồn mở này.",
+    "Bên trong Vietnamese Writing Skills có gì, nguồn quy tắc lấy từ đâu, và những giới hạn hiện tại.",
   alternates: { canonical: "/about" },
 };
 
@@ -14,7 +14,7 @@ export default function AboutPage() {
   return (
     <ReadingLayout
       title="Vietnamese Writing Skills"
-      introduction="Bộ đồ nghề mã nguồn mở giúp tiếng Việt bớt sáo, bớt dịch sát mà không tẩy trắng giọng người viết."
+      introduction="Bộ công cụ mã nguồn mở soát lỗi tiếng Việt, câu dịch sát và khuôn văn AI mà vẫn giữ lại giọng riêng của người viết."
       contentsLabel="Mục lục về dự án"
       contents={[
         { href: "#purpose", label: "Cách biên tập" },
@@ -24,46 +24,45 @@ export default function AboutPage() {
       ]}
     >
       <section id="purpose">
-        <h2>Viết cho sếp khác viết cho bạn nhậu</h2>
+        <h2>Viết cho sếp khác viết cho bạn bè</h2>
         <p>
-          Một email báo cáo tiến độ không thể dùng chung nhịp với một status
-          than trời mưa cuối tuần. Bộ hướng dẫn nhìn người đọc và hoàn cảnh
-          trước khi đụng vào câu chữ.
+          Một email báo cáo tiến độ không thể dùng chung nhịp với một dòng tâm
+          sự cuối tuần. Bộ hướng dẫn xét người đọc và ngữ cảnh trước rồi mới
+          chọn chỗ nào đáng sửa.
         </p>
         <p>
-          Câu nào đã xuôi tai thì giữ nguyên — khỏi sửa cho có việc. Chỗ nào cần
-          gọt thì số liệu, xưng hô, lập trường lẫn mức chắc chắn của tác giả vẫn
-          nằm nguyên ở đó.
+          Câu nào đã tự nhiên thì giữ nguyên. Chỗ nào cần gọt thì dữ kiện, xưng
+          hô, lập trường và mức chắc chắn của tác giả vẫn phải giữ đúng.
         </p>
       </section>
       <section id="coverage">
         <h2>Bên trong có gì, và không làm gì</h2>
         <p>
-          Trình soát web bắt lỗi bằng quy tắc cứng. Bộ skill dặn AI cách biên
-          tập cả đoạn. Phần viết lại bằng Gemini hay góp mẫu chỉ hiện khi cấu
-          hình dịch vụ bật sẵn.
+          Trình soát web rà văn bản theo quy tắc cố định. Bộ skill hướng dẫn AI
+          cách biên tập cả đoạn. Tính năng viết lại và góp mẫu chỉ bật khi cấu
+          hình dịch vụ cho phép.
         </p>
         <p>
           Hệ thống hiện có 4 skill, 63 quy tắc, 103 ví dụ và 211 ca kiểm thử
-          biên tập, chia theo sáu ngữ cảnh: phổ thông, công việc, kỹ thuật, hành
+          biên tập, chia cho sáu ngữ cảnh: phổ thông, công việc, kỹ thuật, hành
           chính, mạng xã hội và marketing.
         </p>
         <p>
-          Công cụ chỉ soi câu chữ — tuyệt đối không chơi trò “chấm % AI”, đoán
-          ai gõ phím hay kết tội gian lận.
+          Công cụ chỉ kiểm tra câu chữ, không chấm phần trăm AI, không đoán ai
+          viết và không kết luận gian lận.
         </p>
       </section>
       <section id="evidence">
-        <h2>Nguồn đâu ra, đã kiểm tới mức nào?</h2>
+        <h2>Nguồn quy tắc và giới hạn</h2>
         <p>
-          Bộ quy tắc bám vào văn bản tiếng Việt có nguồn, tài liệu chính thức và
-          kinh nghiệm biên tập thực tế. Dự án tự viết ca thử và ghi rõ từng chi
-          tiết bắt buộc phải giữ lại sau khi sửa.
+          Bộ quy tắc tham khảo các bài viết tiếng Việt có nguồn, tài liệu chính
+          thức và quy ước biên tập thực tế. Dự án tự soạn ca thử và ghi rõ những
+          chi tiết nào không được phép mất đi sau khi sửa.
         </p>
         <p>
-          <Link href="/examples">Trang ví dụ</Link> đăng nguyên văn đầu ra của
-          AI kèm bản ghi để đối chiếu; bộ ca kiểm thử hiện chưa có thang điểm
-          độc lập do người bản ngữ chấm chéo.
+          <Link href="/examples">Trang ví dụ</Link> đăng nguyên văn kết quả AI
+          kèm bản ghi để đối chiếu; bộ ca kiểm thử hiện chưa có điểm chuẩn độc
+          lập do người bản ngữ chấm chéo.
         </p>
         <p>
           Đọc thêm{" "}
@@ -72,7 +71,7 @@ export default function AboutPage() {
           </a>
           ,{" "}
           <a href={REPOSITORY_URL + "/blob/main/docs/limitations.md"}>
-            những chỗ công cụ chịu thua
+            giới hạn của công cụ
           </a>{" "}
           và <a href={REPOSITORY_URL + "/releases"}>các bản phát hành</a> trên
           GitHub.
@@ -81,9 +80,9 @@ export default function AboutPage() {
       <section id="contribute">
         <h2>Một câu nên giữ nguyên cũng đáng đem góp</h2>
         <p>
-          Bị công cụ bắt nhầm hay thấy gợi ý nghe hơi nhựa? Cứ gửi một đoạn
-          ngắn, nói rõ bạn viết cho ai và vì sao câu đó nên giữ. Nhớ xóa thông
-          tin riêng tư trước khi đăng.
+          Gặp chỗ công cụ bắt nhầm hoặc gợi ý chưa hợp? Gửi một đoạn ngắn kèm
+          ngữ cảnh bạn viết cho ai và vì sao câu đó nên giữ nguyên. Nhớ bỏ thông
+          tin riêng tư trước khi chia sẻ.
         </p>
         <p>
           Mã nguồn mở phát hành theo{" "}

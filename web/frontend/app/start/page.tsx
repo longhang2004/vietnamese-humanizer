@@ -5,7 +5,7 @@ import { InstallCommand } from "../../components/InstallCommand";
 export const metadata: Metadata = {
   title: "Dùng trong chatbot",
   description:
-    "Gắn bộ biên tập tiếng Việt vào ChatGPT, Claude, Gemini hay chatbot nào bạn đang mở. Tải gói ZIP hoặc chép sẵn yêu cầu mẫu.",
+    "Cách mang bộ skill biên tập tiếng Việt vào ChatGPT, Claude, Gemini hoặc chatbot khác. Có gói ZIP lẫn prompt mẫu.",
   alternates: { canonical: "/start" },
 };
 
@@ -15,10 +15,10 @@ export default function StartPage() {
       <GettingStarted />
       <section className="start-cli-band" aria-labelledby="start-cli-title">
         <div className="start-cli-copy">
-          <h2 id="start-cli-title">Đang xài AI agent trên terminal?</h2>
+          <h2 id="start-cli-title">Dùng trong AI agent trên máy?</h2>
           <p>
-            Cài thẳng vào Cursor, Claude Code, Codex, Antigravity hay Windsurf
-            bằng đúng một dòng <code>npx skills</code>, khỏi phải copy-paste.
+            Cài vào Cursor, Claude Code, Codex, Antigravity hoặc Windsurf bằng
+            một dòng <code>npx skills</code>.
           </p>
         </div>
         <InstallCommand allowSkillSelect />

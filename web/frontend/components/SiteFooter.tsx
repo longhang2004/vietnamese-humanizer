@@ -8,8 +8,8 @@ export function SiteFooter() {
         <div className="footer-brand">
           <h2>Vietnamese Writing Skills</h2>
           <p>
-            Soát văn sáo trên web. Gắn bộ skill vào chatbot hoặc AI agent cho nó
-            viết bớt nhựa.
+            Công cụ mã nguồn mở soát câu sáo và câu dịch sát tiếng Việt. Không
+            bắt đăng nhập.
           </p>
         </div>
         <div>

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { starterSkills } from "../lib/onboarding";
 import { InstallCommand } from "./InstallCommand";
-import { SpotlightCard } from "./SpotlightCard";
 
 interface SkillSpecimen {
   before: string;
@@ -16,27 +15,27 @@ const SPECIMENS: Record<string, SkillSpecimen> = {
     before:
       "Trong bài viết này, chúng ta sẽ cùng tìm hiểu cách bộ nhớ đệm giảm số lần đọc lại cùng một dữ liệu.",
     after: "Bộ nhớ đệm giảm số lần ứng dụng phải đọc lại cùng một dữ liệu.",
-    note: "Cắt phăng câu mở bài kiểu giáo án mẫu, giữ nguyên ý kỹ thuật.",
+    note: "Bỏ câu mở bài kiểu giáo án, đi thẳng vào việc bộ nhớ đệm làm gì.",
   },
   "translationese-cleaner-vi": {
     before:
       "Tính năng mới cho phép người dùng xuất báo cáo một cách nhanh chóng.",
     after: "Người dùng có thể xuất báo cáo nhanh nhờ tính năng mới.",
-    note: "Bỏ kiểu đồ vật tự “cho phép” con người và gọt cụm dịch sát “một cách + tính từ”.",
+    note: "Bỏ kiểu đồ vật tự “cho phép” con người và cụm “một cách nhanh chóng”.",
   },
   "grammar-checker-vi": {
     before:
       "Số liệu quý 3 cho thấy tỷ lệ lỗi giảm mạnh ,tuy nhiên cần rà thêm dữ liệu đầu vào .",
     after:
       "Số liệu quý 3 cho thấy tỷ lệ lỗi giảm mạnh; tuy nhiên, cần rà thêm dữ liệu đầu vào.",
-    note: "Kéo dấu phẩy, dấu chấm về đúng chỗ và ngắt mệnh đề cho đỡ hụt hơi.",
+    note: "Đặt lại dấu phẩy, dấu chấm cho đúng chỗ và ngắt câu cho dễ đọc.",
   },
   "style-guide-vi": {
     before:
       "Mình hỗ trợ bạn cập nhật cấu hình. Khi gặp lỗi, quý khách gửi ảnh chụp màn hình giúp tôi nhé.",
     after:
       "Tôi hỗ trợ bạn cập nhật cấu hình. Khi gặp lỗi, bạn gửi ảnh chụp màn hình giúp tôi.",
-    note: "Chốt lại đúng một cặp xưng hô “tôi – bạn”, khỏi cảnh đầu câu gọi bạn, cuối câu gọi quý khách.",
+    note: "Đầu câu gọi bạn mà cuối câu gọi quý khách thì hơi lạ, chốt lại một kiểu thôi.",
   },
 };
 
@@ -66,7 +65,7 @@ export function SkillShowcase() {
         })}
       </div>
 
-      <SpotlightCard className="skill-stage">
+      <div className="skill-stage">
         <div key={active.id} className="skill-stage-body panel-swap">
           <div className="skill-stage-head">
             <div>
@@ -97,7 +96,7 @@ export function SkillShowcase() {
             />
           </div>
         </div>
-      </SpotlightCard>
+      </div>
     </div>
   );
 }

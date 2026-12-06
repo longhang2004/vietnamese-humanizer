@@ -33,8 +33,8 @@ function ContributionContent() {
         <div>
           <h1>Góp mẫu văn bản</h1>
           <p>
-            Ném vào đây đoạn gốc lẫn bản bạn thấy ổn hơn. Nhóm duy trì sẽ đọc
-            lại trước khi thêm vào bộ dữ liệu chung.
+            Gửi vào đây đoạn gốc lẫn bản bạn thấy ổn hơn. Nhóm duy trì sẽ đọc
+            trước khi thêm vào bộ dữ liệu chung.
           </p>
         </div>
       </header>
@@ -50,7 +50,7 @@ function ContributionContent() {
         <ContributeForm skills={skills} />
       ) : (
         <p className={styles.notice}>
-          Phần gửi mẫu hiện chưa mở. Bạn vẫn có thể ném ví dụ hoặc ca bắt nhầm
+          Phần gửi mẫu hiện chưa mở. Bạn vẫn có thể gửi ví dụ hoặc ca bắt nhầm
           sang{" "}
           <a
             className="text-link"

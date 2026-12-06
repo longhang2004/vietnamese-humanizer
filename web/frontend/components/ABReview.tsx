@@ -549,8 +549,8 @@ function ReviewEntryContent() {
       <div>
         <h2 id="review-entry-title">Bạn nghiêng về bản nào?</h2>
         <p>
-          Hai bản chỉ gắn nhãn A và B cho công bằng. Đọc thử rồi chấm xem bản
-          nào hợp đề hơn — hoặc cho hòa luôn cũng được.
+          Hai bản chỉ gắn nhãn A và B cho công bằng. Đọc thử rồi chọn bản hợp đề
+          hơn, hoặc cho hòa nếu thấy ngang nhau.
         </p>
       </div>
       <Link className="button-secondary" href="/review">

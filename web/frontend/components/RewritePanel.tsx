@@ -20,13 +20,12 @@ const DEFAULT_STYLE: RewriteStyle = {
 
 const PROFILE_HINTS: Record<RewriteStyle["profile"], string> = {
   preserve: "Giữ nguyên thể loại lẫn giọng cũ; chỗ nào ổn thì khỏi đụng.",
-  plain:
-    "Làm rõ mạch ý để người đọc hiểu liền một lèo, vẫn giữ nết viết riêng.",
-  business: "Chốt thẳng việc cần làm, ai ôm và hạn chót — bỏ phần rào đón.",
+  plain: "Làm rõ mạch ý để người đọc hiểu liền một lèo, vẫn giữ giọng riêng.",
+  business: "Chốt thẳng việc cần làm, ai nhận và hạn chót, bỏ phần rào đón.",
   technical: "Giữ nguyên điều kiện, thuật ngữ, code và đúng thứ tự thao tác.",
   administrative:
     "Sửa cho sáng ý nhưng vẫn giữ đúng thể thức, thẩm quyền và mẫu văn bản.",
-  social: "Giữ giọng cá nhân, nhịp kể và kiểu nói hợp gu cộng đồng.",
+  social: "Giữ giọng cá nhân, nhịp kể và kiểu nói hợp cộng đồng.",
   marketing: "Nói rõ món cần bán, lợi ích có căn cứ và điều kiện đi kèm.",
 };
 
@@ -247,10 +246,10 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
     <section className={styles.rewrite} aria-labelledby="rewrite-title">
       <div className={styles.toolbar}>
         <div>
-          <h2 id="rewrite-title">Nhờ AI viết lại cho đỡ sáo</h2>
+          <h2 id="rewrite-title">Thử nhờ AI viết lại</h2>
           <p className={styles.rewriteIntro}>
-            Đề xuất lại câu chữ theo đúng người đọc và hoàn cảnh. AI hay nổi
-            hứng thêm mắm dặm muối nên nhớ đọc lại trước khi dùng.
+            Gợi ý cách diễn đạt lại theo người đọc và ngữ cảnh. Nhớ đọc kỹ trước
+            khi copy, AI thỉnh thoảng vẫn tự bịa thêm chữ.
           </p>
         </div>
         <button
@@ -455,8 +454,8 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
               }
             />
             <span>
-              Cho phép gọt bớt lời khen có cánh và câu đồng cảm tổng đài. Giọng
-              sẽ bớt kịch tính hơn, còn số liệu với cam kết vẫn giữ nguyên.
+              Cho phép bỏ bớt lời khen sáo và câu đồng cảm kiểu tổng đài. Giọng
+              sẽ gọn hơn, còn số liệu với cam kết giữ nguyên.
             </span>
           </label>
         </div>

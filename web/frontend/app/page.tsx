@@ -1,75 +1,92 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ComparisonExplorer } from "../components/ComparisonExplorer";
 import { Icon } from "../components/Icon";
 import { InstallCommand } from "../components/InstallCommand";
 import { SkillShowcase } from "../components/SkillShowcase";
-import { SpotlightCard } from "../components/SpotlightCard";
 import comparisons from "../content/comparisons.json";
 import { REPOSITORY_URL } from "../lib/repository";
-
-function stagger(step: number): CSSProperties {
-  return { "--stagger": step } as CSSProperties;
-}
 
 export default function HomePage() {
   return (
     <>
       <section className="home-stage" aria-labelledby="home-title">
-        <div className="home-hero">
-          <h1 id="home-title" className="hero-stagger" style={stagger(0)}>
-            Chữa văn sáo.
-            <br />
-            <span>Giữ nguyên nết viết.</span>
-          </h1>
-          <p className="home-lead hero-stagger" style={stagger(1)}>
-            Bắt mấy câu nghe như Google Dịch đội lốt thông cáo báo chí, gọt cho
-            ra tiếng Việt người thật nói — trên web, trong chatbot hay ngay
-            trong AI agent.
-          </p>
-          <div className="home-actions hero-stagger" style={stagger(2)}>
-            <Link href="/check" className="button-primary">
-              Soát văn bản <Icon name="arrow" width="18" height="18" />
-            </Link>
-            <Link href="/start" className="button-secondary">
-              Dùng trong chatbot
-            </Link>
+        <div className="home-hero-grid">
+          <div className="home-hero">
+            <h1 id="home-title">
+              Sửa mấy câu tiếng Việt nghe y như AI mới tập nói
+            </h1>
+            <p className="home-lead">
+              Ai cũng từng dán một đoạn ChatGPT viết ra rồi thấy nó cứ “trong
+              bối cảnh không ngừng phát triển” với “không phải X mà là Y”. Mình
+              làm bộ quy tắc này để lọc bớt mấy thứ đó, giữ lại đúng kiểu bạn
+              vẫn hay nói chuyện bình thường.
+            </p>
+            <div className="home-actions">
+              <Link href="/check" className="button-primary">
+                Soát văn bản <Icon name="arrow" width="18" height="18" />
+              </Link>
+              <Link href="/start" className="button-secondary">
+                Dùng trong chatbot
+              </Link>
+            </div>
+            <div className="home-install">
+              <InstallCommand
+                variant="hero"
+                label="Hoặc cài thẳng vào AI agent"
+              />
+            </div>
           </div>
-          <div className="home-install hero-stagger" style={stagger(3)}>
-            <InstallCommand variant="hero" label="Cài nhanh cho AI agent" />
-          </div>
-          <p className="home-facts hero-stagger" style={stagger(4)}>
-            4 skill chuyên trị · 63 quy tắc bắt bài · 103 ví dụ · 211 ca kiểm
-            thử bảo toàn
-          </p>
+
+          <aside
+            className="hero-specimen"
+            aria-label="Ví dụ trước và sau khi sửa"
+          >
+            <p className="hero-specimen-title">Một ca gặp suốt ngày</p>
+            <div className="hero-specimen-block hero-specimen-before">
+              <span>Trước</span>
+              <p>
+                Trong bối cảnh thị trường không ngừng biến động, việc tối ưu quy
+                trình kiểm thử đóng vai trò vô cùng then chốt trong việc nâng
+                cao chất lượng sản phẩm.
+              </p>
+            </div>
+            <div className="hero-specimen-block hero-specimen-after">
+              <span>Sau</span>
+              <p>
+                Thị trường đổi nhanh, nên nhóm phải rà kỹ khâu kiểm thử để sản
+                phẩm bớt lỗi.
+              </p>
+            </div>
+            <p className="hero-specimen-caption">
+              Cắt 17 chữ rỗng, ý chính còn nguyên.
+            </p>
+          </aside>
         </div>
 
         <div
           id="comparison"
-          className="home-showcase hero-stagger"
-          style={stagger(5)}
+          className="home-showcase"
           aria-labelledby="comparison-title"
         >
           <header className="stage-specimen-head">
-            <h2 id="comparison-title">Cùng một bản nháp. Hai số phận.</h2>
+            <h2 id="comparison-title">Cho hai con AI sửa cùng một đoạn</h2>
             <p>
-              Cùng một đề bài, cùng một bản gốc. Một lượt AI tự bơi; lượt kia có
-              đọc thêm bộ hướng dẫn tiếng Việt cho đỡ ngáo chữ.
+              Bên trái chỉ nhận đề bài. Bên phải đọc thêm bộ skill này. Mình bê
+              nguyên kết quả lên đây, không sửa tay thêm chữ nào.
             </p>
           </header>
-          <SpotlightCard className="showcase-frame beam-edge">
+          <div className="showcase-frame">
             <ComparisonExplorer
               cases={comparisons.cases}
               initialId="technical"
             />
-          </SpotlightCard>
+          </div>
           <div className="proof-end">
             <p>
-              12 ca đối chiếu từ email công sở, review đồ công nghệ, tin nhắn
-              CSKH, giữ giọng vùng miền tới bài mạng xã hội đầy khuôn AI.
+              Hiện có 12 đề bài đủ kiểu, từ mail công việc tới bài LinkedIn.
             </p>
             <Link href="/examples" className="text-link action-link">
-              Xem đủ 12 ca và bản ghi gốc{" "}
+              Xem hết 12 cặp và bản ghi{" "}
               <Icon name="arrow" width="16" height="16" />
             </Link>
           </div>
@@ -77,143 +94,103 @@ export default function HomePage() {
       </section>
 
       <section
-        className="home-capabilities reveal-section"
+        className="home-capabilities"
         aria-labelledby="capabilities-title"
       >
-        <div className="section-head-centered">
-          <h2 id="capabilities-title">Bốn bộ skill, mỗi bộ trị một nết</h2>
-          <p className="section-description">
-            Bấm từng thẻ để xem câu trước–sau đổi thế nào, ưng bộ nào thì chép
-            lệnh cài riêng bộ đó.
+        <div className="section-head">
+          <h2 id="capabilities-title">
+            Bốn skill tách riêng, cần cái nào lấy cái đó
+          </h2>
+          <p>
+            Không thích cài cả cục thì bấm từng thẻ xem ví dụ rồi chép lệnh cài
+            lẻ.
           </p>
         </div>
         <SkillShowcase />
       </section>
 
-      <section
-        className="use-section reveal-section"
-        aria-labelledby="use-title"
-      >
-        <div className="section-head-centered">
-          <h2 id="use-title">Chọn chỗ tiện tay nhất</h2>
-          <p>
-            Chạy thẳng trên trình duyệt, ném vào chatbot quen dùng hoặc cài luôn
-            cho AI agent đỡ phải dặn lại mỗi lần.
-          </p>
+      <section className="use-section" aria-labelledby="use-title">
+        <div className="section-head">
+          <h2 id="use-title">Dùng ở chỗ nào tiện tay nhất</h2>
         </div>
-        <div className="use-grid">
-          <SpotlightCard as="article" className="use-card use-card--featured">
-            <div>
-              <h3>Trên web</h3>
-              <p>
-                Dán bài vào là rà liền 63 quy tắc, chỉ tận mặt dòng nào nghe hơi
-                nhựa rồi thử viết lại theo đúng hoàn cảnh.
-              </p>
-            </div>
-            <Link href="/check" className="button-primary">
+        <div className="use-list">
+          <article className="use-row">
+            <h3>Ngay trên web</h3>
+            <p>Dán bài vào soát 63 lỗi hay gặp. Nhanh, không cần đăng nhập.</p>
+            <Link href="/check" className="text-link action-link">
               Mở trình soát <Icon name="arrow" width="16" height="16" />
             </Link>
-          </SpotlightCard>
+          </article>
 
-          <SpotlightCard as="article" className="use-card">
-            <div>
-              <h3>Trong chatbot</h3>
-              <p>
-                Tải gói ZIP cho Claude, Gemini hoặc chép sẵn yêu cầu mẫu quăng
-                qua ChatGPT — khỏi cần nhớ cả sớ quy tắc.
-              </p>
-            </div>
+          <article className="use-row">
+            <h3>Trong ChatGPT, Claude, Gemini</h3>
+            <p>
+              Có sẵn gói ZIP cho Claude và Gemini. Còn ChatGPT thì chép đoạn
+              prompt mẫu dán vào Project là xong.
+            </p>
             <Link href="/start" className="text-link action-link">
-              Chọn chatbot <Icon name="arrow" width="16" height="16" />
+              Lấy prompt và gói tải <Icon name="arrow" width="16" height="16" />
             </Link>
-          </SpotlightCard>
+          </article>
 
-          <SpotlightCard as="article" className="use-card">
-            <div>
-              <h3>Trong AI agent</h3>
-              <p>
-                Gắn vào Cursor, Claude Code, Codex hay Antigravity bằng đúng một
-                dòng lệnh <code>npx skills</code> ở đầu trang.
-              </p>
-            </div>
+          <article className="use-row">
+            <h3>Trong Cursor, Claude Code, CI</h3>
+            <p>
+              Cài bằng <code>npx skills</code> cho agent, hoặc cài gói Python
+              chạy tự động mỗi lần mở PR.
+            </p>
             <a
               href={REPOSITORY_URL + "/blob/main/README.md"}
               className="text-link action-link"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Xem hướng dẫn trên GitHub{" "}
-              <Icon name="external" width="15" height="15" />
+              Xem trên GitHub <Icon name="external" width="15" height="15" />
             </a>
-          </SpotlightCard>
+          </article>
         </div>
       </section>
 
-      <section
-        className="faq-section reveal-section"
-        aria-labelledby="faq-title"
-      >
-        <div className="faq-heading">
-          <h2 id="faq-title">Mấy câu hay bị hỏi</h2>
+      <section className="notes-section" aria-labelledby="notes-title">
+        <div className="notes-heading">
+          <h2 id="notes-title">Nói trước vài điều đỡ hiểu nhầm</h2>
           <p>
             <Link href="/guide" className="text-link action-link">
-              Xem hướng dẫn <Icon name="arrow" width="16" height="16" />
+              Đọc hướng dẫn đầy đủ <Icon name="arrow" width="16" height="16" />
             </Link>
           </p>
         </div>
-        <div className="faq-list">
-          <details>
-            <summary>
-              Vào thử ngay trên web được không, có bắt đăng ký không?
-            </summary>
+        <div className="notes-list">
+          <div className="note-item">
+            <h3>Không chấm % AI</h3>
             <p>
-              Được, không cần tài khoản gì cả. Mở trình soát rồi dán bài của bạn
-              hoặc bấm đoạn mẫu có sẵn. Mỗi chỗ bị gọi tên đều có dòng, lý do và
-              gợi ý để bạn tự chốt — thích thì sửa, không ưng thì kệ.
+              Công cụ chỉ chỉ ra mấy chỗ câu chữ bị sáo hoặc dịch sát, còn ai
+              viết kệ họ.
             </p>
-          </details>
-          <details>
-            <summary>
-              Chatbot của tôi không có mục Skills thì đứng nhìn à?
-            </summary>
+          </div>
+          <div className="note-item">
+            <h3>Không bắt tạo tài khoản</h3>
             <p>
-              Không đến mức đó. Bạn cứ chép yêu cầu mẫu dán thẳng vào khung
-              chat. Nếu chatbot đọc được tệp, đính kèm thêm bộ hướng dẫn đầy đủ
-              là nó hiểu bài ngay.
+              Đoạn bạn dán lên trình soát web xử lý xong là bỏ, không lưu vào cơ
+              sở dữ liệu.
             </p>
-          </details>
-          <details>
-            <summary>
-              Hai bản so sánh có phải tự viết tay cho đẹp mặt skill không?
-            </summary>
+          </div>
+          <div className="note-item">
+            <h3>Bắt nhầm là chuyện bình thường</h3>
             <p>
-              Không. Dự án chạy ba đợt subagent độc lập trên cùng đề bài (6 ca
-              ngày 04/11/2026, 4 ca ngày 04/12/2026 và 2 ca gỡ khuôn AI mạng xã
-              hội ngày 06/12/2026). Một lượt chỉ nhận đề; lượt kia đọc thêm bộ
-              skill. Cả hai bản đều đăng nguyên văn, kèm bản ghi và mã băm trên
-              GitHub để bạn tự kiểm.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Gặp chỗ công cụ bắt nhầm hoặc muốn góp kèo sửa hay hơn thì gửi
-              đâu?
-            </summary>
-            <p>
-              Mở{" "}
+              Tiếng Việt lắt léo lắm. Gặp chỗ công cụ sửa vớ vẩn cứ mở{" "}
               <a
                 className="text-link"
                 href={REPOSITORY_URL + "/issues"}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                một issue trên GitHub
+                issue trên GitHub
               </a>{" "}
-              rồi ném đoạn văn vào kèm ngữ cảnh. Nhóm làm dự án sẽ đọc từng ca
-              trước khi đưa vào bộ dữ liệu — mấy câu nên giữ nguyên còn quý hơn
-              câu bị sửa lố.
+              góp ý kèm đoạn mẫu. Mấy câu nên giữ nguyên còn quý hơn câu sửa
+              thừa.
             </p>
-          </details>
+          </div>
         </div>
       </section>
     </>
