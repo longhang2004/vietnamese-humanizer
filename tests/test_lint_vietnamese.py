@@ -793,3 +793,72 @@ Xem `ưu tiên hàng đầu` tại https://example.com/cskh_khuon_mau.
     )
     for regional_sample in (southern, central, northern):
         assert lint_text(regional_sample, {"humanizer-vi"}) == []
+
+
+def test_false_positive_audit_masking_and_punctuation_boundaries() -> None:
+    clean_inline_code_and_files = (
+        "Dùng `python app.py`.\n"
+        "Gói `vietnamese-writing-skills`; chọn tệp .csv hoặc xem .github/CODE_OF_CONDUCT.md.\n"
+        "Đặt hàng tại example.com/coc hoặc github.com/org/repo."
+    )
+    assert "VI-GRA-P01" not in ids(clean_inline_code_and_files, "grammar-checker-vi")
+    assert "VI-GRA-P02" not in ids(clean_inline_code_and_files, "grammar-checker-vi")
+
+    real_space_before_punct = lint_text(
+        "Dùng `python app.py` . Hôm nay trời đẹp .",
+        {"grammar-checker-vi"},
+    )
+    space_issues = [
+        issue for issue in real_space_before_punct if issue["pattern_id"] == "VI-GRA-P01"
+    ]
+    assert len(space_issues) == 2
+    assert space_issues[0]["occurrences"][0]["matched_text"] == " ."
+
+    assert "VI-GRA-P02" in ids("Hôm nay trời đẹp.Tôi đi làm.", "grammar-checker-vi")
+
+
+def test_false_positive_audit_links_headings_acronyms_and_pronouns() -> None:
+    links_line = "Xem [a](../skills/a.md), [b](../skills/b.md) và [c](../skills/c.md)."
+    assert "VI-HUM-S01" not in ids(links_line, "humanizer-vi")
+
+    heading_with_code = (
+        "## Cấu trúc\n\n"
+        "```text\n"
+        "a/\n"
+        "b/\n"
+        "```\n\n"
+        "## Tiếp theo\n\n"
+        "Đoạn văn đủ dài để giải thích chi tiết phần cấu trúc ở trên cho người mới đọc."
+    )
+    assert "VI-STY-F01" not in ids(heading_with_code, "style-guide-vi")
+
+    sparse_headings = "## Tốc độ\n\nTrang tải nhanh.\n\n## Bảo mật\n\nDữ liệu được mã hóa."
+    assert "VI-STY-F01" in ids(sparse_headings, "style-guide-vi")
+
+    camel_and_universal = (
+        "Dùng ChatGPT, PyYAML, FastAPI và gửi mã OTP qua CSKH theo giấy phép MIT từ gói ZIP."
+    )
+    assert "VI-STY-T02" not in ids(camel_and_universal, "style-guide-vi")
+    assert "VI-STY-T02" in ids("Nhóm rà lại SLA và RTO trước khi ký.", "style-guide-vi")
+
+    idiomatic_minh = (
+        "Tôi nhớ mình từng đi qua đây. Tự bảo mình bình tĩnh, tôi thấy lòng mình nhẹ hơn; "
+        "nếu có vướng mắc, bên mình sẽ kiểm tra giúp."
+    )
+    assert "VI-STY-P01" not in ids(idiomatic_minh, "style-guide-vi")
+
+    inclusive_we = (
+        "Hôm nay tôi trình bày cách lưu bản nháp. "
+        "Tôi sẽ mở phần xem trước trước khi xuất tệp. "
+        "Chúng ta chưa thử tình huống mất mạng ở đây."
+    )
+    assert "VI-STY-P01" not in ids(inclusive_we, "style-guide-vi")
+
+    assert "VI-STY-P01" in ids(
+        "Tôi đã kiểm tra. Sau đó chúng tôi gửi lại. Tôi xác nhận thêm.",
+        "style-guide-vi",
+    )
+    assert "VI-STY-P01" in ids(
+        "Chúng tôi hỗ trợ cài đặt. Chúng ta cần xác nhận từ chúng tôi.",
+        "style-guide-vi",
+    )

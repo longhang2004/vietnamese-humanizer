@@ -151,6 +151,7 @@ viet-writing-lint article.md
 viet-writing-lint article.md --format json
 viet-writing-lint docs/ --recursive --root .
 viet-writing-lint docs/ --recursive --config .viet-writing.yml
+viet-writing-lint docs/ --recursive --format github --fail-on error
 viet-writing-validate-skills --root .
 viet-writing-validate-patterns --root .
 viet-writing-validate-examples --root .
@@ -171,7 +172,7 @@ python scripts/generate_pattern_docs.py --check
 python scripts/export_user_packs.py --check
 ```
 
-The linter exits with `1` when it finds material to review and `2` when it cannot run. A finding does not prove that prose is wrong or AI-generated. Use `.viet-writing.yml` (or `--config` / `--no-config`) to set project-level glossary rules, allowed acronyms, protected product terms, pronoun preferences, or disabled patterns; see the [CLI configuration guide](docs/cli-config.md).
+The linter exits with `1` when it finds material to review (or according to `--fail-on {any,error,warning,never}`) and `2` when it cannot run. A finding does not prove that prose is wrong or AI-generated. Use `.viet-writing.yml` (or `--config` / `--no-config`) to set project-level glossary rules, allowed acronyms, protected product terms, pronoun preferences, or disabled patterns, and integrate `viet-writing-lint` via `.pre-commit-hooks.yaml` or the `action.yml` GitHub Action; see the [CLI configuration guide](docs/cli-config.md).
 
 ## Linter taxonomy
 

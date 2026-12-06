@@ -122,7 +122,7 @@ patterns:
   summary: Từ viết tắt in hoa xuất hiện trong nội dung phổ thông mà có thể chưa được giải thích.
   signals:
     regex:
-    - (?<![A-Z0-9])[A-ZĐ]{3,6}(?![A-Z0-9])
+    - (?<![A-Za-zÀ-ỹĐđ0-9_])[A-ZĐ]{3,6}(?![A-Za-zÀ-ỹĐđ0-9_])
     exclude_phrases:
     # Tech / IT phổ biến
     - API
@@ -135,8 +135,13 @@ patterns:
     - SQL
     - CPU
     - RAM
+    - GPU
     - PDF
     - CSV
+    - ZIP
+    - EPUB
+    - FAQ
+    - MIT
     - SDK
     - CLI
     - UI
@@ -159,6 +164,15 @@ patterns:
     - CDN
     - AWS
     - GCP
+    - LLM
+    - JWT
+    - TLS
+    - SSL
+    - UTF
+    - OTP
+    - PIN
+    - SIM
+    - SMS
     - SEO
     - SEM
     - CRM
@@ -211,6 +225,12 @@ patterns:
     - MVP
     - IPO
     - PR
+    - CSKH
+    - VAT
+    - GDP
+    - VND
+    - VNĐ
+    - USD
     # Tiêu chuẩn / Chứng nhận
     - ISO
     - GDPR
@@ -248,6 +268,8 @@ patterns:
     - QĐND
     - QLNN
     - TTHC
+    - THPT
+    - PGS
     # Từ tiếng Việt phổ biến thường viết hoa nhấn mạnh (CTA, quảng cáo, banner)
     - NGAY
     - MUA

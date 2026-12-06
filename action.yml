@@ -1,0 +1,104 @@
+name: Vietnamese Writing Skills Lint
+description: Lint Vietnamese Markdown and text files with viet-writing-lint and optional .viet-writing.yml config, emitting inline GitHub PR annotations.
+branding:
+  icon: edit-3
+  color: blue
+
+inputs:
+  paths:
+    description: One or more files or directories to lint (space or newline separated).
+    required: false
+    default: "."
+  recursive:
+    description: Recursively scan directories for .md and .txt files.
+    required: false
+    default: "true"
+  format:
+    description: Output format (github, text, or json).
+    required: false
+    default: "github"
+  fail-on:
+    description: Failure threshold for exit code 1 (any, error, warning, or never).
+    required: false
+    default: "error"
+  config:
+    description: Optional path to a .viet-writing.yml configuration file.
+    required: false
+    default: ""
+  no-config:
+    description: Set to "true" to ignore auto-discovered .viet-writing.yml files.
+    required: false
+    default: "false"
+  skills:
+    description: Optional comma or whitespace separated skill IDs to run.
+    required: false
+    default: ""
+  python-version:
+    description: Python version used to install and run viet-writing-lint.
+    required: false
+    default: "3.12"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install viet-writing-lint
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install --no-cache-dir "$ACTION_PATH"
+
+    - name: Run viet-writing-lint
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_RECURSIVE: ${{ inputs.recursive }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_NO_CONFIG: ${{ inputs.no-config }}
+        INPUT_SKILLS: ${{ inputs.skills }}
+      run: |
+        python - <<'PY'
+        import os
+        import re
+        import shlex
+        import subprocess
+
+        argv = []
+        raw_paths = os.environ.get("INPUT_PATHS", ".")
+        for line in raw_paths.splitlines():
+            stripped = line.strip()
+            if stripped:
+                argv.extend(shlex.split(stripped))
+        if not argv:
+            argv = ["."]
+
+        if os.environ.get("INPUT_RECURSIVE", "true").strip().lower() == "true":
+            argv.append("--recursive")
+
+        fmt = os.environ.get("INPUT_FORMAT", "github").strip() or "github"
+        argv.extend(["--format", fmt])
+
+        fail_on = os.environ.get("INPUT_FAIL_ON", "error").strip() or "error"
+        argv.extend(["--fail-on", fail_on])
+
+        no_config = os.environ.get("INPUT_NO_CONFIG", "false").strip().lower() == "true"
+        config_path = os.environ.get("INPUT_CONFIG", "").strip()
+        if no_config:
+            argv.append("--no-config")
+        elif config_path:
+            argv.extend(["--config", config_path])
+
+        skills_raw = os.environ.get("INPUT_SKILLS", "").strip()
+        if skills_raw:
+            for skill in re.split(r"[\s,]+", skills_raw):
+                if skill:
+                    argv.extend(["--skill", skill])
+
+        raise SystemExit(subprocess.run(["viet-writing-lint", *argv], check=False).returncode)
+        PY

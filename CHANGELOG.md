@@ -4,6 +4,24 @@ Follows Keep a Changelog structure. Semantic Versioning is not yet guaranteed be
 
 ## [Unreleased]
 
+### Added
+
+- Reusable `.pre-commit-hooks.yaml` hook and composite GitHub Action (`action.yml`) for `viet-writing-lint` with `.viet-writing.yml` auto-discovery.
+- Multi-path positional arguments (`paths` with deduplication and per-file config discovery), `--format github` PR annotations, and `--fail-on {any,error,warning,never}` exit thresholds in `viet-writing-lint`, documented in `docs/cli-config.md`, `README.md`, and `README.vi.md`.
+
+### Fixed
+
+- False-positive audit across all 57 linter patterns on long-form Vietnamese docs, `no_change` benchmarks, clean examples, and published AI outputs:
+  - `mask_protected()` now masks bare domains (`BARE_DOMAIN_RE`), dotfiles/extensions (`DOTFILE_EXT_RE`), and Markdown link targets (`_mask_markdown_link_targets`) without breaking delimiter balance.
+  - `VI-GRA-P01` verifies actual whitespace preceding punctuation in the unmasked text (preventing false hits after masked `` `inline code` ``).
+  - `VI-STY-F01` ignores sections whose body is a fenced code block or Markdown table.
+  - `VI-STY-T02` prevents CamelCase partial matches (`ChatGPT`, `PyYAML`, `FastAPI`) and adds universal acronyms (`OTP`, `CSKH`, `MIT`, `ZIP`, `EPUB`, `LLM`, `VAT`, `VND`, `USD`, etc.).
+  - `VI-STY-P01` expands Vietnamese reflexive/idiomatic `mình` exceptions (`tự bảo mình`, `lòng mình`, `nhớ mình`, `bên mình`, etc.) and separates `tôi`/`chúng tôi` from inclusive `tôi` + `chúng ta`.
+
+### Changed
+
+- Added mtime/size-keyed directory caching in `core.patterns.iter_patterns()` so repeated `lint_text()` calls avoid re-parsing pattern YAML files on every invocation.
+
 ## [0.10.1] - 2026-12-06
 
 ### Added

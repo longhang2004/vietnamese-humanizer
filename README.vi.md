@@ -151,6 +151,7 @@ viet-writing-lint article.md
 viet-writing-lint article.md --format json
 viet-writing-lint docs/ --recursive --root .
 viet-writing-lint docs/ --recursive --config .viet-writing.yml
+viet-writing-lint docs/ --recursive --format github --fail-on error
 viet-writing-validate-skills --root .
 viet-writing-validate-patterns --root .
 viet-writing-validate-examples --root .
@@ -171,7 +172,7 @@ python scripts/generate_pattern_docs.py --check
 python scripts/export_user_packs.py --check
 ```
 
-Linter trả exit code `1` khi có phát hiện cần đánh giá và `2` khi lệnh không chạy được. Một phát hiện không chứng minh văn bản sai hoặc do AI viết. Dùng `.viet-writing.yml` (hoặc `--config` / `--no-config`) để cấu hình glossary, viết tắt hợp lệ, tên riêng cần giữ, quy ước xưng hô hoặc tắt rule theo từng dự án; xem thêm [hướng dẫn cấu hình CLI](docs/cli-config.md).
+Linter trả exit code `1` khi có phát hiện cần đánh giá (hoặc theo ngưỡng `--fail-on {any,error,warning,never}`) và `2` khi lệnh không chạy được. Một phát hiện không chứng minh văn bản sai hoặc do AI viết. Dùng `.viet-writing.yml` (hoặc `--config` / `--no-config`) để cấu hình glossary, viết tắt hợp lệ, tên riêng cần giữ, quy ước xưng hô hoặc tắt rule theo từng dự án, và gắn `viet-writing-lint` qua `.pre-commit-hooks.yaml` hoặc GitHub Action (`action.yml`); xem thêm [hướng dẫn cấu hình CLI](docs/cli-config.md).
 
 ## Taxonomy của linter
 

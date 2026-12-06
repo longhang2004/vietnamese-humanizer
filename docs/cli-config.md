@@ -8,10 +8,15 @@ Khi chạy từ dòng lệnh:
 
 ```bash
 viet-writing-lint docs/ --recursive
+viet-writing-lint docs/guide.md README.vi.md --fail-on error
+viet-writing-lint docs/ --recursive --format github --fail-on error
 viet-writing-lint docs/guide.md --config path/to/.viet-writing.yml
 viet-writing-lint docs/guide.md --no-config
 ```
 
+- **Nhiều đường dẫn đầu vào:** có thể truyền một hoặc nhiều tệp/thư mục; khi chạy qua nhiều thư mục mà không truyền `--config` / `--no-config`, CLI tự tìm `.viet-writing.yml` riêng cho từng tệp.
+- **`--format {text,json,github}`:** `github` xuất workflow command (`::error`, `::warning`, `::notice`) để hiển thị chú thích trực tiếp trên dòng sửa trong GitHub PR.
+- **`--fail-on {any,error,warning,never}`:** mặc định `any` (thoát mã `1` khi có bất kỳ phát hiện nào); đặt `error` hoặc `warning` trong CI/pre-commit để chỉ chặn khi có lỗi ở mức tương ứng.
 - **Mặc định (không truyền `--config` / `--no-config`):** CLI tìm ngược từ thư mục chứa tệp đầu vào lên tới thư mục gốc có `.git`, ưu tiên `.viet-writing.yml` trước `.viet-writing.yaml`.
 - **`--config PATH`:** đọc đúng file cấu hình chỉ định; thoát mã `2` nếu file thiếu hoặc sai định dạng.
 - **`--no-config`:** bỏ qua file cấu hình tự động phát hiện và dùng bộ rule chuẩn mặc định.
@@ -76,3 +81,29 @@ pronouns:
 - `pronouns`: `{ preferred, avoid }`. Khi `style-guide-vi` được bật, CLI báo `VI-CFG-P01` nếu gặp đại từ nằm trong `avoid` (vẫn bỏ qua chữ `"mình"` phản thân như `"tự mình"`, `"chúng mình"`).
 
 > Lưu ý: cấu hình `.viet-writing.yml` áp dụng cho CLI `viet-writing-lint` (và `scripts/lint_vietnamese.py`); API web vẫn chạy bộ quy tắc chuẩn mặc định.
+
+## Dùng với pre-commit
+
+Thêm hook `viet-writing-lint` từ `.pre-commit-hooks.yaml` vào `.pre-commit-config.yaml` của dự án (tự động đọc `.viet-writing.yml` nếu có):
+
+```yaml
+repos:
+  - repo: https://github.com/longhang2004/vietnamese-humanizer
+    rev: v0.10.1
+    hooks:
+      - id: viet-writing-lint
+        args: [--fail-on, error]
+```
+
+## Dùng với GitHub Actions
+
+Dùng action composite (`action.yml`) ở gốc repo để soát các tệp Markdown/text và gắn chú thích trực tiếp trên Pull Request:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: longhang2004/vietnamese-humanizer@v0.10.1
+  with:
+    paths: docs/
+    fail-on: error
+    format: github
+```

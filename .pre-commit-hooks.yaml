@@ -1,0 +1,7 @@
+- id: viet-writing-lint
+  name: Vietnamese Writing Skills lint
+  description: Check Vietnamese Markdown and text files for grammar, translationese, style consistency, and naturalness signals.
+  entry: viet-writing-lint
+  language: python
+  types_or: [markdown, text]
+  require_serial: false

@@ -30,6 +30,23 @@ FILENAME_RE = re.compile(
     r"exe|dll|so|rs|go|java|kt|rb|php|xml|env|lock)\b",
     flags=re.IGNORECASE,
 )
+BARE_DOMAIN_RE = re.compile(
+    r"(?<![\wÀ-ỹĐđ/@])"
+    r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
+    r"(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*"
+    r"\.(?:com|vn|org|net|io|dev|app|edu|gov|ai|co)(?:\.[a-z]{2})?"
+    r"(?:/[^\s<>\"'«»“”()]*[^\s.,;:!?<>\"'«»“”()])?"
+    r"(?![\wÀ-ỹĐđ])"
+)
+DOTFILE_EXT_RE = re.compile(
+    r"(?<![\wÀ-ỹĐđ])\.(?:md|txt|yml|yaml|json|py|ts|tsx|js|jsx|mjs|cjs|html|css|"
+    r"pdf|docx|xlsx|csv|png|jpg|jpeg|gif|svg|webp|zip|toml|ini|cfg|sh|bat|"
+    r"xml|env|lock|git|github|claude-plugin|viet-writing(?:\.ya?ml)?)"
+    r"(?:/[\w./-]+)?\b",
+    flags=re.IGNORECASE,
+)
+MARKDOWN_LINK_TARGET_RE = re.compile(r"\]\(([^)\s]+)\)")
+_MARKDOWN_LINK_SIMPLE_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 ABBREV_RE = re.compile(r"\b(?:TP|P|Q|TT|GS|PGS|TS|ThS|BS|CN)\.[A-Za-zÀ-ỹĐđ.]+")
 IDENTIFIER_RE = re.compile(r"\b(?:[A-Za-z_][A-Za-z0-9_]*_[A-Za-z0-9_]+|[A-Za-z]+::[A-Za-z:]+)\b")
 SENTENCE_RE = re.compile(r"[^.!?\n]+[.!?]?", flags=re.UNICODE)
@@ -44,11 +61,62 @@ SMART_QUOTE_CLOSE = "\u201d"
 URL_STOP_CHARS = frozenset("<>\"'«»") | {SMART_QUOTE_OPEN, SMART_QUOTE_CLOSE}
 PRONOUN_GROUPS = (
     ("bạn", "quý khách"),
-    ("tôi", "chúng tôi", "chúng ta"),
+    ("tôi", "chúng tôi"),
+    ("chúng tôi", "chúng ta"),
     ("tôi", "mình"),
 )
 REFLEXIVE_MINH_PREV_WORDS = frozenset(
-    {"một", "tự", "riêng", "chính", "thân", "của", "cho", "với", "chúng"}
+    {
+        "một",
+        "tự",
+        "riêng",
+        "chính",
+        "thân",
+        "của",
+        "cho",
+        "với",
+        "chúng",
+        "tụi",
+        "bọn",
+        "bên",
+        "phía",
+        "nhà",
+        "lòng",
+        "tay",
+        "mắt",
+        "đầu",
+        "tim",
+        "người",
+        "đời",
+        "quê",
+        "quanh",
+        "thấy",
+        "nhớ",
+        "biết",
+        "nghĩ",
+        "tưởng",
+        "hiểu",
+        "coi",
+        "xem",
+        "bảo",
+        "nhủ",
+        "hỏi",
+        "nhắc",
+        "khuyên",
+        "trách",
+        "đặt",
+        "nhìn",
+        "tin",
+        "ép",
+        "buộc",
+        "giữ",
+        "nhận",
+        "về",
+        "trong",
+        "như",
+        "giống",
+        "hơn",
+    }
 )
 RESULT_AUXILIARIES = {
     "sẽ",
@@ -221,9 +289,12 @@ def mask_protected(text: str, protected_terms: Iterable[str] = ()) -> str:
             continue
         masked = INLINE_CODE_RE.sub(lambda match: " " * len(match.group(0)), line)
         masked = _mask_urls(masked)
+        masked = _mask_markdown_link_targets(masked)
         for expression in (
             EMAIL_RE,
             FILENAME_RE,
+            BARE_DOMAIN_RE,
+            DOTFILE_EXT_RE,
             ABBREV_RE,
             IDENTIFIER_RE,
         ):
@@ -264,6 +335,21 @@ def _mask_urls(text: str) -> str:
         end = _url_end(text, match.end())
         for index in range(match.start(), end):
             chars[index] = " "
+    return "".join(chars)
+
+
+def _mask_markdown_link_targets(line: str) -> str:
+    chars = list(line)
+    for match in MARKDOWN_LINK_TARGET_RE.finditer(line):
+        target = match.group(1)
+        if (
+            target.startswith(("#", "/", "."))
+            or "/" in target
+            or "." in target
+            or _MARKDOWN_LINK_SIMPLE_RE.match(target)
+        ):
+            for index in range(match.start(1), match.end(1)):
+                chars[index] = " "
     return "".join(chars)
 
 
@@ -424,6 +510,25 @@ def _catalog_issues(
         if pattern["id"] in SPECIAL_PATTERN_IDS:
             continue
         ordered = _signal_matches(masked, pattern)
+        if pattern["id"] == "VI-GRA-P01":
+            for match in ordered:
+                punct_pos = match.end() - 1
+                if punct_pos < 1 or text[punct_pos - 1] not in (" ", "\t"):
+                    continue
+                actual_start = punct_pos - 1
+                while actual_start > match.start() and text[actual_start - 1] in (" ", "\t"):
+                    actual_start -= 1
+                issues.append(_issue(text, actual_start, match.end(), pattern))
+            continue
+        if pattern["id"] == "VI-STY-F01":
+            ordered = [
+                match
+                for match in ordered
+                if not any(
+                    line.lstrip().startswith(("```", "~~~", "|"))
+                    for line in text[match.start() : match.end()].splitlines()
+                )
+            ]
         if pattern.get("scope") == "paragraph":
             for start, end in paragraph_ranges:
                 local = [match for match in ordered if start <= match.start() < end]
@@ -1069,6 +1174,19 @@ def _paths(target: Path, recursive: bool) -> Iterable[Path]:
         raise ValueError("đường dẫn phải là file, hoặc dùng --recursive với thư mục")
 
 
+def _collect_paths(targets: list[Path], recursive: bool) -> list[Path]:
+    collected: list[Path] = []
+    seen: set[Path] = set()
+    for target in targets:
+        for path in _paths(target, recursive):
+            resolved = path.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            collected.append(path)
+    return collected
+
+
 def _print_text(result: dict[str, Any]) -> None:
     print(f"{result['file']}: {result['summary']['total']} phát hiện cần review")
     for issue in result["issues"]:
@@ -1079,28 +1197,83 @@ def _print_text(result: dict[str, Any]) -> None:
         )
 
 
-def _resolve_config(args: argparse.Namespace) -> LintConfig | None:
+def _escape_github_data(value: str) -> str:
+    return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _escape_github_property(value: str) -> str:
+    return _escape_github_data(value).replace(":", "%3A").replace(",", "%2C")
+
+
+def _print_github(result: dict[str, Any]) -> None:
+    level_map = {"error": "error", "warning": "warning"}
+    file_prop = _escape_github_property(result["file"])
+    for issue in result["issues"]:
+        finding_type = issue["finding_type"]
+        level = level_map.get(finding_type, "notice")
+        title = _escape_github_property(f"{issue['pattern_id']} ({finding_type})")
+        suggestion = issue.get("suggestion")
+        body_text = (
+            f"{issue['message']} Gợi ý: {suggestion}" if suggestion else issue["message"]
+        )
+        body = _escape_github_data(body_text)
+        print(
+            f"::{level} file={file_prop},line={issue['line']},col={issue['column']},"
+            f"title={title}::{body}"
+        )
+
+
+def _should_fail(results: list[dict[str, Any]], fail_on: str) -> bool:
+    if fail_on == "never":
+        return False
+    if fail_on == "error":
+        return any(result["summary"]["error"] > 0 for result in results)
+    if fail_on == "warning":
+        return any(
+            result["summary"]["error"] > 0 or result["summary"]["warning"] > 0
+            for result in results
+        )
+    return any(result["summary"]["total"] > 0 for result in results)
+
+
+def _resolve_config_for(
+    path: Path,
+    args: argparse.Namespace,
+    explicit_config: LintConfig | None,
+    cache: dict[Path, LintConfig],
+) -> LintConfig | None:
     if args.config is not None:
-        return load_config(args.config)
+        return explicit_config
     if args.no_config:
         return None
-    discovered = discover_config(args.path)
-    return load_config(discovered) if discovered is not None else None
+    discovered = discover_config(path)
+    if discovered is None:
+        return None
+    resolved = discovered.resolve()
+    if resolved not in cache:
+        cache[resolved] = load_config(resolved)
+    return cache[resolved]
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Lint heuristic bề mặt cho tiếng Việt; không phải công cụ phát hiện AI"
     )
-    parser.add_argument("path", type=Path)
+    parser.add_argument("paths", type=Path, nargs="+", metavar="PATH")
     parser.add_argument(
         "--root",
         type=Path,
         help="Repository chứa patterns/; mặc định tự phát hiện",
     )
-    parser.add_argument("--format", choices=("text", "json"), default="text")
+    parser.add_argument("--format", choices=("text", "json", "github"), default="text")
     parser.add_argument("--recursive", action="store_true")
     parser.add_argument("--skill", action="append", dest="skills")
+    parser.add_argument(
+        "--fail-on",
+        choices=("any", "error", "warning", "never"),
+        default="any",
+        help="Ngưỡng thoát mã 1: any (mặc định), error, warning hoặc never",
+    )
     config_group = parser.add_mutually_exclusive_group()
     config_group.add_argument(
         "--config",
@@ -1116,11 +1289,18 @@ def main(argv: list[str] | None = None) -> int:
     try:
         root = repository_root(args.root)
         pattern_dir = data_location("patterns", root)
-        config = _resolve_config(args)
+        explicit_config = load_config(args.config) if args.config is not None else None
+        config_cache: dict[Path, LintConfig] = {}
         selected_skills = set(args.skills) if args.skills else None
+        target_paths = _collect_paths(args.paths, args.recursive)
         results = [
-            lint_file(path, selected_skills, pattern_dir, config=config)
-            for path in _paths(args.path, args.recursive)
+            lint_file(
+                path,
+                selected_skills,
+                pattern_dir,
+                config=_resolve_config_for(path, args, explicit_config, config_cache),
+            )
+            for path in target_paths
         ]
     except (OSError, UnicodeError, ValueError) as exc:
         print(f"Lỗi: {exc}", file=sys.stderr)
@@ -1128,10 +1308,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.format == "json":
         payload = results[0] if len(results) == 1 else results
         print(json.dumps(payload, ensure_ascii=False, indent=2))
+    elif args.format == "github":
+        for result in results:
+            _print_github(result)
     else:
         for result in results:
             _print_text(result)
-    return 1 if any(result["summary"]["total"] for result in results) else 0
+    return 1 if _should_fail(results, args.fail_on) else 0
 
 
 if __name__ == "__main__":

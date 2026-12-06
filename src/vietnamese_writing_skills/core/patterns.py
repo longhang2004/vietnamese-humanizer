@@ -38,15 +38,39 @@ def load_jsonl(path: Any) -> list[dict[str, Any]]:
     return rows
 
 
+_PATTERN_CACHE: dict[Any, tuple[tuple[Any, dict[str, Any]], ...]] = {}
+
+
+def _directory_cache_key(directory: Any, files: list[Any]) -> Any:
+    if isinstance(directory, Path):
+        resolved = str(directory.resolve())
+        stamps = tuple(
+            (path.name, stat_result.st_mtime_ns, stat_result.st_size)
+            for path in files
+            for stat_result in (path.stat(),)
+        )
+        return ("path", resolved, stamps)
+    return ("resource", str(directory), tuple(path_label(path) for path in files))
+
+
 def iter_patterns(pattern_dir: Any | None = None) -> Iterable[tuple[Any, dict[str, Any]]]:
     directory = pattern_dir or data_location("patterns")
-    for path in sorted_files(directory, ".yml"):
+    files = sorted_files(directory, ".yml")
+    key = _directory_cache_key(directory, files)
+    cached = _PATTERN_CACHE.get(key)
+    if cached is not None:
+        return cached
+    records: list[tuple[Any, dict[str, Any]]] = []
+    for path in files:
         document = load_yaml(path)
         if not isinstance(document, dict) or not isinstance(document.get("patterns"), list):
             continue
         for pattern in document["patterns"]:
             if isinstance(pattern, dict):
-                yield path, pattern
+                records.append((path, pattern))
+    frozen = tuple(records)
+    _PATTERN_CACHE[key] = frozen
+    return frozen
 
 
 def pattern_index(pattern_dir: Any | None = None) -> dict[str, dict[str, Any]]:
