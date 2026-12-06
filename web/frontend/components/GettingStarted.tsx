@@ -75,8 +75,11 @@ export function GettingStarted() {
     <div className={styles.page}>
       <header className={`page-heading ${styles.header}`}>
         <div>
-          <h1>Biên tập trong chatbot bạn quen dùng</h1>
-          <p>Chọn chatbot để xem cách cài skill hoặc lấy yêu cầu mẫu.</p>
+          <h1>Lôi bộ này vào chatbot bạn hay dùng</h1>
+          <p>
+            Chọn chatbot đang mở để tải gói skill hoặc chép yêu cầu mẫu — khỏi
+            mất công ngồi dặn lại từ đầu.
+          </p>
         </div>
         <Link href="/check" className="text-link action-link">
           Soát văn bản trên web
@@ -145,8 +148,9 @@ export function GettingStarted() {
             {download && (
               <div className={styles.nativeSetup}>
                 <p>
-                  Dùng gói ZIP nếu tài khoản có mục Skills. Khi chưa thấy mục
-                  đó, bạn có thể lấy yêu cầu mẫu bên dưới.
+                  Tài khoản có mục Skills thì tải ZIP về nạp cho gọn. Chưa thấy
+                  mục đó cũng không sao, chép yêu cầu mẫu bên dưới dán thẳng vào
+                  chat vẫn chạy ngon.
                 </p>
                 <a href={download.href} download className="button-primary">
                   <span>Tải skill “{skill.title}”</span>
@@ -201,18 +205,18 @@ export function GettingStarted() {
                   </a>
                 ) : (
                   <p>
-                    Plugin chưa có bản cài công khai. Bạn có thể sao chép yêu
-                    cầu mẫu và dán vào cuộc trò chuyện mới, hoặc tạo một
-                    Project, dán yêu cầu mẫu vào phần hướng dẫn và đính kèm
-                    huong-dan-tieng-viet.md để dùng lại nhiều lần.
+                    Plugin chưa lên kệ công khai, nhưng bạn vẫn dùng khỏe: sao
+                    chép yêu cầu mẫu dán vào cuộc trò chuyện mới, hoặc tạo một
+                    Project rồi dán yêu cầu mẫu vào phần hướng dẫn và đính kèm
+                    huong-dan-tieng-viet.md để dùng lại mãi.
                   </p>
                 )}
               </div>
             )}
             {platformId === "other" && (
               <p className={styles.platformSetup}>
-                Sao chép yêu cầu mẫu và dán vào cuộc trò chuyện mới trong
-                chatbot bạn dùng.
+                Sao chép yêu cầu mẫu rồi thả thẳng vào cuộc trò chuyện mới trong
+                chatbot nào bạn thích.
               </p>
             )}
             {platform.url && (
@@ -230,10 +234,10 @@ export function GettingStarted() {
 
           <section className={styles.prompt} aria-labelledby="starter-try">
             <div className={styles.promptHeading}>
-              <h2 id="starter-try">Gửi đoạn bạn cần sửa</h2>
+              <h2 id="starter-try">Thả đoạn cần sửa vào đây rồi gửi</h2>
               <p>
-                Dán yêu cầu vào chatbot, rồi thay dòng trong ngoặc vuông bằng
-                đoạn của bạn.
+                Chép nguyên khung bên dưới dán sang chatbot, xong thay chỗ trong
+                ngoặc vuông bằng bài của bạn.
               </p>
             </div>
             <CopyPrompt
@@ -246,10 +250,10 @@ export function GettingStarted() {
 
       <div className={styles.support}>
         <section className={styles.fullGuide} aria-labelledby="starter-guide">
-          <h2 id="starter-guide">Bộ hướng dẫn để đính kèm</h2>
+          <h2 id="starter-guide">Tệp hướng dẫn trọn bộ để đính kèm</h2>
           <p>
-            Nếu chatbot đọc được tệp, hãy đính kèm bộ hướng dẫn. Ghi rõ phần bạn
-            muốn dùng khi gửi văn bản.
+            Chatbot nào cho gửi tệp thì đính kèm luôn bản này cho nó khỏi quên
+            bài. Nhớ dặn rõ bạn muốn dùng skill nào.
           </p>
           <a
             href="/downloads/huong-dan-tieng-viet.md"
@@ -261,7 +265,7 @@ export function GettingStarted() {
         </section>
 
         <details className={styles.references}>
-          <summary>Tài liệu chính thức của từng chatbot</summary>
+          <summary>Tài liệu chính chủ của từng chatbot</summary>
           <p>
             Các bước được đối chiếu ngày {docsCheckedOn}. Tên mục và quyền sử
             dụng có thể khác tùy tài khoản hoặc phiên bản.

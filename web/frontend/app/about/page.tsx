@@ -6,7 +6,7 @@ import { REPOSITORY_URL } from "../../lib/repository";
 export const metadata: Metadata = {
   title: "Về dự án",
   description:
-    "Tìm hiểu Vietnamese Writing Skills, nguồn xây dựng bộ hướng dẫn, cách kiểm chứng và cách đóng góp.",
+    "Bên trong Vietnamese Writing Skills có gì, lấy nguồn từ đâu, và giới hạn của bộ công cụ tiếng Việt mã nguồn mở này.",
   alternates: { canonical: "/about" },
 };
 
@@ -14,54 +14,56 @@ export default function AboutPage() {
   return (
     <ReadingLayout
       title="Vietnamese Writing Skills"
-      introduction="Bộ công cụ mã nguồn mở để soát và biên tập tiếng Việt theo ngữ cảnh."
+      introduction="Bộ đồ nghề mã nguồn mở giúp tiếng Việt bớt sáo, bớt dịch sát mà không tẩy trắng giọng người viết."
       contentsLabel="Mục lục về dự án"
       contents={[
         { href: "#purpose", label: "Cách biên tập" },
-        { href: "#coverage", label: "Công cụ và phạm vi" },
-        { href: "#evidence", label: "Nguồn và kiểm chứng" },
+        { href: "#coverage", label: "Bên trong có gì" },
+        { href: "#evidence", label: "Nguồn và giới hạn" },
         { href: "#contribute", label: "Góp ví dụ" },
       ]}
     >
       <section id="purpose">
-        <h2>Sửa theo người đọc và mục đích</h2>
+        <h2>Viết cho sếp khác viết cho bạn nhậu</h2>
         <p>
-          Một email công việc và một đoạn kể với bạn bè có thể cần hai cách sửa.
-          Bộ hướng dẫn xét người đọc và tình huống trước khi chọn câu cần chỉnh.
+          Một email báo cáo tiến độ không thể dùng chung nhịp với một status
+          than trời mưa cuối tuần. Bộ hướng dẫn nhìn người đọc và hoàn cảnh
+          trước khi đụng vào câu chữ.
         </p>
         <p>
-          Khi câu đã rõ, có thể giữ nguyên. Khi cần sửa, những dữ kiện, cách
-          xưng hô, lập trường và mức chắc chắn của tác giả vẫn phải đọc ra được.
+          Câu nào đã xuôi tai thì giữ nguyên — khỏi sửa cho có việc. Chỗ nào cần
+          gọt thì số liệu, xưng hô, lập trường lẫn mức chắc chắn của tác giả vẫn
+          nằm nguyên ở đó.
         </p>
       </section>
       <section id="coverage">
-        <h2>Công cụ và phạm vi</h2>
+        <h2>Bên trong có gì, và không làm gì</h2>
         <p>
-          Trình soát web đánh dấu câu chữ theo quy tắc. Bộ skill hướng dẫn AI
-          biên tập cả đoạn. Tính năng viết lại và góp mẫu trên web xuất hiện tùy
-          cấu hình dịch vụ.
+          Trình soát web bắt lỗi bằng quy tắc cứng. Bộ skill dặn AI cách biên
+          tập cả đoạn. Phần viết lại bằng Gemini hay góp mẫu chỉ hiện khi cấu
+          hình dịch vụ bật sẵn.
         </p>
         <p>
           Hệ thống hiện có 4 skill, 63 quy tắc, 103 ví dụ và 211 ca kiểm thử
-          biên tập. Các loại bài gồm văn viết phổ thông, công việc, kỹ thuật,
-          hành chính, mạng xã hội và marketing.
+          biên tập, chia theo sáu ngữ cảnh: phổ thông, công việc, kỹ thuật, hành
+          chính, mạng xã hội và marketing.
         </p>
         <p>
-          Các phát hiện dùng để rà câu chữ. Chúng không xác định ai viết văn
-          bản, chấm xác suất dùng AI hay kết luận gian lận.
+          Công cụ chỉ soi câu chữ — tuyệt đối không chơi trò “chấm % AI”, đoán
+          ai gõ phím hay kết tội gian lận.
         </p>
       </section>
       <section id="evidence">
-        <h2>Nguồn đọc và kiểm chứng</h2>
+        <h2>Nguồn đâu ra, đã kiểm tới mức nào?</h2>
         <p>
-          Bộ hướng dẫn dựa trên bài viết tiếng Việt có nguồn, tài liệu chính
-          thức và hướng dẫn biên tập. Dự án tự soạn ví dụ và ghi rõ những gì mỗi
-          bản sửa cần giữ.
+          Bộ quy tắc bám vào văn bản tiếng Việt có nguồn, tài liệu chính thức và
+          kinh nghiệm biên tập thực tế. Dự án tự viết ca thử và ghi rõ từng chi
+          tiết bắt buộc phải giữ lại sau khi sửa.
         </p>
         <p>
-          <Link href="/examples">Trang ví dụ</Link> đăng nguyên văn kết quả AI
-          và có bản ghi để đối chiếu. Bộ ca kiểm thử chưa có kết quả chuẩn đối
-          chiếu do người bản ngữ chấm độc lập.
+          <Link href="/examples">Trang ví dụ</Link> đăng nguyên văn đầu ra của
+          AI kèm bản ghi để đối chiếu; bộ ca kiểm thử hiện chưa có thang điểm
+          độc lập do người bản ngữ chấm chéo.
         </p>
         <p>
           Đọc thêm{" "}
@@ -70,21 +72,21 @@ export default function AboutPage() {
           </a>
           ,{" "}
           <a href={REPOSITORY_URL + "/blob/main/docs/limitations.md"}>
-            giới hạn của công cụ
+            những chỗ công cụ chịu thua
           </a>{" "}
           và <a href={REPOSITORY_URL + "/releases"}>các bản phát hành</a> trên
           GitHub.
         </p>
       </section>
       <section id="contribute">
-        <h2>Một câu nên giữ nguyên cũng là ví dụ tốt</h2>
+        <h2>Một câu nên giữ nguyên cũng đáng đem góp</h2>
         <p>
-          Gặp chỗ công cụ gợi ý chưa hợp? Gửi một đoạn ngắn, cho biết bạn viết
-          cho ai và vì sao câu đó nên giữ hoặc sửa. Chọn nội dung bạn có quyền
-          chia sẻ và bỏ thông tin riêng tư trước khi đăng.
+          Bị công cụ bắt nhầm hay thấy gợi ý nghe hơi nhựa? Cứ gửi một đoạn
+          ngắn, nói rõ bạn viết cho ai và vì sao câu đó nên giữ. Nhớ xóa thông
+          tin riêng tư trước khi đăng.
         </p>
         <p>
-          Mã nguồn được phát hành theo{" "}
+          Mã nguồn mở phát hành theo{" "}
           <a href={REPOSITORY_URL + "/blob/main/LICENSE"}>giấy phép MIT</a>.
         </p>
         <a href={REPOSITORY_URL + "/issues"} className="button-primary">

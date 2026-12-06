@@ -145,7 +145,7 @@ export const Editor: React.FC<EditorProps> = ({
         value={text}
         onChange={(event) => updateText(event.target.value)}
         aria-describedby="editor-count"
-        placeholder="Dán hoặc nhập đoạn tiếng Việt bạn muốn soát…"
+        placeholder="Dán hoặc gõ đoạn tiếng Việt cần soi vào đây…"
         className={`field ${styles.editor}`}
       />
       <div id="editor-count" className={styles.meta}>
@@ -234,7 +234,8 @@ export const Editor: React.FC<EditorProps> = ({
               className="field"
             />
             <p id="protected-terms-hint" className={styles.hint}>
-              Các cụm nhập ở đây sẽ được giữ nguyên khi soát và khi viết lại.
+              Gõ mấy cụm không muốn bị đụng tới vào đây — trình soát lẫn AI viết
+              lại sẽ né ra.
             </p>
           </div>
         </div>
@@ -242,7 +243,7 @@ export const Editor: React.FC<EditorProps> = ({
       <div className={styles.submitRow}>
         {selectedSkills.length === 0 && (
           <p className={styles.warning}>
-            Chọn ít nhất một nhóm kiểm tra để tiếp tục.
+            Bật ít nhất một nhóm kiểm tra đã, tắt hết thì biết soi bằng gì.
           </p>
         )}
         <button

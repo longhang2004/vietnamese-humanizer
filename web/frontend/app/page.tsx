@@ -18,13 +18,14 @@ export default function HomePage() {
       <section className="home-stage" aria-labelledby="home-title">
         <div className="home-hero">
           <h1 id="home-title" className="hero-stagger" style={stagger(0)}>
-            Sửa câu chữ.
+            Chữa văn sáo.
             <br />
-            <span>Giữ giọng riêng.</span>
+            <span>Giữ nguyên nết viết.</span>
           </h1>
           <p className="home-lead hero-stagger" style={stagger(1)}>
-            Soát lỗi tiếng Việt, bỏ câu dịch sáo và giữ đúng giọng người viết —
-            trên web, trong chatbot hoặc ngay trong AI agent.
+            Bắt mấy câu nghe như Google Dịch đội lốt thông cáo báo chí, gọt cho
+            ra tiếng Việt người thật nói — trên web, trong chatbot hay ngay
+            trong AI agent.
           </p>
           <div className="home-actions hero-stagger" style={stagger(2)}>
             <Link href="/check" className="button-primary">
@@ -38,7 +39,8 @@ export default function HomePage() {
             <InstallCommand variant="hero" label="Cài nhanh cho AI agent" />
           </div>
           <p className="home-facts hero-stagger" style={stagger(4)}>
-            4 skill chuyên biệt · 63 quy tắc soát · 103 ví dụ · 211 ca kiểm thử
+            4 skill chuyên trị · 63 quy tắc bắt bài · 103 ví dụ · 211 ca kiểm
+            thử bảo toàn
           </p>
         </div>
 
@@ -49,10 +51,10 @@ export default function HomePage() {
           aria-labelledby="comparison-title"
         >
           <header className="stage-specimen-head">
-            <h2 id="comparison-title">Cùng một bản nháp. Hai bản sửa.</h2>
+            <h2 id="comparison-title">Cùng một bản nháp. Hai số phận.</h2>
             <p>
-              Hai lượt AI nhận cùng đoạn gốc và yêu cầu. Một lượt đọc thêm bộ
-              hướng dẫn tiếng Việt.
+              Cùng một đề bài, cùng một bản gốc. Một lượt AI tự bơi; lượt kia có
+              đọc thêm bộ hướng dẫn tiếng Việt cho đỡ ngáo chữ.
             </p>
           </header>
           <SpotlightCard className="showcase-frame beam-edge">
@@ -63,11 +65,11 @@ export default function HomePage() {
           </SpotlightCard>
           <div className="proof-end">
             <p>
-              12 chủ đề đối chiếu từ email công việc, review, CSKH, giữ giọng
-              vùng miền đến bài mạng xã hội gỡ khuôn AI.
+              12 ca đối chiếu từ email công sở, review đồ công nghệ, tin nhắn
+              CSKH, giữ giọng vùng miền tới bài mạng xã hội đầy khuôn AI.
             </p>
             <Link href="/examples" className="text-link action-link">
-              Xem đầy đủ ví dụ và bản ghi{" "}
+              Xem đủ 12 ca và bản ghi gốc{" "}
               <Icon name="arrow" width="16" height="16" />
             </Link>
           </div>
@@ -79,10 +81,10 @@ export default function HomePage() {
         aria-labelledby="capabilities-title"
       >
         <div className="section-head-centered">
-          <h2 id="capabilities-title">Bốn skill chuyên biệt cho tiếng Việt</h2>
+          <h2 id="capabilities-title">Bốn bộ skill, mỗi bộ trị một nết</h2>
           <p className="section-description">
-            Chọn từng bộ hướng dẫn để xem ví dụ sửa thực tế và lấy lệnh cài
-            riêng.
+            Bấm từng thẻ để xem câu trước–sau đổi thế nào, ưng bộ nào thì chép
+            lệnh cài riêng bộ đó.
           </p>
         </div>
         <SkillShowcase />
@@ -93,10 +95,10 @@ export default function HomePage() {
         aria-labelledby="use-title"
       >
         <div className="section-head-centered">
-          <h2 id="use-title">Chọn cách bắt đầu</h2>
+          <h2 id="use-title">Chọn chỗ tiện tay nhất</h2>
           <p>
-            Dùng trực tiếp trên trình duyệt, tải gói cho chatbot hoặc cài vào
-            agent dòng lệnh.
+            Chạy thẳng trên trình duyệt, ném vào chatbot quen dùng hoặc cài luôn
+            cho AI agent đỡ phải dặn lại mỗi lần.
           </p>
         </div>
         <div className="use-grid">
@@ -104,8 +106,8 @@ export default function HomePage() {
             <div>
               <h3>Trên web</h3>
               <p>
-                Dán văn bản để soát tức thì 63 quy tắc, xem vị trí lỗi và thử
-                viết lại theo ngữ cảnh.
+                Dán bài vào là rà liền 63 quy tắc, chỉ tận mặt dòng nào nghe hơi
+                nhựa rồi thử viết lại theo đúng hoàn cảnh.
               </p>
             </div>
             <Link href="/check" className="button-primary">
@@ -117,8 +119,8 @@ export default function HomePage() {
             <div>
               <h3>Trong chatbot</h3>
               <p>
-                Tải gói ZIP cho Claude, Gemini hoặc chép yêu cầu mẫu có sẵn sang
-                ChatGPT và chatbot khác.
+                Tải gói ZIP cho Claude, Gemini hoặc chép sẵn yêu cầu mẫu quăng
+                qua ChatGPT — khỏi cần nhớ cả sớ quy tắc.
               </p>
             </div>
             <Link href="/start" className="text-link action-link">
@@ -130,8 +132,8 @@ export default function HomePage() {
             <div>
               <h3>Trong AI agent</h3>
               <p>
-                Cài vào Cursor, Claude Code, Codex hay Antigravity bằng lệnh{" "}
-                <code>npx skills</code> ở đầu trang.
+                Gắn vào Cursor, Claude Code, Codex hay Antigravity bằng đúng một
+                dòng lệnh <code>npx skills</code> ở đầu trang.
               </p>
             </div>
             <a
@@ -152,7 +154,7 @@ export default function HomePage() {
         aria-labelledby="faq-title"
       >
         <div className="faq-heading">
-          <h2 id="faq-title">Câu hỏi thường gặp</h2>
+          <h2 id="faq-title">Mấy câu hay bị hỏi</h2>
           <p>
             <Link href="/guide" className="text-link action-link">
               Xem hướng dẫn <Icon name="arrow" width="16" height="16" />
@@ -161,31 +163,42 @@ export default function HomePage() {
         </div>
         <div className="faq-list">
           <details>
-            <summary>Tôi có thể thử ngay trên web không?</summary>
+            <summary>
+              Vào thử ngay trên web được không, có bắt đăng ký không?
+            </summary>
             <p>
-              Có. Mở trình soát và dùng đoạn mẫu hoặc dán văn bản của bạn. Mỗi
-              phát hiện ghi vị trí, lý do và gợi ý để bạn cân nhắc.
+              Được, không cần tài khoản gì cả. Mở trình soát rồi dán bài của bạn
+              hoặc bấm đoạn mẫu có sẵn. Mỗi chỗ bị gọi tên đều có dòng, lý do và
+              gợi ý để bạn tự chốt — thích thì sửa, không ưng thì kệ.
             </p>
           </details>
           <details>
-            <summary>Nếu chatbot của tôi chưa có mục Skills?</summary>
+            <summary>
+              Chatbot của tôi không có mục Skills thì đứng nhìn à?
+            </summary>
             <p>
-              Bạn vẫn có thể dán yêu cầu mẫu vào cuộc trò chuyện. Nếu chatbot hỗ
-              trợ đọc tệp, hãy đính kèm bộ hướng dẫn đầy đủ.
+              Không đến mức đó. Bạn cứ chép yêu cầu mẫu dán thẳng vào khung
+              chat. Nếu chatbot đọc được tệp, đính kèm thêm bộ hướng dẫn đầy đủ
+              là nó hiểu bài ngay.
             </p>
           </details>
           <details>
-            <summary>Hai bản ví dụ được tạo ra sao?</summary>
+            <summary>
+              Hai bản so sánh có phải tự viết tay cho đẹp mặt skill không?
+            </summary>
             <p>
-              Dự án ghi nhận ba đợt chạy subagent độc lập trên cùng đề bài (6 đề
-              bài ngày 04/11/2026, 4 đề bài ngày 04/12/2026 và 2 đề bài gỡ khuôn
-              AI mạng xã hội ngày 06/12/2026). Một lượt chỉ đọc đề bài; lượt kia
-              đọc thêm bộ hướng dẫn tiếng Việt. Bạn có thể đọc nguyên văn cả hai
-              kết quả cùng đề bài và bản ghi trên GitHub.
+              Không. Dự án chạy ba đợt subagent độc lập trên cùng đề bài (6 ca
+              ngày 04/11/2026, 4 ca ngày 04/12/2026 và 2 ca gỡ khuôn AI mạng xã
+              hội ngày 06/12/2026). Một lượt chỉ nhận đề; lượt kia đọc thêm bộ
+              skill. Cả hai bản đều đăng nguyên văn, kèm bản ghi và mã băm trên
+              GitHub để bạn tự kiểm.
             </p>
           </details>
           <details>
-            <summary>Tôi có thể gửi góp ý ở đâu?</summary>
+            <summary>
+              Gặp chỗ công cụ bắt nhầm hoặc muốn góp kèo sửa hay hơn thì gửi
+              đâu?
+            </summary>
             <p>
               Mở{" "}
               <a
@@ -196,8 +209,9 @@ export default function HomePage() {
               >
                 một issue trên GitHub
               </a>{" "}
-              để góp ý hoặc báo lỗi. Nhóm duy trì sẽ xem các ví dụ đóng góp
-              trước khi đưa vào bộ dữ liệu.
+              rồi ném đoạn văn vào kèm ngữ cảnh. Nhóm làm dự án sẽ đọc từng ca
+              trước khi đưa vào bộ dữ liệu — mấy câu nên giữ nguyên còn quý hơn
+              câu bị sửa lố.
             </p>
           </details>
         </div>

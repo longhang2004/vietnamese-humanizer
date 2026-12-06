@@ -10,16 +10,17 @@ import { REPOSITORY_URL } from "../../lib/repository";
 export const metadata: Metadata = {
   title: "Ví dụ biên tập",
   description:
-    "Đọc 12 cặp bản sửa nguyên văn qua ba đợt chạy AI. Mỗi cặp có cùng đoạn gốc, yêu cầu và bản ghi để đối chiếu.",
+    "Đọc nguyên văn 12 cặp bản sửa qua ba đợt chạy AI. Cùng đề bài, cùng đoạn gốc, có đủ bản ghi để bạn tự đối chiếu.",
   alternates: { canonical: "/examples" },
 };
 
 export default function ExamplesPage() {
   return (
     <div className={styles.examples}>
-      <ReadingHeader title="Câu chữ thay đổi ra sao?">
-        Đọc hai bản sửa từ cùng một bản nháp. Một lượt AI dùng thêm bộ hướng dẫn
-        tiếng Việt. Mười hai cặp này minh họa cách sửa qua từng đề bài thực tế.
+      <ReadingHeader title="Đọc skill xong, AI viết khác chỗ nào?">
+        Cùng một bản nháp, hai lượt AI ra tay. Một lượt có đọc thêm bộ hướng dẫn
+        tiếng Việt. Mười hai ca dưới đây đăng nguyên văn — cả chỗ gọn hẳn lẫn
+        chỗ chỉ khác vài chữ.
       </ReadingHeader>
       <ComparisonExplorer
         cases={comparisons.cases}
@@ -27,20 +28,20 @@ export default function ExamplesPage() {
         headingLevel={2}
       />
       <details className={styles.methodology}>
-        <summary>Cách tạo các cặp ví dụ</summary>
+        <summary>12 cặp này lấy ở đâu ra?</summary>
         <p>
-          Bộ ví dụ gồm ba đợt ghi nhận độc lập: 6 cặp ngày 04/11/2026 (hai agent
-          Codex, agent dùng skill đọc tại commit <code>845c379</code>), 4 cặp mở
-          rộng ngày 04/12/2026 cho review, chính luận, CSKH và giữ sắc thái vùng
-          miền (hai subagent research, agent dùng skill đọc tại commit{" "}
-          <code>7cd6cb8</code>) và 2 cặp gỡ khuôn AI mạng xã hội ngày 06/12/2026
-          (hai subagent research, agent dùng skill đọc tại commit{" "}
-          <code>ae2fa17</code>). Tất cả cặp đều được đăng nguyên văn.
+          Toàn bộ ví dụ đến từ ba đợt chạy độc lập trên cùng đề bài: 6 cặp ngày
+          04/11/2026 (hai agent Codex, lượt dùng skill đọc tại commit{" "}
+          <code>845c379</code>), 4 cặp ngày 04/12/2026 cho review, chính luận,
+          CSKH và giữ giọng vùng miền (hai subagent research, lượt dùng skill
+          đọc tại commit <code>7cd6cb8</code>) và 2 cặp gỡ khuôn AI mạng xã hội
+          ngày 06/12/2026 (hai subagent research, lượt dùng skill đọc tại commit{" "}
+          <code>ae2fa17</code>). Không có câu nào được sửa tay sau khi chạy.
         </p>
         <p>
-          Các agent trong mỗi đợt nhận cùng đề bài và đoạn gốc. Mã phiên bản chi
-          tiết của nhà cung cấp và seed không được môi trường hiển thị. Các ví
-          dụ này chưa qua chấm độc lập của người đọc bản ngữ.
+          Cả hai lượt trong mỗi đợt đều nhận cùng đề bài và bản nháp. Hệ thống
+          không lộ seed hay mã phiên bản chi tiết của mô hình, và các cặp này
+          chưa qua người đọc bản ngữ chấm điểm độc lập.
         </p>
         <p>
           Bạn có thể đối chiếu toàn bộ đề bài, bản ghi và mã băm nguồn tại{" "}
@@ -85,8 +86,11 @@ export default function ExamplesPage() {
       <ABReviewEntry />
       <section className={styles.nextAction} aria-labelledby="examples-next">
         <div>
-          <h2 id="examples-next">Thử với bản nháp của bạn</h2>
-          <p>Dán văn bản vào trình soát hoặc lấy yêu cầu mẫu cho chatbot.</p>
+          <h2 id="examples-next">Thử luôn lên bản nháp của bạn</h2>
+          <p>
+            Quăng đoạn đang viết vào trình soát, hoặc lấy yêu cầu mẫu ném qua
+            chatbot.
+          </p>
         </div>
         <div className={styles.actions}>
           <Link className="button-primary" href="/check">

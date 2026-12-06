@@ -19,15 +19,15 @@ const DEFAULT_STYLE: RewriteStyle = {
 };
 
 const PROFILE_HINTS: Record<RewriteStyle["profile"], string> = {
-  preserve: "Giữ loại bài và giọng hiện có; chỉ sửa những chỗ cần thiết.",
-  plain: "Làm rõ mạch ý và quan hệ giữa các câu, giữ nét riêng của người viết.",
-  business:
-    "Làm rõ việc cần làm, trách nhiệm và thời hạn đã có trong nội dung.",
-  technical: "Giữ chính xác điều kiện, thuật ngữ, code và thứ tự thao tác.",
+  preserve: "Giữ nguyên thể loại lẫn giọng cũ; chỗ nào ổn thì khỏi đụng.",
+  plain:
+    "Làm rõ mạch ý để người đọc hiểu liền một lèo, vẫn giữ nết viết riêng.",
+  business: "Chốt thẳng việc cần làm, ai ôm và hạn chót — bỏ phần rào đón.",
+  technical: "Giữ nguyên điều kiện, thuật ngữ, code và đúng thứ tự thao tác.",
   administrative:
-    "Làm rõ nội dung, giữ đúng yêu cầu, thẩm quyền và mẫu văn bản đã có.",
-  social: "Giữ giọng cá nhân, mạch chia sẻ và cách nói phù hợp với cộng đồng.",
-  marketing: "Làm rõ sản phẩm, lợi ích có căn cứ và điều kiện ưu đãi.",
+    "Sửa cho sáng ý nhưng vẫn giữ đúng thể thức, thẩm quyền và mẫu văn bản.",
+  social: "Giữ giọng cá nhân, nhịp kể và kiểu nói hợp gu cộng đồng.",
+  marketing: "Nói rõ món cần bán, lợi ích có căn cứ và điều kiện đi kèm.",
 };
 
 const CONTEXT_PRESETS: {
@@ -247,10 +247,10 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
     <section className={styles.rewrite} aria-labelledby="rewrite-title">
       <div className={styles.toolbar}>
         <div>
-          <h2 id="rewrite-title">Gợi ý viết lại tự nhiên</h2>
+          <h2 id="rewrite-title">Nhờ AI viết lại cho đỡ sáo</h2>
           <p className={styles.rewriteIntro}>
-            Gợi ý cách diễn đạt theo người đọc và ngữ cảnh. Bạn đọc lại trước
-            khi dùng.
+            Đề xuất lại câu chữ theo đúng người đọc và hoàn cảnh. AI hay nổi
+            hứng thêm mắm dặm muối nên nhớ đọc lại trước khi dùng.
           </p>
         </div>
         <button
@@ -455,9 +455,8 @@ export const RewritePanel: React.FC<RewritePanelProps> = ({
               }
             />
             <span>
-              Cho phép giảm lời khen quá mức và lời đồng cảm theo khuôn. Cảm xúc
-              có thể được diễn đạt nhẹ hơn; dữ kiện và cam kết vẫn phải giữ
-              nguyên.
+              Cho phép gọt bớt lời khen có cánh và câu đồng cảm tổng đài. Giọng
+              sẽ bớt kịch tính hơn, còn số liệu với cam kết vẫn giữ nguyên.
             </span>
           </label>
         </div>

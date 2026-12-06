@@ -95,7 +95,10 @@ export function Checker() {
       <header className={styles.heading}>
         <div>
           <h1>Soát văn phong tiếng Việt</h1>
-          <p>Tìm chỗ cần đọc lại, hiểu lý do và tự chọn cách sửa phù hợp.</p>
+          <p>
+            Chỉ mặt chỗ nghe hơi gượng, giải thích vì sao, còn sửa hay giữ
+            nguyên là quyền của bạn.
+          </p>
         </div>
         {capabilities.contributions && (
           <Link href="/contribute" className="text-link action-link">
@@ -132,8 +135,8 @@ export function Checker() {
                 </div>
                 <p>{errorMsg}</p>
                 <p>
-                  Văn bản của bạn vẫn được giữ trong ô nhập. Bấm “Soát văn
-                  phong” để thử lại.
+                  Bản nháp của bạn vẫn nằm yên trong ô nhập, không mất chữ nào.
+                  Bấm “Soát văn phong” để thử lại.
                 </p>
                 <Link href="/start" className="text-link action-link">
                   Dùng trong chatbot
@@ -148,7 +151,7 @@ export function Checker() {
                 <div className={styles.toolbar}>
                   <h2>Đang kiểm tra văn bản…</h2>
                 </div>
-                <p>Đang đối chiếu với các nhóm quy tắc bạn đã chọn.</p>
+                <p>Đang soi từng câu theo các nhóm quy tắc bạn vừa chọn.</p>
                 <div aria-hidden="true" className={styles.skeleton}>
                   {[0, 1, 2].map((item) => (
                     <div key={item} className={styles.skeletonItem}>
@@ -175,10 +178,10 @@ export function Checker() {
                   <h2 id="results-title">Kết quả soát văn phong</h2>
                 </div>
                 <div className={styles.emptyContent}>
-                  <h3>Bắt đầu từ một đoạn bạn đang viết.</h3>
+                  <h3>Chưa có chữ nào để soi cả.</h3>
                   <p>
-                    Dán văn bản rồi bấm “Soát văn phong”. Bạn cũng có thể thử
-                    văn bản mẫu để xem cách đọc kết quả.
+                    Dán đoạn bạn đang viết rồi bấm “Soát văn phong”. Lười gõ thì
+                    bấm “Thử văn bản mẫu” xem trình soát bắt bài ra sao.
                   </p>
                 </div>
               </section>

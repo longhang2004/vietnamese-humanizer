@@ -93,7 +93,7 @@ export const ContributeForm: React.FC<ContributeFormProps> = ({ skills }) => {
               maxLength={20000}
               value={inputText}
               onChange={(event) => setInputText(event.target.value)}
-              placeholder="Dán đoạn bạn muốn góp ý hoặc sửa lại."
+              placeholder="Dán đoạn nghe hơi gượng hoặc muốn giữ nguyên."
               className={`field ${styles.contributionText}`}
             />
           </label>
@@ -106,7 +106,7 @@ export const ContributeForm: React.FC<ContributeFormProps> = ({ skills }) => {
               maxLength={20000}
               value={suggestion}
               onChange={(event) => setSuggestion(event.target.value)}
-              placeholder="Dán bản đã sửa, giữ nguyên dữ kiện và ý nghĩa của đoạn gốc."
+              placeholder="Dán bản bạn thấy đọc trôi hơn, vẫn giữ nguyên số liệu với ý gốc."
               className={`field ${styles.contributionText}`}
             />
           </label>
@@ -120,7 +120,7 @@ export const ContributeForm: React.FC<ContributeFormProps> = ({ skills }) => {
               maxLength={5000}
               value={context}
               onChange={(event) => setContext(event.target.value)}
-              placeholder="Ví dụ: email gửi đồng nghiệp để đổi lịch họp."
+              placeholder="Ví dụ: chat với đồng nghiệp xin dời lịch họp."
               className="field"
             />
           </label>
@@ -132,7 +132,7 @@ export const ContributeForm: React.FC<ContributeFormProps> = ({ skills }) => {
               maxLength={5000}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              placeholder="Bạn sửa chỗ nào, vì sao? Có quy ước nào cần theo không?"
+              placeholder="Chỗ nào đáng sửa, chỗ nào phải giữ nguyên, hay có quy ước gì đặc biệt?"
               className="field"
             />
           </label>

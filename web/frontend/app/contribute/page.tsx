@@ -33,8 +33,8 @@ function ContributionContent() {
         <div>
           <h1>Góp mẫu văn bản</h1>
           <p>
-            Gửi đoạn gốc và cách sửa bạn đề xuất. Nhóm duy trì sẽ xem xét trước
-            khi thêm ví dụ vào bộ dữ liệu của dự án.
+            Ném vào đây đoạn gốc lẫn bản bạn thấy ổn hơn. Nhóm duy trì sẽ đọc
+            lại trước khi thêm vào bộ dữ liệu chung.
           </p>
         </div>
       </header>
@@ -50,8 +50,8 @@ function ContributionContent() {
         <ContributeForm skills={skills} />
       ) : (
         <p className={styles.notice}>
-          Phần gửi mẫu hiện chưa mở. Bạn có thể góp ý hoặc báo trường hợp cần
-          xem lại trong{" "}
+          Phần gửi mẫu hiện chưa mở. Bạn vẫn có thể ném ví dụ hoặc ca bắt nhầm
+          sang{" "}
           <a
             className="text-link"
             href="https://github.com/longhang2004/vietnamese-humanizer/issues"

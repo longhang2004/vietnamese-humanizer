@@ -60,15 +60,15 @@ export const IssueList: React.FC<IssueListProps> = ({
       )}
       {issues.length === 0 ? (
         <div className={styles.noFindings}>
-          <h3>Chưa thấy chỗ cần lưu ý theo các quy tắc đã chọn.</h3>
+          <h3>Chưa bắt được lỗi nào theo các quy tắc bạn đang bật.</h3>
           <p>
-            Kết quả này không có nghĩa văn bản đã hết lỗi. Bạn vẫn nên đọc lại
-            theo ngữ cảnh.
+            Kết quả trống không có nghĩa văn bản đã hết lỗi hay hết sáo. Bạn vẫn
+            nên đọc lại theo đúng người nhận.
           </p>
         </div>
       ) : filteredIssues.length === 0 ? (
         <p className={`${styles.noFindings} ${styles.hint}`}>
-          Chưa có gợi ý thuộc nhóm này. Chọn “Tất cả” để xem các mục còn lại.
+          Nhóm này đang trống. Bấm “Tất cả” để xem mấy mục khác đang chờ bạn.
         </p>
       ) : (
         <div>

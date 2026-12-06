@@ -4,10 +4,10 @@ import styles from "../components/ReadingLayout.module.css";
 export default function NotFound() {
   return (
     <section className={styles.recovery}>
-      <h1>Chưa tìm thấy trang này.</h1>
+      <h1>Trang này đi đâu mất rồi.</h1>
       <p>
-        Đường dẫn có thể đã thay đổi. Bạn có thể về trang chủ hoặc tiếp tục soát
-        văn bản.
+        Chắc đường dẫn vừa đổi hoặc bạn gõ lẹ tay quá. Quay về trang chủ hoặc
+        ghé thẳng trình soát cho đỡ mất công.
       </p>
       <div className={styles.actions}>
         <Link className="button-primary" href="/">

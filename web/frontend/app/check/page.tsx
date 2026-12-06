@@ -5,7 +5,7 @@ import { Checker } from "../../components/Checker";
 export const metadata: Metadata = {
   title: "Soát văn phong tiếng Việt",
   description:
-    "Kiểm tra ngữ pháp, văn phong, câu dịch chưa tự nhiên và lối viết theo khuôn trong văn bản tiếng Việt. Đọc lý do và cân nhắc từng gợi ý theo ngữ cảnh.",
+    "Bắt lỗi ngữ pháp, câu dịch sáo, xưng hô loạn và văn mẫu AI trong tiếng Việt. Chỉ rõ chỗ nào có mùi, quyết định sửa hay không là ở bạn.",
   alternates: { canonical: "/check" },
 };
 

@@ -504,8 +504,8 @@ function ReviewContent() {
       <header className={styles.heading}>
         <h1>Chấm A/B</h1>
         <p>
-          Đọc đoạn gốc và yêu cầu biên tập, rồi chọn bản phù hợp hơn. Hai bản
-          được giấu nhãn.
+          Đọc đoạn gốc và đề bài, rồi chọn bản bạn thấy đọc xuôi tai hơn. Nhãn
+          skill bị giấu kỹ để khỏi chấm theo cảm tính.
         </p>
       </header>
       {capabilities.status === "loading" ? (
@@ -549,8 +549,8 @@ function ReviewEntryContent() {
       <div>
         <h2 id="review-entry-title">Bạn nghiêng về bản nào?</h2>
         <p>
-          Đọc hai bản chỉ mang nhãn A và B. Chọn bản hợp với đề bài hơn hoặc
-          đánh dấu hòa.
+          Hai bản chỉ gắn nhãn A và B cho công bằng. Đọc thử rồi chấm xem bản
+          nào hợp đề hơn — hoặc cho hòa luôn cũng được.
         </p>
       </div>
       <Link className="button-secondary" href="/review">
