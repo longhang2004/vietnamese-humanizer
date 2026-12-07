@@ -68,9 +68,9 @@ export default function HomePage() {
     <>
       <PageHeader>
         <PageHeaderHeading>
-          Sửa câu tiếng Việt
+          Văn phong đậm mùi AI?
           <br />
-          <span>nghe đỡ như AI viết</span>
+          <span>Nhân hóa lại cho hay.</span>
         </PageHeaderHeading>
         <PageHeaderDescription>
           Rà 63 quy tắc ngữ pháp, câu dịch sát tiếng Anh và khuôn văn AI ngay
