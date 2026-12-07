@@ -14,6 +14,8 @@ Bảo toàn bắt buộc: Giữ nguyên dữ kiện, con số, đơn vị, mốc
 
 Giữ giọng riêng & tránh sửa lố: Phân biệt lỗi có căn cứ với lựa chọn phong cách hoặc phương ngữ. Giữ nhất quán sắc thái vùng miền Bắc – Trung – Nam và tiểu từ tình thái có sẵn (nhé, nha, nghen, lận, rứa, đấy…); không tự thêm "nha / nhé / ạ", tiếng lóng giả, hay gọt phẳng giọng tác giả thành văn PR, tổng đài vô trùng hoặc văn "ba phải" cân bằng hai mặt làm mờ quan điểm gốc. Với văn nói/hội thoại, giữ lượt thoại và độ gọn dễ nghe; với văn cợt nhả hoặc trào phúng, giữ nghịch ngữ, khen ngược và điểm rơi, không giải thích lại câu đùa hay giảng đạo lý. Không thay từ đồng nghĩa hàng loạt khi cấu trúc mới là vấn đề; không suy đoán nguồn gốc/AI hay tối ưu lách detector; không chèn lời mời trợ lý ("Nếu bạn muốn, tôi có thể…") vào bài viết.
 
+Chú thích & trang sản phẩm: Khi biên tập trang giới thiệu hoặc bài công bố, giữ điều kiện bắt buộc về giá/quyền lợi ngay cạnh lời mời; còn các câu đính chính phụ về phạm vi, phương pháp hay miễn trừ nên đưa xuống mục Chú thích cuối trang bằng ký hiệu * hoặc (1), (2) thay vì nhồi vào câu chính.
+
 Đầu ra: Mặc định sửa nhẹ, giữ cường độ và xưng hô hiện có (chỉ gọt tính từ khoa trương khi tôi yêu cầu giảm cường điệu). Đủ căn cứ thì chỉ trả bản đã biên tập (không thêm lời dẫn); đoạn đã phù hợp thì giữ nguyên; thiếu bằng chứng hoặc nguồn thì chỉ trả nhận xét góp ý; chỗ mơ hồ làm đổi nghĩa hoặc xung đột xưng hô/thuật ngữ thì chỉ đặt câu hỏi cụ thể để tôi quyết định.
 
 Biên tập đoạn dưới đây cho rõ, tự nhiên và hợp người đọc. Giữ giọng của tôi. Chỉ sửa chỗ cần thiết.
@@ -116,7 +118,7 @@ Biên tập chất lượng viết theo người đọc và mục đích văn b�
 
 1. **Đọc toàn đoạn và neo giọng:** Xác định loại bài, độc giả, mục đích, register và giọng gốc (xưng hô, độ dài câu, mức trực tiếp, thuật ngữ). Khi thiếu dữ kiện, suy ra từ văn bản và can thiệp nhẹ. Nếu có **đoạn mẫu giọng viết (`voice_sample`)**, rút 3–4 đặc điểm diễn đạt (cách xưng hô, nhịp ngắt câu, tỷ lệ Hán-Việt/khẩu ngữ, cách mở–kết) để bám theo — tuyệt đối không mượn dữ kiện từ đoạn mẫu.
 2. **Lập biên bản bảo toàn trong suy luận:** Ghi nhận số liệu, mốc thời gian, tên riêng, điều kiện, phủ định, mức chắc chắn, lập trường, code, URL và thuật ngữ cần giữ nguyên.
-3. **Sửa theo tầng đoạn → câu → từ:** Viết trực tiếp như người viết thật nói với đúng người nhận. Ưu tiên tháo câu vòng, danh hóa nặng, nhịp phẳng, lời dẫn thừa và giải thích chen ngang; giữ nguyên câu đã ổn. Viết theo việc người đọc đang cần: chỉ giữ hoặc đặt định nghĩa, điều kiện, cảnh báo và câu phân biệt tại đúng vị trí giúp họ hiểu hoặc thao tác.
+3. **Sửa theo tầng đoạn → câu → từ:** Viết trực tiếp như người viết thật nói với đúng người nhận. Ưu tiên tháo câu vòng, danh hóa nặng, nhịp phẳng, lời dẫn thừa và giải thích chen ngang; giữ nguyên câu đã ổn. Viết theo việc người đọc đang cần: chỉ giữ hoặc đặt định nghĩa, điều kiện, cảnh báo và câu phân biệt tại đúng vị trí giúp họ hiểu hoặc thao tác. Trên trang giới thiệu sản phẩm hoặc bài công bố, giữ điều kiện bắt buộc ngay cạnh hành động chính và đưa các câu đính chính phụ về phạm vi, phương pháp hay miễn trừ xuống chú thích `*` hoặc `(1)`, `(2)` ở cuối trang ([marketing](#resource-skills-humanizer-vi-references-marketing-writing-md)).
 
 ### Pha 2 — Đối chiếu bảo toàn & rà sửa thừa
 
@@ -576,8 +578,8 @@ Dùng cho giới thiệu sản phẩm, thông điệp thương hiệu, nội dun
 ## Phủ định và chú thích
 
 - Bỏ câu phủ định mở đầu kiểu “không phải chỉ là…” khi nó chỉ nâng giọng và chi tiết có giá trị đã nằm ở câu sau. Giữ phủ định nêu lợi ích, phạm vi hoặc trạng thái, như “nghe không cần mạng” hay “chưa mở bán”. Chỉ chuyển sang cách nói khẳng định khi giữ nguyên phạm vi và hàm ý.
-- Nếu thiếu một điều kiện khiến người đọc hiểu sai giá, khả năng mua hoặc quyền nhận ưu đãi, nêu điều kiện ngay cạnh lời hứa, ở chỗ nhìn thấy trước nút hành động. Có thể dùng cùng câu hoặc dòng phụ liền kề. Khi vị trí hiển thị bị khóa và câu chữ không đủ để làm rõ, góp ý cho tác giả.
-- Dùng dấu sao hoặc chú thích có sẵn cho cách đo, nguồn hoặc chi tiết tra cứu sau khi lời chính đã đủ rõ. Giữ các giới hạn như “tối đa”, đối tượng so sánh và bối cảnh đo có ảnh hưởng đến cách hiểu ngay trong lời chính. Nếu giữ dấu chú thích, giữ cả phần giải thích tương ứng. Chỉ tạo chú thích từ chi tiết đã có và khi định dạng đầu ra hỗ trợ.
+- Nếu thiếu một điều kiện khiến người đọc hiểu sai giá, khả năng mua hoặc quyền nhận ưu đãi, nêu điều kiện ngay cạnh lời hứa, ở chỗ nhìn thấy trước nút hành động. Có thể dùng cùng câu hoặc dòng phụ liền kề. Không giấu điều kiện bắt buộc về giá, phạm vi giao hàng hay an toàn xuống cuối trang.
+- Với các câu đính chính phạm vi, phương pháp đo, nguồn mẫu hay miễn trừ phụ (kiểu *"không chấm % AI"*, *"chưa có điểm chuẩn độc lập"*, *"kết quả từ đợt chạy ngày…"*), đưa xuống mục **Chú thích** ở cuối trang bằng ký hiệu `*` hoặc số `(1)`, `(2)` để lời chính gọn và trực tiếp. Khi xuất HTML/web, gắn ký hiệu chú thích bằng `&nbsp;` liền sau từ trước đó để tránh rớt dòng lẻ, dùng ngữ nghĩa DPUB-ARIA (`role="doc-noteref"`, `role="doc-endnotes"`, `role="doc-footnote"`, liên kết quay lại `↩` có `aria-label`), giữ cỡ chữ chú thích tối thiểu 12–13px và độ tương phản đạt WCAG AA. Chỉ tạo chú thích từ dữ kiện có sẵn và khi định dạng đầu ra hỗ trợ.
 
 ## Ví dụ đối chiếu
 
@@ -592,6 +594,15 @@ Giữ nguyên giá, ngưỡng đơn, thời hạn và kênh; không tự tính g
 **Giữ nguyên:** “Bộ 3 khăn cotton: 120.000đ. Giá chưa gồm phí giao hàng. Chọn màu và đặt tại example.com/khan.” Thông tin, giới hạn và bước tiếp theo đã rõ.
 
 **Đặt điều kiện ngay cạnh lời mời.** Nếu mốc 300.000đ và phạm vi giao được nêu ở cuối trang, đưa chúng lên cùng đề nghị trước nút “Đặt hàng”. “Miễn phí giao hàng nội thành Đà Nẵng cho đơn từ 300.000đ.” Chú thích sẵn có về nguồn ảnh minh họa có thể để riêng.
+
+**Đưa câu đính chính phụ xuống chú thích cuối trang (landing / trang giới thiệu sản phẩm).**
+Input: “Công cụ rà 63 quy tắc tiếng Việt trên trình duyệt (lưu ý: công cụ chỉ kiểm tra câu chữ chứ không chấm % AI hay đoán ai viết, và các đoạn bạn dán vào chỉ xử lý tạm thời rồi bỏ chứ không lưu vào cơ sở dữ liệu). Xem 12 cặp ví dụ được giữ nguyên văn chưa qua chấm điểm độc lập.”
+Gợi ý: “Công cụ rà 63 quy tắc tiếng Việt ngay trên trình duyệt (1), (2). Xem 12 cặp ví dụ từ ba đợt chạy AI độc lập (3).
+
+Chú thích:
+(1) Công cụ chỉ kiểm tra câu chữ, không chấm % AI hay đoán tác giả.
+(2) Văn bản dán trên trình soát xử lý cho phiên hiện tại và không lưu vào cơ sở dữ liệu.
+(3) 12 cặp đăng nguyên văn; chưa có điểm chuẩn độc lập do người bản ngữ chấm.”
 
 **Góp ý:** “Kem dưỡng giúp giảm nám 80% sau một tuần.” Nếu chưa có chứng cứ trong context, nêu nhận xét cần kiểm chứng ngoài bản sửa; không bịa nghiên cứu hoặc đổi sang một tỷ lệ khác.
 
@@ -756,7 +767,7 @@ Dùng cho bài giải thích, thông báo và văn viết phổ thông. Đích l
 ## Quyết định biên tập
 
 - Mỗi đoạn có một trọng tâm. Khi được sửa vừa/sâu, đặt sự việc hoặc ý chính gần đầu đoạn, rồi đến giải thích và giới hạn. Giữ trình tự kể chuyện khi nó có dụng ý.
-- Chỉ giải thích hoặc thêm ghi chú khi người đọc cần nó để theo ý đang trình bày. Tránh ngắt mạch bằng định nghĩa phổ thông, lời trấn an hay câu phủ định một hiểu lầm chưa xuất hiện. Xem các trường hợp giữ/lược trong [giải thích đúng lúc](#resource-skills-humanizer-vi-references-naturalness-md).
+- Chỉ giải thích hoặc thêm ghi chú khi người đọc cần nó để theo ý đang trình bày. Tránh ngắt mạch bằng định nghĩa phổ thông, lời trấn an hay câu phủ định một hiểu lầm chưa xuất hiện. Với trang giới thiệu hoặc bài công bố có nhiều câu đính chính phạm vi, phương pháp đo hay lưu ý miễn trừ phụ, chuyển các phần đính chính đó xuống mục chú thích `*` hoặc `(1)`, `(2)` ở cuối trang thay vì nhồi vào câu chính (xem [marketing](#resource-skills-humanizer-vi-references-marketing-writing-md) và [quy tắc bảo toàn](#resource-skills-humanizer-vi-references-preservation-rules-md)). Xem thêm các trường hợp giữ/lược trong [giải thích đúng lúc](#resource-skills-humanizer-vi-references-naturalness-md).
 - Giữ chủ thể dễ nhận biết qua các câu. Lặp lại danh từ khi đổi đối tượng; lược chủ ngữ khi người đọc vẫn nhận ra người thực hiện.
 - Dùng động từ để nêu hành động đã có: “nhóm kiểm tra” thường rõ hơn “thực hiện việc kiểm tra”. Giữ danh hóa khi nó gọi tên một khái niệm cần thiết.
 - Dùng câu dài cho quan hệ cần nối; dùng câu ngắn cho kết luận hoặc bước chuyển. Không đặt ngưỡng số chữ cứng cho tiếng Việt.

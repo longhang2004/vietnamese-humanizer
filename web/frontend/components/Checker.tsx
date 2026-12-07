@@ -6,6 +6,7 @@ import { useCapabilities } from "./CapabilityNav";
 import { Editor } from "./Editor";
 import { IssueList } from "./IssueList";
 import { RewritePanel } from "./RewritePanel";
+import { FootnoteList, FootnoteRef, type FootnoteEntry } from "./ui/Footnotes";
 import { fetchPatterns, fetchSkills, lintText } from "../lib/api";
 import type { LintResponse, PatternItem, SkillItem } from "../lib/types";
 import styles from "./workspace.module.css";
@@ -96,8 +97,8 @@ export function Checker() {
         <div>
           <h1>Soát văn phong tiếng Việt</h1>
           <p>
-            Dán bài vào xem chỗ nào đọc hơi cấn. Tool chỉ nhắc thôi, sửa hay bỏ
-            qua là chuyện của bạn.
+            Dán bài vào xem chỗ nào đọc hơi cấn.
+            <FootnoteRef id="checker-privacy" index={1} />
           </p>
         </div>
         {capabilities.contributions && (
@@ -204,6 +205,26 @@ export function Checker() {
           />
         )}
       </div>
+      <FootnoteList
+        items={
+          [
+            {
+              id: "checker-privacy",
+              content: (
+                <>
+                  Trình soát xử lý văn bản cho phiên hiện tại và không lưu vào
+                  cơ sở dữ liệu; quyết định sửa hay giữ nguyên luôn nằm ở bạn.
+                  Xem{" "}
+                  <Link href="/privacy" className="text-link">
+                    Quyền riêng tư
+                  </Link>
+                  .
+                </>
+              ),
+            },
+          ] satisfies FootnoteEntry[]
+        }
+      />
     </div>
   );
 }

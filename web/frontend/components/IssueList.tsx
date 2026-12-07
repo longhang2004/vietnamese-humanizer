@@ -62,8 +62,8 @@ export const IssueList: React.FC<IssueListProps> = ({
         <div className={styles.noFindings}>
           <h3>Chưa thấy chỗ cần lưu ý theo các quy tắc đã chọn.</h3>
           <p>
-            Kết quả trống không có nghĩa văn bản đã hết lỗi. Bạn cứ đọc lại một
-            lượt theo đúng người nhận cho chắc.
+            Kết quả này không có nghĩa văn bản đã hết lỗi. Bạn vẫn nên đọc lại
+            theo ngữ cảnh.
           </p>
         </div>
       ) : filteredIssues.length === 0 ? (

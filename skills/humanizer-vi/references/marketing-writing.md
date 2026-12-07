@@ -21,8 +21,8 @@ Dùng cho giới thiệu sản phẩm, thông điệp thương hiệu, nội dun
 ## Phủ định và chú thích
 
 - Bỏ câu phủ định mở đầu kiểu “không phải chỉ là…” khi nó chỉ nâng giọng và chi tiết có giá trị đã nằm ở câu sau. Giữ phủ định nêu lợi ích, phạm vi hoặc trạng thái, như “nghe không cần mạng” hay “chưa mở bán”. Chỉ chuyển sang cách nói khẳng định khi giữ nguyên phạm vi và hàm ý.
-- Nếu thiếu một điều kiện khiến người đọc hiểu sai giá, khả năng mua hoặc quyền nhận ưu đãi, nêu điều kiện ngay cạnh lời hứa, ở chỗ nhìn thấy trước nút hành động. Có thể dùng cùng câu hoặc dòng phụ liền kề. Khi vị trí hiển thị bị khóa và câu chữ không đủ để làm rõ, góp ý cho tác giả.
-- Dùng dấu sao hoặc chú thích có sẵn cho cách đo, nguồn hoặc chi tiết tra cứu sau khi lời chính đã đủ rõ. Giữ các giới hạn như “tối đa”, đối tượng so sánh và bối cảnh đo có ảnh hưởng đến cách hiểu ngay trong lời chính. Nếu giữ dấu chú thích, giữ cả phần giải thích tương ứng. Chỉ tạo chú thích từ chi tiết đã có và khi định dạng đầu ra hỗ trợ.
+- Nếu thiếu một điều kiện khiến người đọc hiểu sai giá, khả năng mua hoặc quyền nhận ưu đãi, nêu điều kiện ngay cạnh lời hứa, ở chỗ nhìn thấy trước nút hành động. Có thể dùng cùng câu hoặc dòng phụ liền kề. Không giấu điều kiện bắt buộc về giá, phạm vi giao hàng hay an toàn xuống cuối trang.
+- Với các câu đính chính phạm vi, phương pháp đo, nguồn mẫu hay miễn trừ phụ (kiểu *"không chấm % AI"*, *"chưa có điểm chuẩn độc lập"*, *"kết quả từ đợt chạy ngày…"*), đưa xuống mục **Chú thích** ở cuối trang bằng ký hiệu `*` hoặc số `(1)`, `(2)` để lời chính gọn và trực tiếp. Khi xuất HTML/web, gắn ký hiệu chú thích bằng `&nbsp;` liền sau từ trước đó để tránh rớt dòng lẻ, dùng ngữ nghĩa DPUB-ARIA (`role="doc-noteref"`, `role="doc-endnotes"`, `role="doc-footnote"`, liên kết quay lại `↩` có `aria-label`), giữ cỡ chữ chú thích tối thiểu 12–13px và độ tương phản đạt WCAG AA. Chỉ tạo chú thích từ dữ kiện có sẵn và khi định dạng đầu ra hỗ trợ.
 
 ## Ví dụ đối chiếu
 
@@ -37,6 +37,15 @@ Giữ nguyên giá, ngưỡng đơn, thời hạn và kênh; không tự tính g
 **Giữ nguyên:** “Bộ 3 khăn cotton: 120.000đ. Giá chưa gồm phí giao hàng. Chọn màu và đặt tại example.com/khan.” Thông tin, giới hạn và bước tiếp theo đã rõ.
 
 **Đặt điều kiện ngay cạnh lời mời.** Nếu mốc 300.000đ và phạm vi giao được nêu ở cuối trang, đưa chúng lên cùng đề nghị trước nút “Đặt hàng”. “Miễn phí giao hàng nội thành Đà Nẵng cho đơn từ 300.000đ.” Chú thích sẵn có về nguồn ảnh minh họa có thể để riêng.
+
+**Đưa câu đính chính phụ xuống chú thích cuối trang (landing / trang giới thiệu sản phẩm).**
+Input: “Công cụ rà 63 quy tắc tiếng Việt trên trình duyệt (lưu ý: công cụ chỉ kiểm tra câu chữ chứ không chấm % AI hay đoán ai viết, và các đoạn bạn dán vào chỉ xử lý tạm thời rồi bỏ chứ không lưu vào cơ sở dữ liệu). Xem 12 cặp ví dụ được giữ nguyên văn chưa qua chấm điểm độc lập.”
+Gợi ý: “Công cụ rà 63 quy tắc tiếng Việt ngay trên trình duyệt (1), (2). Xem 12 cặp ví dụ từ ba đợt chạy AI độc lập (3).
+
+Chú thích:
+(1) Công cụ chỉ kiểm tra câu chữ, không chấm % AI hay đoán tác giả.
+(2) Văn bản dán trên trình soát xử lý cho phiên hiện tại và không lưu vào cơ sở dữ liệu.
+(3) 12 cặp đăng nguyên văn; chưa có điểm chuẩn độc lập do người bản ngữ chấm.”
 
 **Góp ý:** “Kem dưỡng giúp giảm nám 80% sau một tuần.” Nếu chưa có chứng cứ trong context, nêu nhận xét cần kiểm chứng ngoài bản sửa; không bịa nghiên cứu hoặc đổi sang một tỷ lệ khác.
 

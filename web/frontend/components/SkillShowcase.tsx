@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { starterSkills } from "../lib/onboarding";
 import { InstallCommand } from "./InstallCommand";
-import { SpotlightCard } from "./SpotlightCard";
+import { SurfaceCard } from "./ui/SurfaceCard";
 
 interface SkillSpecimen {
   before: string;
@@ -66,7 +66,7 @@ export function SkillShowcase() {
         })}
       </div>
 
-      <SpotlightCard className="skill-stage">
+      <SurfaceCard className="skill-stage">
         <div key={active.id} className="skill-stage-body panel-swap">
           <div className="skill-stage-head">
             <div>
@@ -97,7 +97,7 @@ export function SkillShowcase() {
             />
           </div>
         </div>
-      </SpotlightCard>
+      </SurfaceCard>
     </div>
   );
 }

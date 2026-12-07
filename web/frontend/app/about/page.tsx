@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ReadingLayout } from "../../components/ReadingLayout";
+import {
+  FootnoteList,
+  FootnoteRef,
+  type FootnoteEntry,
+} from "../../components/ui/Footnotes";
 import { REPOSITORY_URL } from "../../lib/repository";
 
 export const metadata: Metadata = {
@@ -9,6 +14,36 @@ export const metadata: Metadata = {
     "Bên trong Vietnamese Writing Skills có gì, nguồn quy tắc lấy từ đâu, và những giới hạn hiện tại.",
   alternates: { canonical: "/about" },
 };
+
+const ABOUT_FOOTNOTES: FootnoteEntry[] = [
+  {
+    id: "about-scope",
+    content: (
+      <>
+        Công cụ chỉ kiểm tra câu chữ để hỗ trợ biên tập; không chấm phần trăm
+        AI, không suy đoán tác giả và không kết luận gian lận.
+      </>
+    ),
+  },
+  {
+    id: "about-limits",
+    content: (
+      <>
+        Bộ ca kiểm thử hiện chưa có điểm chuẩn độc lập do người bản ngữ chấm
+        chéo. Đọc thêm{" "}
+        <a href={REPOSITORY_URL + "/tree/main/docs/research"}>
+          nhật ký nghiên cứu
+        </a>
+        ,{" "}
+        <a href={REPOSITORY_URL + "/blob/main/docs/limitations.md"}>
+          giới hạn của công cụ
+        </a>{" "}
+        và <a href={REPOSITORY_URL + "/releases"}>các bản phát hành</a> trên
+        GitHub.
+      </>
+    ),
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -19,7 +54,7 @@ export default function AboutPage() {
       contents={[
         { href: "#purpose", label: "Cách biên tập" },
         { href: "#coverage", label: "Bên trong có gì" },
-        { href: "#evidence", label: "Nguồn và giới hạn" },
+        { href: "#evidence", label: "Nguồn và đối chiếu" },
         { href: "#contribute", label: "Góp ví dụ" },
       ]}
     >
@@ -36,24 +71,21 @@ export default function AboutPage() {
         </p>
       </section>
       <section id="coverage">
-        <h2>Bên trong có gì, và không làm gì</h2>
+        <h2>Bên trong có gì</h2>
         <p>
-          Trình soát web rà văn bản theo quy tắc cố định. Bộ skill hướng dẫn AI
-          cách biên tập cả đoạn. Tính năng viết lại và góp mẫu chỉ bật khi cấu
-          hình dịch vụ cho phép.
+          Trình soát web rà văn bản theo quy tắc cố định; bộ skill hướng dẫn AI
+          biên tập cả đoạn. Tính năng viết lại và góp mẫu bật theo cấu hình dịch
+          vụ.
+          <FootnoteRef id="about-scope" index={1} />
         </p>
         <p>
           Hệ thống hiện có 4 skill, 63 quy tắc, 103 ví dụ và 211 ca kiểm thử
           biên tập, chia cho sáu ngữ cảnh: phổ thông, công việc, kỹ thuật, hành
           chính, mạng xã hội và marketing.
         </p>
-        <p>
-          Công cụ chỉ kiểm tra câu chữ, không chấm phần trăm AI, không đoán ai
-          viết và không kết luận gian lận.
-        </p>
       </section>
       <section id="evidence">
-        <h2>Nguồn quy tắc và giới hạn</h2>
+        <h2>Nguồn và đối chiếu</h2>
         <p>
           Bộ quy tắc tham khảo các bài viết tiếng Việt có nguồn, tài liệu chính
           thức và quy ước biên tập thực tế. Dự án tự soạn ca thử và ghi rõ những
@@ -61,20 +93,8 @@ export default function AboutPage() {
         </p>
         <p>
           <Link href="/examples">Trang ví dụ</Link> đăng nguyên văn kết quả AI
-          kèm bản ghi để đối chiếu; bộ ca kiểm thử hiện chưa có điểm chuẩn độc
-          lập do người bản ngữ chấm chéo.
-        </p>
-        <p>
-          Đọc thêm{" "}
-          <a href={REPOSITORY_URL + "/tree/main/docs/research"}>
-            nhật ký nghiên cứu
-          </a>
-          ,{" "}
-          <a href={REPOSITORY_URL + "/blob/main/docs/limitations.md"}>
-            giới hạn của công cụ
-          </a>{" "}
-          và <a href={REPOSITORY_URL + "/releases"}>các bản phát hành</a> trên
-          GitHub.
+          kèm bản ghi để đối chiếu.
+          <FootnoteRef id="about-limits" index={2} />
         </p>
       </section>
       <section id="contribute">
@@ -92,6 +112,7 @@ export default function AboutPage() {
           Góp ý trên GitHub
         </a>
       </section>
+      <FootnoteList items={ABOUT_FOOTNOTES} />
     </ReadingLayout>
   );
 }

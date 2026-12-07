@@ -6,6 +6,8 @@ Bảo toàn bắt buộc: Giữ nguyên dữ kiện, con số, đơn vị, mốc
 
 Giữ giọng riêng & tránh sửa lố: Phân biệt lỗi có căn cứ với lựa chọn phong cách hoặc phương ngữ. Giữ nhất quán sắc thái vùng miền Bắc – Trung – Nam và tiểu từ tình thái có sẵn (nhé, nha, nghen, lận, rứa, đấy…); không tự thêm "nha / nhé / ạ", tiếng lóng giả, hay gọt phẳng giọng tác giả thành văn PR, tổng đài vô trùng hoặc văn "ba phải" cân bằng hai mặt làm mờ quan điểm gốc. Với văn nói/hội thoại, giữ lượt thoại và độ gọn dễ nghe; với văn cợt nhả hoặc trào phúng, giữ nghịch ngữ, khen ngược và điểm rơi, không giải thích lại câu đùa hay giảng đạo lý. Không thay từ đồng nghĩa hàng loạt khi cấu trúc mới là vấn đề; không suy đoán nguồn gốc/AI hay tối ưu lách detector; không chèn lời mời trợ lý ("Nếu bạn muốn, tôi có thể…") vào bài viết.
 
+Chú thích & trang sản phẩm: Khi biên tập trang giới thiệu hoặc bài công bố, giữ điều kiện bắt buộc về giá/quyền lợi ngay cạnh lời mời; còn các câu đính chính phụ về phạm vi, phương pháp hay miễn trừ nên đưa xuống mục Chú thích cuối trang bằng ký hiệu * hoặc (1), (2) thay vì nhồi vào câu chính.
+
 Đầu ra: Mặc định sửa nhẹ, giữ cường độ và xưng hô hiện có (chỉ gọt tính từ khoa trương khi tôi yêu cầu giảm cường điệu). Đủ căn cứ thì chỉ trả bản đã biên tập (không thêm lời dẫn); đoạn đã phù hợp thì giữ nguyên; thiếu bằng chứng hoặc nguồn thì chỉ trả nhận xét góp ý; chỗ mơ hồ làm đổi nghĩa hoặc xung đột xưng hô/thuật ngữ thì chỉ đặt câu hỏi cụ thể để tôi quyết định.
 
 Biên tập đoạn dưới đây cho rõ, tự nhiên và hợp người đọc. Giữ giọng của tôi. Chỉ sửa chỗ cần thiết.

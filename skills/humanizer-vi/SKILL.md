@@ -17,7 +17,7 @@ Biên tập chất lượng viết theo người đọc và mục đích văn b�
 
 1. **Đọc toàn đoạn và neo giọng:** Xác định loại bài, độc giả, mục đích, register và giọng gốc (xưng hô, độ dài câu, mức trực tiếp, thuật ngữ). Khi thiếu dữ kiện, suy ra từ văn bản và can thiệp nhẹ. Nếu có **đoạn mẫu giọng viết (`voice_sample`)**, rút 3–4 đặc điểm diễn đạt (cách xưng hô, nhịp ngắt câu, tỷ lệ Hán-Việt/khẩu ngữ, cách mở–kết) để bám theo — tuyệt đối không mượn dữ kiện từ đoạn mẫu.
 2. **Lập biên bản bảo toàn trong suy luận:** Ghi nhận số liệu, mốc thời gian, tên riêng, điều kiện, phủ định, mức chắc chắn, lập trường, code, URL và thuật ngữ cần giữ nguyên.
-3. **Sửa theo tầng đoạn → câu → từ:** Viết trực tiếp như người viết thật nói với đúng người nhận. Ưu tiên tháo câu vòng, danh hóa nặng, nhịp phẳng, lời dẫn thừa và giải thích chen ngang; giữ nguyên câu đã ổn. Viết theo việc người đọc đang cần: chỉ giữ hoặc đặt định nghĩa, điều kiện, cảnh báo và câu phân biệt tại đúng vị trí giúp họ hiểu hoặc thao tác.
+3. **Sửa theo tầng đoạn → câu → từ:** Viết trực tiếp như người viết thật nói với đúng người nhận. Ưu tiên tháo câu vòng, danh hóa nặng, nhịp phẳng, lời dẫn thừa và giải thích chen ngang; giữ nguyên câu đã ổn. Viết theo việc người đọc đang cần: chỉ giữ hoặc đặt định nghĩa, điều kiện, cảnh báo và câu phân biệt tại đúng vị trí giúp họ hiểu hoặc thao tác. Trên trang giới thiệu sản phẩm hoặc bài công bố, giữ điều kiện bắt buộc ngay cạnh hành động chính và đưa các câu đính chính phụ về phạm vi, phương pháp hay miễn trừ xuống chú thích `*` hoặc `(1)`, `(2)` ở cuối trang ([marketing](references/marketing-writing.md)).
 
 ### Pha 2 — Đối chiếu bảo toàn & rà sửa thừa
 
