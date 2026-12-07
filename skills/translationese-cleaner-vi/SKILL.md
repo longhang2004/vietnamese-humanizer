@@ -37,6 +37,7 @@ Nếu một metaphor tiếng Anh có nhiều cách hiểu, dùng diễn đạt t
 - Bị động hợp lệ khi tác nhân không biết, không quan trọng hoặc cần tránh nêu vì lý do chuyên môn.
 - Từ Hán-Việt phù hợp có thể chính xác hơn từ thuần Việt, nhất là trong luật, y khoa và hành chính.
 - Giữ tên tính năng, slogan và thuật ngữ đã được phê duyệt, trừ khi người dùng cho phép đổi.
+- Không cố Việt hóa các từ tiếng Anh đã quen dùng trong ngữ cảnh công việc, kỹ thuật hay sản phẩm số (`FAQ`, `prompt`, `plugin`, `skill`, `CLI`, `PR`, `demo`, `feedback`, `workflow`) thành cụm gượng ép kiểu *"câu hỏi ngắn"*, *"yêu cầu mẫu"* hay *"quy trình dòng lệnh"*; chỉ Việt hóa khi register (pháp lý, hành chính, học thuật) hoặc đối tượng đọc yêu cầu.
 - Không giữ một ẩn dụ dịch sát nếu người Việt khó suy ra nghĩa thực tế.
 
 ## Anti-goals

@@ -10,5 +10,6 @@
 - Một lớp diễn đạt hành chính đơn lẻ trong một câu chưa đủ để kết luận câu bị chồng cấu trúc.
 - Cụm Hán-Việt có thể là thuật ngữ chính xác, không phải dấu hiệu máy móc.
 - Đôi khi cần giữ trật tự gần tiếng Anh để từng câu khớp phụ đề, biểu mẫu hoặc tài liệu song ngữ.
+- Giữ nguyên từ tiếng Anh đã quen dùng như `FAQ`, `prompt`, `plugin`, `skill`, `CLI`, `PR`, `demo`, `feedback`, `workflow` khi bản dịch tiếng Việt nghe gượng hoặc tối nghĩa hơn (trừ văn bản pháp lý, hành chính hoặc độc giả phổ thông cần giải thích).
 
 Khi rủi ro false positive cao, đề xuất phương án và giải thích khác biệt thay vì tự sửa.

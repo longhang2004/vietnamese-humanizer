@@ -13,19 +13,19 @@ test("offers a usable ChatGPT prompt while the plugin has no public listing", ()
     screen.queryByRole("link", { name: "Cài plugin trong ChatGPT" }),
   ).not.toBeInTheDocument();
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("Giữ nguyên dữ kiện");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("Đoạn mẫu giọng viết của tôi");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("Thuật ngữ / quy ước cần giữ nguyên");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("Bắc – Trung – Nam");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("chữa lành");
   expect(screen.getByText(/tạo một Project/i)).toBeInTheDocument();
 });
@@ -47,7 +47,7 @@ test.each(["Claude", "Gemini"])(
       `/downloads/${label.toLowerCase()}/grammar-checker-vi.zip`,
     );
     expect(
-      screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+      screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
     ).toContain("Soát chính tả");
   },
 );
@@ -60,11 +60,11 @@ test("copies the chosen task and clears confirmation when the task changes", asy
     screen.getByLabelText(/Việc cần làm/),
     "translationese-cleaner-vi",
   );
-  await user.click(screen.getByRole("button", { name: "Sao chép yêu cầu" }));
+  await user.click(screen.getByRole("button", { name: "Copy prompt" }));
   expect(write).toHaveBeenCalledWith(
     expect.stringContaining("sửa cấu trúc dịch sát tiếng Anh"),
   );
-  expect(screen.getByRole("status")).toHaveTextContent("Đã sao chép");
+  expect(screen.getByRole("status")).toHaveTextContent("Đã copy prompt");
   await user.selectOptions(
     screen.getByLabelText(/Việc cần làm/),
     "humanizer-vi",
@@ -78,10 +78,10 @@ test("keeps the prompt available for manual copying when clipboard permission is
     new Error("denied"),
   );
   render(<GettingStarted />);
-  await user.click(screen.getByRole("button", { name: "Sao chép yêu cầu" }));
+  await user.click(screen.getByRole("button", { name: "Copy prompt" }));
   expect(screen.getByRole("status")).toHaveTextContent("sao chép trực tiếp");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("[Dán văn bản của bạn vào đây]");
 });
 
@@ -96,9 +96,7 @@ test("switching to another chatbot offers a guide without a stale native downloa
   expect(
     screen.getByRole("link", { name: "Tải bộ hướng dẫn đầy đủ" }),
   ).toHaveAttribute("href", "/downloads/huong-dan-tieng-viet.md");
-  expect(
-    screen.getByRole("button", { name: "Sao chép yêu cầu" }),
-  ).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Copy prompt" })).toBeEnabled();
 });
 
 test("selecting a scenario preset appends context to the starter prompt", async () => {
@@ -109,7 +107,7 @@ test("selecting a scenario preset appends context to the starter prompt", async 
     "satire",
   );
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("Văn trào phúng, châm biếm");
 });
 
@@ -120,21 +118,21 @@ test("selecting Wave A/B scenario presets appends commentary, support, or region
 
   await user.selectOptions(select, "commentary_review");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("cắt kết bài khẩu hiệu đạo lý");
 
   await user.selectOptions(select, "support_chat");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("đồng cảm khuôn mẫu dài dòng");
 
   await user.selectOptions(select, "regional_social");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("tiểu từ tình thái và phương ngữ tự nhiên");
 
   await user.selectOptions(select, "social_ai_slop");
   expect(
-    screen.getByLabelText<HTMLTextAreaElement>("Yêu cầu mẫu").value,
+    screen.getByLabelText<HTMLTextAreaElement>("Prompt mẫu").value,
   ).toContain("broetry");
 });

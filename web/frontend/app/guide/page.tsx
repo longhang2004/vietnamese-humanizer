@@ -62,7 +62,7 @@ export default function GuidePage() {
         </p>
         <p>
           Với ChatGPT hoặc tài khoản Gemini chưa mở mục Skills, bạn tạo một
-          Project hay Gem, dán yêu cầu mẫu vào phần hướng dẫn rồi đính kèm tệp{" "}
+          Project hay Gem, dán prompt mẫu vào phần hướng dẫn rồi đính kèm tệp{" "}
           <code>huong-dan-tieng-viet.md</code> để dùng lại nhiều lần. Khi gửi
           bài, tận dụng thêm hai mục tùy chọn{" "}
           <em>Thuật ngữ / quy ước cần giữ nguyên</em> và{" "}

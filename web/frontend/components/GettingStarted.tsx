@@ -28,10 +28,10 @@ function CopyPrompt({ text }: { text: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
-      setMessage("Đã sao chép yêu cầu.");
+      setMessage("Đã copy prompt.");
     } catch {
       setMessage(
-        "Chưa sao chép được. Chọn nội dung trong ô yêu cầu mẫu và sao chép trực tiếp.",
+        "Chưa sao chép được. Chọn nội dung trong ô prompt mẫu và sao chép trực tiếp.",
       );
     }
   }
@@ -40,11 +40,11 @@ function CopyPrompt({ text }: { text: string }) {
     <div className={styles.copyPrompt}>
       <div className={styles.promptControls}>
         <label className={styles.promptLabel} htmlFor="starter-prompt">
-          Yêu cầu mẫu
+          Prompt mẫu
         </label>
         <button type="button" onClick={copy} className="button-primary">
           <Icon name="copy" width="16" height="16" />
-          Sao chép yêu cầu
+          Copy prompt
         </button>
       </div>
       <textarea
@@ -177,14 +177,14 @@ export function GettingStarted() {
                       </li>
                       <li>
                         Kiểm tra nội dung rồi bấm Create. Nếu tài khoản chưa có
-                        mục Skills, bạn có thể tạo một Gem, dán yêu cầu mẫu vào
+                        mục Skills, bạn có thể tạo một Gem, dán prompt mẫu vào
                         hướng dẫn và đính kèm huong-dan-tieng-viet.md.
                       </li>
                     </>
                   )}
                   <li>
-                    Mở cuộc trò chuyện mới. Dán yêu cầu mẫu và thêm đoạn cần
-                    biên tập.
+                    Mở cuộc trò chuyện mới. Dán prompt mẫu và thêm đoạn cần biên
+                    tập.
                   </li>
                 </ol>
               </div>
@@ -202,17 +202,17 @@ export function GettingStarted() {
                   </a>
                 ) : (
                   <p>
-                    Chưa có plugin công khai trên ChatGPT. Bạn copy yêu cầu mẫu
-                    dán vào khung chat mới, hoặc tạo một Project, dán yêu cầu
-                    mẫu vào phần hướng dẫn rồi đính kèm huong-dan-tieng-viet.md
-                    để lần sau khỏi dán lại.
+                    Chưa có plugin công khai trên ChatGPT. Bạn copy prompt mẫu
+                    dán vào khung chat mới, hoặc tạo một Project, dán prompt mẫu
+                    vào phần hướng dẫn rồi đính kèm huong-dan-tieng-viet.md để
+                    lần sau khỏi dán lại.
                   </p>
                 )}
               </div>
             )}
             {platformId === "other" && (
               <p className={styles.platformSetup}>
-                Copy yêu cầu mẫu rồi dán thẳng vào cuộc trò chuyện mới trong
+                Copy prompt mẫu rồi dán thẳng vào cuộc trò chuyện mới trong
                 chatbot bạn đang dùng.
               </p>
             )}

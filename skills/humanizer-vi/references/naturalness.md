@@ -29,6 +29,14 @@ Từ Hán-Việt mang lại độ nén và tính chuẩn xác trong văn bản p
   - `tối ưu hóa` (phi kỹ thuật) → `chỉnh gọn`, `làm nhanh hơn`, `giảm bớt`.
   - `sử dụng` → `dùng` ở văn phong trò chuyện, blog, hướng dẫn phổ thông.
 
+## Giữ từ tiếng Anh khi tự nhiên hơn
+
+Trong giao diện sản phẩm, tài liệu kỹ thuật, trao đổi công việc và hướng dẫn công cụ số, nhiều thuật ngữ tiếng Anh đã quen dùng đến mức dịch sát sang tiếng Việt lại gây sượng, dài dòng hoặc khó hiểu hơn. Khi câu dịch nghe gượng, giữ nguyên từ tiếng Anh thay vì gọt ép sang tiếng Việt:
+
+- **Giữ từ tiếng Anh quen thuộc khi gọn và tự nhiên hơn bản dịch:** `FAQ` tự nhiên hơn *"Câu hỏi ngắn"* hay *"Các câu hỏi thường gặp"*; `prompt` / `prompt mẫu` tự nhiên hơn *"yêu cầu mẫu"*; `plugin`, `skill`, `CLI`, `PR`, `demo`, `dashboard`, `feedback`, `deadline`, `workflow` tự nhiên hơn những cụm dịch cứng như *"quy trình dòng lệnh"*, *"bản trình diễn"*, *"bảng điều khiển"* trong ngữ cảnh công việc/kỹ thuật.
+- **Không lạm dụng "chêm chữ" làm màu:** chỉ giữ khi từ tiếng Anh gọn và quen thuộc hơn với đúng người đọc; với khái niệm phổ thông tiếng Việt đã nói ngắn gọn (`đặt câu hỏi`, `gửi bài`, `chỉnh sửa`, `trang chủ`), dùng tiếng Việt bình thường.
+- **Tôn trọng register và đối tượng đọc:** trong văn bản hành chính, pháp lý, học thuật chính thức hoặc hướng dẫn dành cho độc giả phổ thông chưa quen thuật ngữ, ưu tiên tiếng Việt chuẩn hoặc giải thích ngắn trong ngoặc ở lần xuất hiện đầu.
+
 ## Mạch thông tin và liên kết
 
 Đọc câu trước để biết câu sau đang tiếp tục đối tượng nào (mạch chủ đề). Gom các câu cùng Đề để giữ dòng chảy tự nhiên rồi mới chuyển sang đối tượng khác; đặt thông tin đã biết ở đầu câu để nối mạch, rồi đưa thông tin mới về cuối câu. Có thể nhắc lại danh từ thay vì dùng "điều này" khi nhiều tiền ngữ cạnh tranh.

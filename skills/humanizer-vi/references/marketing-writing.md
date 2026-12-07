@@ -17,6 +17,7 @@ Dùng cho giới thiệu sản phẩm, thông điệp thương hiệu, nội dun
 
 - Dùng kiểu mở phù hợp với chức năng của đoạn và giọng thương hiệu. Giữ câu hỏi khi nó gợi một nhu cầu hoặc tình huống cụ thể mà phần kế tiếp giải đáp. Khi người đọc đang tìm giá, ngày mở bán hoặc cách đăng ký, đưa tin đó lên trước.
 - Giữ câu cảm thán khi nó đánh dấu một tin vui, lời mời hoặc khoảnh khắc hợp giọng. Tên gói, giá và điều kiện vẫn có thể viết như thông báo ngắn. Giữ nhịp, vần hoặc lối chơi chữ khi chúng hợp thương hiệu và giúp thông điệp dễ nhớ.
+- Với nhãn giao diện, mục trang web hoặc sản phẩm số (`FAQ`, `prompt`, `demo`, `plugin`, `CLI`, `workflow`), giữ tiếng Anh nếu bản dịch tiếng Việt nghe gượng hoặc dài dòng hơn với đối tượng đọc mục tiêu, thay vì cố dịch từng chữ (ví dụ `FAQ` gọn hơn *"Câu hỏi ngắn"*). Tránh chêm tiếng Anh phô trương ở những chỗ tiếng Việt đã tự nhiên.
 
 ## Phủ định và chú thích
 

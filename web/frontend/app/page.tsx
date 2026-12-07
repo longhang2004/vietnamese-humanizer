@@ -138,11 +138,11 @@ export default function HomePage() {
       <SectionBand className="use-section" aria-labelledby="use-title">
         <SectionBandHeader>
           <SectionBandTitle id="use-title">
-            Dùng ở chỗ nào tiện tay nhất
+            Hỗ trợ nhiều nền tảng, mục đích
           </SectionBandTitle>
           <SectionBandDescription>
-            Chạy trên trình duyệt, đưa vào chatbot quen dùng hoặc gắn vào quy
-            trình dòng lệnh.
+            Dùng trực tiếp trên web, gắn vào chatbot quen dùng, hoặc tích hợp
+            vào AI agent và CI.
           </SectionBandDescription>
         </SectionBandHeader>
         <div className="use-grid">
@@ -165,7 +165,7 @@ export default function HomePage() {
             <SurfaceCardHeader>
               <SurfaceCardTitle>Trong chatbot</SurfaceCardTitle>
               <SurfaceCardDescription>
-                Tải gói ZIP cho Claude và Gemini, hoặc dán yêu cầu mẫu vào
+                Tải gói ZIP cho Claude và Gemini, hoặc dán prompt mẫu vào
                 Project của ChatGPT.
               </SurfaceCardDescription>
             </SurfaceCardHeader>
@@ -199,45 +199,49 @@ export default function HomePage() {
       </SectionBand>
 
       <SectionBand className="faq-section" aria-labelledby="faq-title">
-        <div className="faq-heading">
-          <h2 id="faq-title">Câu hỏi ngắn</h2>
-          <p>
-            <Link href="/guide" className="text-link action-link">
-              Đọc hướng dẫn đầy đủ <Icon name="arrow" width="16" height="16" />
-            </Link>
-          </p>
-        </div>
-        <div className="faq-list">
-          <details>
-            <summary>Vào thử trên web có cần tạo tài khoản không?</summary>
+        <div className="faq-grid">
+          <div className="faq-heading">
+            <h2 id="faq-title">FAQ</h2>
             <p>
-              Không. Mở trình soát rồi dán bài của bạn hoặc bấm đoạn mẫu có sẵn.
+              <Link href="/guide" className="text-link action-link">
+                Đọc hướng dẫn đầy đủ{" "}
+                <Icon name="arrow" width="16" height="16" />
+              </Link>
             </p>
-          </details>
-          <details>
-            <summary>Chatbot không có mục Skills thì dùng kiểu gì?</summary>
-            <p>
-              Bạn cứ copy yêu cầu mẫu dán thẳng vào khung chat, hoặc tạo Project
-              trên ChatGPT hay Gem trên Gemini rồi đính kèm tệp{" "}
-              <code>huong-dan-tieng-viet.md</code> để dùng lại nhiều lần.
-            </p>
-          </details>
-          <details>
-            <summary>Gặp chỗ bắt nhầm thì báo ở đâu?</summary>
-            <p>
-              Mở{" "}
-              <a
-                className="text-link"
-                href={REPOSITORY_URL + "/issues"}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                issue trên GitHub
-              </a>{" "}
-              kèm đoạn mẫu và ngữ cảnh. Báo câu nào nên giữ nguyên cũng giúp bộ
-              quy tắc bớt sửa thừa.
-            </p>
-          </details>
+          </div>
+          <div className="faq-list">
+            <details>
+              <summary>Vào thử trên web có cần tạo tài khoản không?</summary>
+              <p>
+                Không. Mở trình soát rồi dán bài của bạn hoặc bấm đoạn mẫu có
+                sẵn.
+              </p>
+            </details>
+            <details>
+              <summary>Chatbot không có mục Skills thì dùng kiểu gì?</summary>
+              <p>
+                Bạn cứ copy prompt mẫu dán thẳng vào khung chat, hoặc tạo
+                Project trên ChatGPT hay Gem trên Gemini rồi đính kèm tệp{" "}
+                <code>huong-dan-tieng-viet.md</code> để dùng lại nhiều lần.
+              </p>
+            </details>
+            <details>
+              <summary>Gặp chỗ bắt nhầm thì báo ở đâu?</summary>
+              <p>
+                Mở{" "}
+                <a
+                  className="text-link"
+                  href={REPOSITORY_URL + "/issues"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  issue trên GitHub
+                </a>{" "}
+                kèm đoạn mẫu và ngữ cảnh. Báo câu nào nên giữ nguyên cũng giúp
+                bộ quy tắc bớt sửa thừa.
+              </p>
+            </details>
+          </div>
         </div>
       </SectionBand>
 

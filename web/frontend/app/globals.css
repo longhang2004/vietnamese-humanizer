@@ -1163,10 +1163,13 @@ pre {
 }
 
 .faq-section {
-  display: grid;
-  grid-template-columns: 0.75fr 1.65fr;
-  gap: 56px;
   padding-block: 68px;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.65fr);
+  gap: 56px;
+  align-items: start;
 }
 .faq-heading h2 {
   font-size: clamp(26px, 3vw, 34px);
@@ -1431,7 +1434,7 @@ pre {
   .use-grid {
     grid-template-columns: 1fr;
   }
-  .faq-section {
+  .faq-grid {
     gap: 40px;
   }
 }
@@ -1471,7 +1474,7 @@ pre {
   .skill-specimen-pair {
     grid-template-columns: 1fr;
   }
-  .faq-section,
+  .faq-grid,
   .start-cli-band {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1562,11 +1565,6 @@ pre {
   }
   .comparison-provenance {
     padding-inline: 16px;
-  }
-  .home-capabilities,
-  .use-section,
-  .faq-section {
-    padding-block: 48px;
   }
   .section-head-centered {
     text-align: left;
