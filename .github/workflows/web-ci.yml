@@ -76,7 +76,7 @@ jobs:
         working-directory: web/frontend
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: "10.13.1"
       - uses: actions/setup-node@v7
@@ -105,7 +105,7 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             web/backend/pyproject.toml
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: "10.13.1"
       - uses: actions/setup-node@v7
